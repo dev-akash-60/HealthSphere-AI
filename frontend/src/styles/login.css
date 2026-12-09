@@ -1,363 +1,549 @@
+/* =========================================================
+   HEALTHSPHERE AI - ULTRA-PREMIUM 3D LOGIN UI
+   Transparent Canvas (Starfield Compatible) • Glass • 3D
+========================================================= */
+
 .login-page {
+    --lp-cyan: #53e7ff;
+    --lp-teal: #2dd4bf;
+    --lp-blue: #3b82f6;
+    --lp-violet: #8b5cf6;
+    --lp-text: #f8faff;
+    --lp-muted: #94a3b8;
+    --lp-border: rgba(148, 175, 255, 0.16);
 
     min-height: 100vh;
-
+    min-height: 100dvh;
+    padding: 24px;
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
-
-    background: #020617;
-
     position: relative;
-
     overflow: hidden;
-
+    background: transparent;
+    perspective: 1400px;
 }
 
-
+/* =========================================================
+   AMBIENT NEBULA GLOWS & 3D BACKGROUND ORBS
+========================================================= */
 
 .login-glow {
-
     position: absolute;
-
     border-radius: 50%;
-
     filter: blur(120px);
-
-    opacity: .35;
-
+    opacity: 0.32;
+    pointer-events: none;
+    z-index: 1;
+    will-change: transform, opacity;
 }
-
-
 
 .login-glow.one {
-
-    width: 400px;
-
-    height: 400px;
-
-    background: #38bdf8;
-
-    top: -100px;
-
-    left: -100px;
-
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, #38bdf8, #3b82f6);
+    top: -120px;
+    left: -120px;
+    animation: lp-nebula-drift 11s ease-in-out infinite alternate;
 }
-
-
 
 .login-glow.two {
-
-    width: 350px;
-
-    height: 350px;
-
-    background: #14b8a6;
-
-    bottom: -100px;
-
-    right: -100px;
-
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #14b8a6, #8b5cf6);
+    bottom: -120px;
+    right: -120px;
+    animation: lp-nebula-drift 13s ease-in-out infinite alternate-reverse;
 }
 
-
-
+/* =========================================================
+   3D GLASSMORPHIC LOGIN CARD
+========================================================= */
 
 .login-card {
-
-
-    width: 420px;
-
-    padding: 45px;
-
-
-    border-radius: 30px;
-
-
-    background:
-
-        rgba(255, 255, 255, .08);
-
-
-    backdrop-filter: blur(25px);
-
-
-    border:
-
-        1px solid rgba(255, 255, 255, .15);
-
-
-    box-shadow:
-
-        0 25px 60px rgba(0, 0, 0, .5);
-
-
-    color: white;
-
-
-    text-align: center;
-
-
+    position: relative;
     z-index: 2;
-
+    width: min(440px, 100%);
+    padding: 46px 40px;
+    border-radius: 30px;
+    background: linear-gradient(155deg,
+            rgba(18, 28, 56, 0.56) 0%,
+            rgba(8, 13, 28, 0.48) 100%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--lp-border);
+    box-shadow:
+        0 30px 80px -15px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(83, 231, 255, 0.08),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+    color: var(--lp-text);
+    text-align: center;
+    transform-style: preserve-3d;
+    animation: lp-card-entrance 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
 }
 
+/* Top specular light edge */
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16%;
+    right: 16%;
+    height: 1.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg,
+            transparent,
+            var(--lp-cyan),
+            var(--lp-violet),
+            transparent);
+    opacity: 0.75;
+    pointer-events: none;
+}
 
+/* Ambient inner radial glow */
+.login-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at 50% 0%,
+            rgba(83, 231, 255, 0.14),
+            transparent 65%);
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: -1;
+    transition: opacity 0.35s ease;
+}
 
+/* 3D Hover Elevation & Micro-Tilt */
+.login-card:hover {
+    transform: translateY(-6px) rotateX(2.5deg) rotateY(-2deg);
+    border-color: rgba(83, 231, 255, 0.42);
+    box-shadow:
+        0 40px 95px -15px rgba(0, 0, 0, 0.75),
+        0 0 55px rgba(83, 231, 255, 0.18),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.22);
+}
 
+.login-card:hover::after {
+    opacity: 1;
+}
+
+/* =========================================================
+   3D ORBITAL LOGO CORE (CSS-ONLY 3D COMPONENT)
+========================================================= */
 
 .login-logo {
-
-
-    width: 80px;
-
-    height: 80px;
-
-
-    margin: auto;
-
-
+    position: relative;
+    width: 86px;
+    height: 86px;
+    margin: 0 auto;
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
-
     border-radius: 50%;
-
-
     background:
-
-        linear-gradient(135deg, #38bdf8, #14b8a6);
-
-
-    color: #020617;
-
-
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.55), transparent 45%),
+        linear-gradient(135deg, var(--lp-cyan), var(--lp-teal), var(--lp-blue));
+    color: #030a14;
+    border: 1px solid rgba(255, 255, 255, 0.45);
     box-shadow:
-
-        0 0 40px rgba(56, 189, 248, .5);
-
+        0 0 0 8px rgba(83, 231, 255, 0.06),
+        0 0 42px rgba(83, 231, 255, 0.45),
+        inset 0 -6px 14px rgba(3, 10, 20, 0.35);
+    transform: translateZ(28px);
+    transform-style: preserve-3d;
+    animation: lp-logo-float 4.5s ease-in-out infinite;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
 }
 
+/* 3D Tilted Gyroscope Ring 1 */
+.login-logo::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(83, 231, 255, 0.55);
+    box-shadow: 0 0 18px rgba(83, 231, 255, 0.2);
+    animation: lp-3d-orbit-x 9s linear infinite;
+    pointer-events: none;
+}
 
+/* 3D Counter-Rotating Ring 2 */
+.login-logo::after {
+    content: "";
+    position: absolute;
+    inset: -22px;
+    border-radius: 50%;
+    border: 1px solid rgba(139, 92, 246, 0.45);
+    border-top-color: var(--lp-teal);
+    border-bottom-color: transparent;
+    animation: lp-3d-orbit-y 12s linear infinite;
+    pointer-events: none;
+}
+
+.login-card:hover .login-logo {
+    transform: translateZ(42px) scale(1.06);
+    box-shadow:
+        0 0 0 12px rgba(83, 231, 255, 0.09),
+        0 0 55px rgba(83, 231, 255, 0.65);
+}
+
+/* =========================================================
+   TYPOGRAPHY & STAGGERED ENTRANCE
+========================================================= */
 
 .login-card h1 {
-
-    margin-top: 25px;
-
-    font-size: 34px;
-
+    margin-top: 28px;
+    font-size: 33px;
+    font-weight: 850;
+    letter-spacing: -1px;
+    background: linear-gradient(120deg, #ffffff 20%, #bae6fd 65%, #a78bfa 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transform: translateZ(18px);
+    animation: lp-fade-slide 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
-
-
 
 .login-card p {
-
-    color: #94a3b8;
-
+    color: var(--lp-muted);
+    font-size: 14px;
+    line-height: 1.6;
     margin: 10px 0 30px;
-
+    transform: translateZ(12px);
+    animation: lp-fade-slide 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
 }
 
-
-
-
+/* =========================================================
+   GLASS INPUT FIELDS & MICRO-INTERACTIONS
+========================================================= */
 
 .login-input {
-
-
+    position: relative;
     display: flex;
-
     align-items: center;
-
     gap: 12px;
-
-
-    padding: 15px;
-
-
+    padding: 15px 18px;
     margin-bottom: 18px;
-
-
-    background:
-
-        rgba(255, 255, 255, .08);
-
-
-    border-radius: 15px;
-
-
-    border: 1px solid transparent;
-
-
+    background: rgba(255, 255, 255, 0.045);
+    border-radius: 16px;
+    border: 1px solid rgba(148, 175, 255, 0.14);
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
+    transform: translateZ(16px);
+    animation: lp-fade-slide 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        background 0.28s ease,
+        box-shadow 0.28s ease;
 }
 
-
+.login-input:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(83, 231, 255, 0.35);
+    transform: translateZ(20px) translateY(-1px);
+}
 
 .login-input:focus-within {
-
-    border-color: #38bdf8;
-
+    background: rgba(14, 165, 233, 0.08);
+    border-color: var(--lp-cyan);
+    transform: translateZ(24px) translateY(-2px);
     box-shadow:
-
-        0 0 20px rgba(56, 189, 248, .3);
-
+        0 0 0 4px rgba(83, 231, 255, 0.12),
+        0 12px 28px rgba(83, 231, 255, 0.18);
 }
-
-
 
 .login-input input {
-
-
     flex: 1;
-
-
+    min-width: 0;
     background: none;
-
     border: none;
-
     outline: none;
-
-
-    color: white;
-
-    font-size: 15px;
-
-
+    color: #ffffff;
+    font-size: 14.5px;
+    letter-spacing: 0.2px;
 }
 
+.login-input input::placeholder {
+    color: #64748b;
+    transition: color 0.25s ease;
+}
 
+.login-input:focus-within input::placeholder {
+    color: #94a3b8;
+}
 
 .login-input svg {
-
-    color: #38bdf8;
-
+    color: var(--lp-cyan);
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 
+.login-input:focus-within svg {
+    transform: scale(1.14) rotate(-6deg);
+    filter: drop-shadow(0 0 8px rgba(83, 231, 255, 0.8));
+}
 
-
-
+/* =========================================================
+   OPTIONS & LINKS
+========================================================= */
 
 .login-options {
-
-
     display: flex;
-
     justify-content: space-between;
-
+    align-items: center;
     font-size: 13px;
-
-    color: #94a3b8;
-
-    margin-bottom: 25px;
-
+    color: var(--lp-muted);
+    margin-bottom: 26px;
+    transform: translateZ(14px);
+    animation: lp-fade-slide 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
 }
 
+.login-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
 
+.login-options label:hover {
+    color: #e2e8f0;
+}
 
 .login-options a {
-
-    color: #38bdf8;
-
+    position: relative;
+    color: var(--lp-cyan);
+    font-weight: 600;
     text-decoration: none;
-
+    transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
+.login-options a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--lp-cyan), var(--lp-violet));
+    transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
 
+.login-options a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(83, 231, 255, 0.65);
+}
 
+.login-options a:hover::after {
+    width: 100%;
+}
 
+/* =========================================================
+   3D SHIMMER CTA BUTTON
+========================================================= */
 
 .login-btn {
-
-
+    position: relative;
+    overflow: hidden;
     width: 100%;
-
-    padding: 15px;
-
-
-    border: none;
-
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 16px;
-
-
-    background:
-
-        linear-gradient(135deg, #38bdf8, #2563eb);
-
-
-    color: white;
-
-
-    font-size: 16px;
-
-    font-weight: bold;
-
-
+    background: linear-gradient(115deg,
+            #38bdf8 0%,
+            #3b82f6 50%,
+            #8b5cf6 100%);
+    background-size: 200% auto;
+    color: #ffffff;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
     cursor: pointer;
-
-
-    transition: .3s;
-
+    box-shadow:
+        0 12px 30px -5px rgba(56, 189, 248, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transform: translateZ(22px);
+    animation: lp-fade-slide 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+    transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s ease,
+        background-position 0.5s ease;
 }
 
-
+/* Sweeping diagonal light beam */
+.login-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.38),
+            transparent);
+    transform: skewX(-22deg);
+    transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
 
 .login-btn:hover {
-
-
-    transform: translateY(-3px);
-
-
+    background-position: right center;
+    transform: translateZ(28px) translateY(-3px);
     box-shadow:
-
-        0 0 30px rgba(56, 189, 248, .5);
-
+        0 18px 42px -5px rgba(83, 231, 255, 0.55),
+        0 0 28px rgba(139, 92, 246, 0.35);
 }
 
+.login-btn:hover::before {
+    left: 140%;
+}
 
+.login-btn:active {
+    transform: translateZ(18px) translateY(0) scale(0.985);
+}
 
-
+/* =========================================================
+   REGISTER LINK FOOTER
+========================================================= */
 
 .register-text {
-
-    margin-top: 25px;
-
-    color: #94a3b8;
-
+    margin-top: 26px;
+    font-size: 13.5px;
+    color: var(--lp-muted);
+    transform: translateZ(14px);
+    animation: lp-fade-slide 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both;
 }
 
-
-
-.register-text span {
-
-
-    color: #38bdf8;
-
+.register-text span,
+.register-text a {
+    position: relative;
+    display: inline-block;
+    color: var(--lp-cyan);
+    font-weight: 700;
     margin-left: 8px;
-
+    text-decoration: none;
     cursor: pointer;
-
+    transition: transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
 }
 
+.register-text span:hover,
+.register-text a:hover {
+    color: #ffffff;
+    transform: translateX(3px);
+    text-shadow: 0 0 14px rgba(83, 231, 255, 0.75);
+}
 
+/* =========================================================
+   KEYFRAMES
+========================================================= */
 
-
-
-@media(max-width:500px) {
-
-
-    .login-card {
-
-        width: 90%;
-
-        padding: 30px;
-
+@keyframes lp-card-entrance {
+    0% {
+        opacity: 0;
+        transform: translateY(36px) rotateX(12deg) scale(0.95);
     }
 
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+    }
+}
 
+@keyframes lp-fade-slide {
+    from {
+        opacity: 0;
+        transform: translateY(14px) translateZ(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) translateZ(16px);
+    }
+}
+
+@keyframes lp-logo-float {
+
+    0%,
+    100% {
+        transform: translateZ(28px) translateY(0);
+    }
+
+    50% {
+        transform: translateZ(34px) translateY(-7px);
+    }
+}
+
+@keyframes lp-3d-orbit-x {
+    from {
+        transform: rotateX(66deg) rotateY(-18deg) rotateZ(0deg);
+    }
+
+    to {
+        transform: rotateX(66deg) rotateY(-18deg) rotateZ(360deg);
+    }
+}
+
+@keyframes lp-3d-orbit-y {
+    from {
+        transform: rotateX(-58deg) rotateY(24deg) rotateZ(360deg);
+    }
+
+    to {
+        transform: rotateX(-58deg) rotateY(24deg) rotateZ(0deg);
+    }
+}
+
+@keyframes lp-nebula-drift {
+    from {
+        transform: translate3d(0, 0, 0) scale(0.95);
+        opacity: 0.25;
+    }
+
+    to {
+        transform: translate3d(35px, 25px, 0) scale(1.1);
+        opacity: 0.38;
+    }
+}
+
+/* =========================================================
+   RESPONSIVE & ACCESSIBILITY
+========================================================= */
+
+@media (max-width: 500px) {
+    .login-card {
+        width: 100%;
+        padding: 34px 24px;
+        border-radius: 24px;
+    }
+
+    .login-card:hover {
+        transform: translateY(-3px);
+    }
+
+    .login-logo {
+        width: 74px;
+        height: 74px;
+    }
+
+    .login-card h1 {
+        font-size: 27px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .login-page *,
+    .login-page *::before,
+    .login-page *::after {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
 }

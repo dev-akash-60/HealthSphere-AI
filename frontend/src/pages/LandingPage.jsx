@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import AICore from "../components/AICore";
 import BackgroundAnimation from "../components/BackgroundAnimation";
 import FeatureCard from "../components/FeatureCard";
+import logo from "../assets/logo2.svg";
 import { useNavigate } from "react-router-dom";
 
 

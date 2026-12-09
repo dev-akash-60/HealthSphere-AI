@@ -1,0 +1,267 @@
+/* =========================================
+   HEALTHSPHERE AI - GSAP STAIR TRANSITION
+========================================= */
+
+.hs-page-transition {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* Overlay */
+.hs-stair-parent {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 99999;
+    display: none;
+    visibility: hidden;
+    overflow: hidden;
+    pointer-events: none;
+    background: #050b16;
+}
+
+/* Stair container */
+/*.hs-stair-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.hs-stair {
+    flex: 1;
+    height: 100%;
+    width: 50px;
+    transform: translateY(0%);
+    background: #071426;
+    border-right: 1px solid rgba(56, 189, 248, 0.12);
+}
+
+
+.hs-stair-one {
+    background: #071426;
+    
+}
+
+.hs-stair-two {
+    background: #0a1c30;
+    
+}
+
+.hs-stair-three {
+    background: linear-gradient(180deg,
+            #0c2940,
+            #0b2237);
+    
+}
+
+.hs-stair-four {
+    background: #0a1c30;
+    
+}
+
+.hs-stair-five {
+    background: #071426;
+    
+}
+.hs-stair-brand {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #e2f7ff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 4px;
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+.hs-stair-brand strong {
+    color: #2dd4bf;
+    font-size: 24px;
+    text-shadow: 0 0 20px rgba(45, 212, 191, 0.5);
+}
+
+/
+.hs-transition-page {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+@media (max-width: 600px) {
+    .hs-stair-brand {
+        font-size: 14px;
+        letter-spacing: 3px;
+    }
+
+    .hs-stair-brand strong {
+        font-size: 20px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    .hs-stair-parent {
+        display: none !important;
+    }
+}*/
+/* =========================================
+   HEALTHSPHERE AI STAIR PANELS
+========================================= */
+
+.hs-stair-container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.hs-stair-panel {
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+    border-right: 1px solid rgba(139, 92, 246, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    position: relative;
+    overflow: hidden;
+
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    will-change: transform;
+
+    contain: paint;
+}
+
+/* Panel gradients */
+/*
+.panel-one {
+    background: linear-gradient(180deg, #071426, #0c2940);
+}
+
+.panel-two {
+    background: linear-gradient(180deg, #0b1d35, #123b52);
+}
+
+.panel-three {
+    background: linear-gradient(180deg, #082c40, #0e3d50);
+}
+
+.panel-four {
+    background: linear-gradient(180deg, #0b2339, #10364a);
+}
+
+.panel-five {
+    background: linear-gradient(180deg, #071426, #0c2940);
+}*/
+/* Panel gradients */
+/* Panel gradients */
+.panel-one {
+    background: linear-gradient(180deg, #050714 0%, #0d1536 100%);
+}
+
+.panel-two {
+    background: linear-gradient(180deg, #08091a 0%, #171847 100%);
+}
+
+.panel-three {
+    background: linear-gradient(180deg, #0c0a21 0%, #231959 100%);
+}
+
+.panel-four {
+    background: linear-gradient(180deg, #08091a 0%, #171847 100%);
+}
+
+.panel-five {
+    background: linear-gradient(180deg, #050714 0%, #0d1536 100%);
+}
+
+/* Medical icons */
+
+.hs-stair-panel svg {
+    color: #a78bfa;
+
+    filter: drop-shadow(0 0 10px rgba(45, 212, 191, 0.35));
+
+    animation: medicalPulse 2.5s ease-in-out infinite;
+
+    will-change: transform, opacity;
+    transform: translateZ(0);
+}
+
+/* Panel labels */
+
+.hs-stair-panel span {
+    color: rgba(226, 247, 255, 0.8);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+/* Decorative glow */
+
+.hs-stair-panel::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+
+    background: radial-gradient(circle,
+                rgba(129, 140, 248, 0.16) 0%,
+                rgba(99, 102, 241, 0.05) 45%,
+                transparent 70%);
+    filter: blur(55px);
+
+    pointer-events: none;
+}
+
+/* Medical pulse animation */
+
+@keyframes medicalPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: 1;
+    }
+}
+
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+    .hs-stair-panel {
+        gap: 12px;
+    }
+
+    .hs-stair-panel svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .hs-stair-panel span {
+        font-size: 7px;
+        letter-spacing: 0.5px;
+    }
+}

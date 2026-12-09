@@ -41,7 +41,7 @@ button {
 }
 
 /* PAGE BACKGROUND */
-
+/*
 .chatbot-page {
     position: relative;
     isolation: isolate;
@@ -63,7 +63,27 @@ button {
         var(--chat-bg);
     color: var(--chat-text);
 }
-
+*/
+.chatbot-page {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100dvh;
+    min-height: 540px;
+    padding: 22px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 10% 5%,
+            rgba(0, 217, 255, 0.12),
+            transparent 38%),
+        radial-gradient(ellipse at 90% 95%,
+            rgba(139, 92, 246, 0.15),
+            transparent 40%);
+    color: var(--chat-text);
+}
 .chatbot-page::before {
     position: absolute;
     z-index: -1;

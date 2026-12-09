@@ -2,7 +2,7 @@
    HEALTHSPHERE AI - X-RAY ANALYSIS
    Premium dark medical AI interface
 ========================================================= */
-
+/*
 .xray-page {
     --xray-cyan: #38bdf8;
     --xray-blue: #0ea5e9;
@@ -29,6 +29,37 @@
         radial-gradient(ellipse at 90% 45%, rgba(99, 102, 241, 0.12), transparent 34%),
         radial-gradient(ellipse at 50% 100%, rgba(45, 212, 191, 0.06), transparent 35%),
         #070b14;
+}*/
+/* =========================================================
+   HEALTHSPHERE AI - X-RAY ANALYSIS
+   Premium dark medical AI interface
+========================================================= */
+
+.xray-page {
+    --xray-cyan: #38bdf8;
+    --xray-blue: #0ea5e9;
+    --xray-indigo: #6366f1;
+    --xray-purple: #8b5cf6;
+    --xray-green: #34d399;
+    --xray-red: #fb7185;
+    --xray-yellow: #fbbf24;
+
+    --xray-text: #f8fafc;
+    --xray-muted: #94a3b8;
+    --xray-subtle: #64748b;
+    --xray-border: rgba(148, 163, 184, 0.14);
+
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 55px 6% 70px;
+
+    color: var(--xray-text);
+    background:
+        radial-gradient(ellipse at 12% 8%, rgba(14, 165, 233, 0.14), transparent 32%),
+        radial-gradient(ellipse at 90% 45%, rgba(99, 102, 241, 0.12), transparent 34%),
+        radial-gradient(ellipse at 50% 100%, rgba(45, 212, 191, 0.06), transparent 35%);
 }
 
 .xray-page *,

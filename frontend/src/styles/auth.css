@@ -1,660 +1,538 @@
+/* =========================================================
+   HEALTHSPHERE AI - PHOTOREALISTIC 3D GLASS AUTH UI
+   Physical Light Refraction • Volumetric Sphere • Spring Inertia
+========================================================= */
+
 .auth-page {
-
+    position: relative;
     min-height: 100vh;
-
+    min-height: 100dvh;
+    padding: 24px;
     display: flex;
     justify-content: center;
     align-items: center;
-
     background:
-        radial-gradient(circle at top left,
-            rgba(0, 217, 255, .18),
-            transparent 35%),
-
-        radial-gradient(circle at bottom right,
-            rgba(255, 0, 255, .15),
-            transparent 35%),
-
-        #050816;
-
+        radial-gradient(ellipse 65% 50% at 18% 12%,
+            rgba(14, 165, 233, 0.14),
+            transparent 55%),
+        radial-gradient(ellipse 60% 50% at 82% 88%,
+            rgba(124, 58, 237, 0.14),
+            transparent 55%);
     overflow: hidden;
-
+    perspective: 1600px;
 }
 
+/* =========================================================
+   AMBIENT DEPTH SATELLITES
+========================================================= */
 
+.auth-floating-satellites {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
 
-/* ================= CARD ================= */
+.satellite-pill {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top-color: rgba(255, 255, 255, 0.24);
+    background: linear-gradient(145deg,
+            rgba(18, 26, 48, 0.62),
+            rgba(8, 12, 26, 0.55));
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.25px;
+    box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
 
+.sat-led {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2dd4bf;
+    box-shadow: 0 0 10px #2dd4bf;
+}
+
+.sat-led.purple {
+    background: #a78bfa;
+    box-shadow: 0 0 10px #a78bfa;
+}
+
+.satellite-pill svg {
+    color: #38bdf8;
+}
+
+.sat-one {
+    top: 16%;
+    left: 13%;
+    animation: sat-float 6.5s ease-in-out infinite;
+}
+
+.sat-two {
+    bottom: 16%;
+    right: 13%;
+    animation: sat-float 7.5s ease-in-out infinite reverse;
+}
+
+/* =========================================================
+   3D CARD STAGE & SMOKED OPTICAL GLASS SLAB
+========================================================= */
+
+.cyber-card-stage {
+    position: relative;
+    z-index: 3;
+    width: min(435px, 100%);
+    perspective: 1400px;
+}
 
 .cyber-card {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
+    --sx: 0px;
+    --sy: 28px;
 
     position: relative;
-
-    width: 430px;
-
-    min-height: 560px;
-
-    border-radius: 28px;
-
-    padding: 3px;
-
+    width: 100%;
+    border-radius: 30px;
+    padding: 1.5px;
     overflow: hidden;
-
-    background: #050816;
-
+    background: rgba(15, 23, 42, 0.35);
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    will-change: transform;
+    /* Dynamic shadow shifts opposite to the 3D card tilt */
+    box-shadow:
+        var(--sx) var(--sy) 75px -12px rgba(0, 0, 0, 0.85),
+        0 0 40px rgba(14, 165, 233, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    animation: card-3d-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-
-
-/* DARK BASE BORDER */
-
+/* Beveled Optical Rim */
 .cyber-card::before {
-
-
     content: "";
-
     position: absolute;
-
     inset: 0;
-
-    border-radius: 28px;
-
-    border: 3px solid rgba(255, 255, 255, .08);
-    background: linear-gradient(90deg,
-            transparent,
-            rgba(255, 255, 255, 0.1),
-            transparent);
-
+    border-radius: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top-color: rgba(255, 255, 255, 0.32);
+    border-bottom-color: rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    z-index: 4;
 }
 
-
-
-/* ================= FIRST MOVING GLOW ================= */
-
-
-.glow-border {
-
-
-    position: absolute;
-
-
-    width: 160%;
-
-    height: 160%;
-
-
-    top: -30%;
-
-    left: -30%;
-
-
-
-    background:
-
-        conic-gradient(transparent 0deg,
-
-            transparent 250deg,
-
-            #00d9ff 290deg,
-
-            #0066ff 310deg,
-
-            #8b5cf6 330deg,
-
-            #ff00ff 350deg,
-
-            transparent 360deg);
-
-
-    animation:
-
-        rotateOne 4s linear infinite;
-
-
-}
-
-
-
-/* SECOND MOVING LIGHT */
-
-
-.glow-border::after {
-
-
-    content: "";
-
-
-    position: absolute;
-
-
-    inset: 0;
-
-
-
-    background:
-
-        conic-gradient(transparent 0deg,
-
-            transparent 70deg,
-
-            #ff00ff 120deg,
-
-            #8b5cf6 150deg,
-
-            #00d9ff 180deg,
-
-            transparent 220deg);
-
-
-
-    animation:
-
-        rotateGlow 4s linear infinite reverse;
-
-
-
-}
-
-
-
-
-
-/* INNER MASK */
-
-
+/* Smoked Translucent Glass Body */
 .cyber-card::after {
-
-
     content: "";
-
-
     position: absolute;
-
-
-    inset: 4px;
-
-
-    border-radius: 24px;
-
-
+    inset: 1.5px;
+    border-radius: 28.5px;
     background:
-
-        linear-gradient(145deg,
-
-            rgba(15, 23, 42, .95),
-
-            rgba(11, 16, 32, .95));
-
-
+        radial-gradient(120% 90% at 20% 0%,
+            rgba(255, 255, 255, 0.07) 0%,
+            transparent 50%),
+        linear-gradient(155deg,
+            rgba(14, 21, 40, 0.76) 0%,
+            rgba(7, 11, 24, 0.84) 100%);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    backdrop-filter: blur(26px) saturate(150%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -12px 30px rgba(0, 0, 0, 0.45);
     z-index: 1;
-
-
 }
 
+/* Realistic Diagonal Glass Sheen */
+.glass-refraction {
+    position: absolute;
+    inset: 1.5px;
+    border-radius: 28.5px;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(125deg,
+            rgba(255, 255, 255, 0.06) 0%,
+            rgba(255, 255, 255, 0.01) 35%,
+            transparent 50%,
+            rgba(83, 231, 255, 0.03) 100%);
+}
 
+/* Interactive Specular Light Reflection Following Cursor */
+.cursor-spotlight {
+    position: absolute;
+    inset: 1.5px;
+    border-radius: 28.5px;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(320px circle at var(--mx) var(--my),
+            rgba(255, 255, 255, 0.11),
+            rgba(56, 189, 248, 0.09) 35%,
+            transparent 75%);
+    transition: opacity 0.35s ease;
+}
 
-/* ================= CONTENT ================= */
+.cyber-card:hover .cursor-spotlight {
+    opacity: 1;
+}
 
+/* Subtle Metallic Edge Rim Light */
+.glow-border {
+    position: absolute;
+    width: 170%;
+    height: 170%;
+    top: -35%;
+    left: -35%;
+    opacity: 0.7;
+    background: conic-gradient(transparent 0deg,
+            transparent 265deg,
+            rgba(56, 189, 248, 0.85) 305deg,
+            rgba(139, 92, 246, 0.85) 335deg,
+            transparent 360deg);
+    animation: rotateOne 6s linear infinite;
+}
+
+/* =========================================================
+   3D CONTENT LAYER
+========================================================= */
 
 .auth-content {
-
-
     position: relative;
-
     z-index: 5;
-
-    padding: 40px;
-
-
-    color: white;
-
+    padding: 42px 36px 38px;
+    color: #f8fafc;
+    transform-style: preserve-3d;
 }
 
+/* =========================================================
+   VOLUMETRIC 3D SPHERE & ORBITING NODES
+========================================================= */
 
-
-
-/* BRAND */
-
-
-.brand-logo {
-
-
-    text-align: center;
-
-    margin-bottom: 35px;
-
+.holo-core-wrapper {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+    transform: translateZ(36px);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.cyber-card.is-focused .holo-core-wrapper,
+.cyber-card:hover .holo-core-wrapper {
+    transform: translateZ(52px) scale(1.06);
+}
 
+.holo-ambient-halo {
+    position: absolute;
+    inset: 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.38), transparent 70%);
+    filter: blur(14px);
+    animation: halo-breathe 4s ease-in-out infinite;
+}
 
-.brand-logo h2 {
-
-
-    font-size: 32px;
-
-
-    letter-spacing: 2px;
-
-
+/* True Shaded 3D Sphere with Specular Highlight & Rim Shadow */
+.holo-orb {
+    position: relative;
+    z-index: 3;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e0f2fe;
     background:
-
-        linear-gradient(90deg,
-
-            #00d9ff,
-
-            #8b5cf6,
-
-            #ff00ff);
-
-
-    
-
-    color: transparent;
-
-
+        /* Top-left studio key light */
+        radial-gradient(circle at 28% 24%,
+            rgba(255, 255, 255, 0.85) 0%,
+            rgba(186, 230, 253, 0.4) 18%,
+            transparent 42%),
+        /* Bottom-right bounce rim light */
+        radial-gradient(circle at 78% 82%,
+            rgba(167, 139, 250, 0.55) 0%,
+            transparent 40%),
+        /* Deep volumetric sphere body */
+        radial-gradient(circle at 38% 35%,
+            #0284c7 0%,
+            #0f172a 72%,
+            #020617 100%);
+    box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.65),
+        0 0 26px rgba(56, 189, 248, 0.35),
+        inset -5px -7px 14px rgba(0, 0, 0, 0.75),
+        inset 2px 3px 8px rgba(255, 255, 255, 0.45);
+    animation: orb-levitate 4.5s ease-in-out infinite;
 }
 
-
-
-.brand-logo span {
-
-
-    display: block;
-
-
-    margin-top: 8px;
-
-
-    color: #94a3b8;
-
-
-    font-size: 13px;
-
-
-    letter-spacing: 3px;
-
-
+.holo-orb svg {
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.6));
 }
 
+/* 3D Tilted Gimbal Rings with Physical Orbiting Satellites */
+.holo-ring {
+    position: absolute;
+    border-radius: 50%;
+    transform-style: preserve-3d;
+    pointer-events: none;
+}
 
+.ring-outer {
+    inset: 2px;
+    border: 1px solid rgba(125, 211, 252, 0.35);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.12);
+    animation: gyro-x 9s linear infinite;
+}
 
+.ring-middle {
+    inset: 11px;
+    border: 1px solid rgba(167, 139, 250, 0.38);
+    animation: gyro-y 7s linear infinite;
+}
 
+.orbit-node {
+    position: absolute;
+    top: -3.5px;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    border-radius: 50%;
+}
+
+.node-cyan {
+    background: radial-gradient(circle at 30% 30%, #ffffff, #38bdf8);
+    box-shadow: 0 0 10px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.7);
+}
+
+.node-violet {
+    background: radial-gradient(circle at 30% 30%, #ffffff, #a78bfa);
+    box-shadow: 0 0 10px #a78bfa, 0 0 18px rgba(167, 139, 250, 0.7);
+}
+
+.cyber-card.is-focused .ring-outer {
+    animation-duration: 3.8s;
+}
+
+.cyber-card.is-focused .ring-middle {
+    animation-duration: 3s;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
 
 .auth-content h1 {
-
-
     text-align: center;
-
     font-size: 28px;
-
-    margin-bottom: 10px;
-
-
+    font-weight: 800;
+    letter-spacing: -0.7px;
+    margin-bottom: 7px;
+    color: #f8fafc;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    transform: translateZ(24px);
 }
-
-
 
 .subtitle {
-
-
     text-align: center;
-
     color: #94a3b8;
-
-    margin-bottom: 30px;
-
-
+    font-size: 13.5px;
+    margin-bottom: 28px;
+    transform: translateZ(18px);
 }
 
+/* =========================================================
+   RECESSED ETCHED-GLASS INPUTS
+========================================================= */
 
+.input-3d-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    border-radius: 14px;
+    /* Recessed physical well look */
+    background: rgba(3, 7, 18, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.55),
+        0 1px 0 rgba(255, 255, 255, 0.04);
+    transform-style: preserve-3d;
+    transform: translateZ(18px);
+    transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
 
+.input-3d-group:hover {
+    border-color: rgba(125, 211, 252, 0.32);
+    background: rgba(6, 12, 28, 0.65);
+}
 
+.input-3d-group.focused {
+    transform: translateZ(30px) translateY(-1px);
+    background: rgba(8, 16, 36, 0.78);
+    border-color: rgba(56, 189, 248, 0.75);
+    box-shadow:
+        0 12px 28px -6px rgba(0, 0, 0, 0.6),
+        0 0 0 3px rgba(56, 189, 248, 0.12),
+        inset 0 1px 3px rgba(0, 0, 0, 0.4);
+}
 
-/* INPUT */
+.field-icon {
+    position: absolute;
+    left: 16px;
+    color: #64748b;
+    pointer-events: none;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
 
+.input-3d-group.focused .field-icon {
+    color: #38bdf8;
+    transform: scale(1.08);
+}
 
 .auth-content input {
-
-
     width: 100%;
-
-
-    padding: 15px 18px;
-
-
-    margin-bottom: 18px;
-
-
-    border-radius: 14px;
-
-
-    background:
-
-        rgba(255, 255, 255, .06);
-
-
-    border:
-
-        1px solid rgba(255, 255, 255, .12);
-
-
-    color: white;
-
-
+    padding: 15px 16px 15px 44px;
+    margin-bottom: 0;
+    border: none;
+    background: transparent;
+    color: #f8fafc;
+    font-size: 14px;
     outline: none;
-
-
 }
 
-
-
-.auth-content input:focus {
-
-
-    border-color: #00d9ff;
-
-
-    box-shadow:
-
-        0 0 20px rgba(0, 217, 255, .5);
-
-
-}
-
-
-
-
-
-/* BUTTON */
-
-
-.auth-btn {
-
-
-    width: 100%;
-
-
-    padding: 15px;
-
-
-    border: none;
-
-
-    border-radius: 14px;
-
-
-
-    background:
-
-
-        linear-gradient(90deg,
-
-            #00d9ff,
-
-            #8b5cf6,
-
-            #ff00ff);
-
-
-
-    font-weight: 800;
-
-
-    cursor: pointer;
-
-
-    transition: .3s;
-
-
-}
-
-
-
-.auth-btn:hover {
-
-
-    transform: translateY(-3px);
-
-
-    box-shadow:
-
-
-        0 0 30px rgba(0, 217, 255, .8);
-
-
-}
-
-
-
-
-
-.switch-text {
-
-
-    text-align: center;
-
-    margin-top: 25px;
-
-    color: #94a3b8;
-
-
-}
-
-
-
-.switch-text a {
-
-
-    margin-left: 8px;
-
-    color: #00d9ff;
-
-    text-decoration: none;
-
-}
-
-
-
-
-
-/* ================= ANIMATION ================= */
-
-
-@keyframes rotateOne {
-
-
-    from {
-
-        transform: rotate(0deg);
-
-    }
-
-
-    to {
-
-        transform: rotate(360deg);
-
-    }
-
-
-}
-
-
-
-
-@keyframes rotateTwo {
-
-
-    from {
-
-        transform: rotate(0deg);
-
-    }
-
-
-    to {
-
-        transform: rotate(360deg);
-
-    }
-
-
-}
-.link-button {
-
-    background: none;
-
-    border: none;
-
-    color: #00d9ff;
-
-    cursor: pointer;
-
-    margin-left: 8px;
-
-    font-size: inherit;
-
-}
-
-
-.link-button:hover {
-
-    text-shadow:
-        0 0 10px #00d9ff;
-
-}
-@media (max-width: 480px) {
-
-    .auth-page {
-        min-height: 100dvh;
-
-        padding: 16px;
-    }
-
-
-    .cyber-card {
-        width: 100%;
-
-        min-height: auto;
-
-        border-radius: 22px;
-    }
-
-
-    .cyber-card::before {
-        border-radius: 22px;
-
-        border-width: 2px;
-    }
-
-
-    .cyber-card::after {
-        inset: 3px;
-
-        border-radius: 19px;
-    }
-
-
-    .auth-content {
-        padding: 30px 22px;
-    }
-
-
-    .brand-logo {
-        margin-bottom: 24px;
-    }
-
-
-    .brand-logo h2 {
-        font-size: 26px;
-
-        letter-spacing: 1.5px;
-    }
-
-
-    .brand-logo span {
-        font-size: 11px;
-
-        letter-spacing: 2px;
-    }
-
-
-    .auth-content h1 {
-        font-size: 24px;
-
-        margin-bottom: 8px;
-    }
-
-
-    .subtitle {
-        font-size: 14px;
-
-        margin-bottom: 24px;
-    }
-
-
-    .auth-content input {
-        padding: 14px 15px;
-
-        font-size: 14px;
-
-        margin-bottom: 15px;
-    }
-
-
-    .auth-btn {
-        min-height: 48px;
-
-        padding: 13px;
-
-        font-size: 14px;
-    }
-
-
-    .switch-text {
-        margin-top: 20px;
-
-        font-size: 13px;
-    }
-
-
-    .glow-border {
-        width: 180%;
-
-        height: 180%;
-
-        top: -40%;
-
-        left: -40%;
-    }
-}
-.auth-error {
-    color: #ff6b6b;
-    font-size: 13px;
-    margin: 10px 0;
-    text-align: left;
-}
-
-.password-wrapper {
-    position: relative;
-    width: 100%;
+.auth-content input::placeholder {
+    color: #64748b;
 }
 
 .password-wrapper input {
-    width: 100%;
-    box-sizing: border-box;
+    padding-right: 44px;
 }
 
 .password-toggle {
     position: absolute;
-    right: 12px;
+    right: 13px;
     top: 50%;
     transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: transparent;
     border: none;
-    color: #38bdf8;
+    color: #64748b;
     cursor: pointer;
-    font-size: 12px;
+    padding: 5px;
+    border-radius: 8px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* =========================================================
+   TACTILE 3D SUBMIT BUTTON
+========================================================= */
+
+.auth-error {
+    color: #fda4af;
+    background: rgba(244, 63, 94, 0.1);
+    border: 1px solid rgba(244, 63, 94, 0.25);
+    border-radius: 11px;
+    padding: 10px 13px;
+    font-size: 12.5px;
+    margin: 0 0 16px;
+    text-align: left;
+    transform: translateZ(22px);
+}
+
+.auth-btn {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding: 15px;
+    margin-top: 4px;
+    border: 1px solid rgba(186, 230, 253, 0.35);
+    border-bottom: 2px solid rgba(3, 105, 161, 0.9);
+    border-radius: 14px;
+    background: linear-gradient(180deg,
+            #38bdf8 0%,
+            #0284c7 55%,
+            #1d4ed8 100%);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transform: translateZ(26px);
+    box-shadow:
+        0 10px 24px -4px rgba(2, 132, 199, 0.48),
+        0 4px 10px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s ease,
+        filter 0.22s ease;
+}
+
+/* Subtle glossy top highlight */
+.auth-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.32),
+            transparent);
+    transform: skewX(-22deg);
+    transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-btn:hover:not(:disabled) {
+    filter: brightness(1.07);
+    transform: translateZ(34px) translateY(-2px);
+    box-shadow:
+        0 16px 34px -4px rgba(56, 189, 248, 0.55),
+        0 6px 14px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.auth-btn:hover:not(:disabled)::before {
+    left: 145%;
+}
+
+/* Realistic physical key-press depression */
+.auth-btn:active:not(:disabled) {
+    transform: translateZ(18px) translateY(1px);
+    box-shadow:
+        0 4px 12px rgba(2, 132, 199, 0.4),
+        inset 0 2px 5px rgba(0, 0, 0, 0.35);
 }
 
 .auth-btn:disabled {
@@ -662,6 +540,172 @@
     cursor: not-allowed;
 }
 
+/* =========================================================
+   SWITCH LINK
+========================================================= */
+
+.switch-text {
+    text-align: center;
+    margin-top: 24px;
+    color: #94a3b8;
+    font-size: 13.5px;
+    transform: translateZ(18px);
+}
+
 .link-button {
-    margin-left: 5px;
+    display: inline-block;
+    background: none;
+    border: none;
+    color: #38bdf8;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    margin-left: 7px;
+    font-size: inherit;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.link-button:hover {
+    color: #bae6fd;
+    transform: translateX(2px);
+}
+
+/* =========================================================
+   KEYFRAMES
+========================================================= */
+
+@keyframes card-3d-enter {
+    from {
+        opacity: 0;
+        transform: translateY(28px) rotateX(10deg) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(1);
+    }
+}
+
+@keyframes rotateOne {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes gyro-x {
+    from {
+        transform: rotateX(68deg) rotateY(-18deg) rotateZ(0deg);
+    }
+
+    to {
+        transform: rotateX(68deg) rotateY(-18deg) rotateZ(360deg);
+    }
+}
+
+@keyframes gyro-y {
+    from {
+        transform: rotateX(-58deg) rotateY(24deg) rotateZ(360deg);
+    }
+
+    to {
+        transform: rotateX(-58deg) rotateY(24deg) rotateZ(0deg);
+    }
+}
+
+@keyframes orb-levitate {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes halo-breathe {
+
+    0%,
+    100% {
+        opacity: 0.65;
+        transform: scale(0.95);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes sat-float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE & ACCESSIBILITY
+========================================================= */
+
+@media (max-width: 900px) {
+    .auth-floating-satellites {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-page {
+        padding: 16px;
+    }
+
+    .cyber-card {
+        border-radius: 22px;
+    }
+
+    .cyber-card::before {
+        border-radius: 22px;
+    }
+
+    .cyber-card::after,
+    .glass-refraction,
+    .cursor-spotlight {
+        inset: 1.5px;
+        border-radius: 20.5px;
+    }
+
+    .auth-content {
+        padding: 32px 22px;
+    }
+
+    .holo-core-wrapper {
+        width: 88px;
+        height: 88px;
+    }
+
+    .holo-orb {
+        width: 52px;
+        height: 52px;
+    }
+
+    .auth-content h1 {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-page *,
+    .auth-page *::before,
+    .auth-page *::after {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
 }

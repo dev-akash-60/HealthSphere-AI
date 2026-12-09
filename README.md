@@ -74,8 +74,12 @@ HealthSphere AI/
 |   │   ├── components/
 |   │   │   ├── AICore.jsx
 |   │   │   ├── AICoreDashboard.jsx
+|   |   |   ├── AppointmentModal.jsx
 |   │   │   ├── BackgroundAnimation.jsx
 |   │   │   ├── DashboardNavbar.jsx
+|   |   |   ├── DoctorCard.jsx
+|   |   |   ├── DoctorFilters.jsx
+|   |   |   ├── DoctorProfile.jsx
 |   │   │   ├── FeatureCard.jsx
 |   │   │   ├── PageTransition.jsx
 |   │   │   ├── ProtectedRoute.jsx

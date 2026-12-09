@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="100%" height="100%">
+  <defs>
+    
+    <clipPath id="sphere-clip">
+      <circle cx="200" cy="200" r="160" />
+    </clipPath>
+
+    
+    <radialGradient id="sphere-base" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#26C6DA" />
+      <stop offset="38%" stop-color="#0277BD" />
+      <stop offset="75%" stop-color="#1A237E" />
+      <stop offset="100%" stop-color="#311B92" />
+    </radialGradient>
+
+    
+    <radialGradient id="core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#40C4FF" stop-opacity="0.7" />
+      <stop offset="55%" stop-color="#00B0FF" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#00B0FF" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <linearGradient id="rim-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84FFFF" />
+      <stop offset="50%" stop-color="#29B6F6" />
+      <stop offset="100%" stop-color="#7C4DFF" />
+    </linearGradient>
+
+    
+    <linearGradient id="cross-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#80D8FF" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#0288D1" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#304FFE" stop-opacity="0.45" />
+    </linearGradient>
+
+    
+    <linearGradient id="cross-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E0F7FA" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#4FC3F7" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#8C9EFF" stop-opacity="0.8" />
+    </linearGradient>
+
+    
+    <linearGradient id="orbit-cyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84FFFF" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#00B0FF" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#7C4DFF" stop-opacity="0.85" />
+    </linearGradient>
+
+    
+    <linearGradient id="ecg-pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#84FFFF" />
+      <stop offset="30%" stop-color="#FFFFFF" />
+      <stop offset="70%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#B388FF" />
+    </linearGradient>
+
+    
+    <radialGradient id="node-sphere" cx="35%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="35%" stop-color="#40C4FF" />
+      <stop offset="80%" stop-color="#01579B" />
+      <stop offset="100%" stop-color="#1A237E" />
+    </radialGradient>
+
+    
+    <radialGradient id="glass-reflection" cx="30%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75" />
+      <stop offset="45%" stop-color="#80D8FF" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="bottom-bounce" cx="55%" cy="88%" r="40%">
+      <stop offset="0%" stop-color="#82B1FF" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#82B1FF" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <radialGradient id="sparkle-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="40%" stop-color="#84FFFF" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#84FFFF" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <filter id="pulse-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.5" result="blur1" />
+      <feGaussianBlur stdDeviation="11" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    
+    <filter id="element-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#050D24" flood-opacity="0.65" />
+    </filter>
+  </defs>
+
+  
+  <g>
+    
+    <circle cx="200" cy="200" r="160" fill="url(#sphere-base)" />
+    <circle cx="200" cy="200" r="160" fill="url(#core-glow)" />
+
+    
+    <g clip-path="url(#sphere-clip)">
+      
+      <g fill="none" stroke="#4FC3F7" stroke-width="1" stroke-opacity="0.22">
+        <ellipse cx="200" cy="200" rx="52" ry="160" />
+        <ellipse cx="200" cy="200" rx="105" ry="160" />
+        <ellipse cx="200" cy="200" rx="142" ry="160" />
+        <ellipse cx="200" cy="200" rx="160" ry="48" />
+        <ellipse cx="200" cy="200" rx="160" ry="102" />
+        <ellipse cx="200" cy="200" rx="160" ry="140" />
+      </g>
+
+      
+      <g fill="none" stroke="url(#orbit-cyan)" stroke-width="2.5" opacity="0.45">
+        <ellipse cx="200" cy="200" rx="168" ry="72" transform="rotate(-24 200 200)" />
+        <ellipse cx="200" cy="200" rx="168" ry="76" transform="rotate(28 200 200)" />
+        <ellipse cx="200" cy="200" rx="86" ry="164" transform="rotate(-15 200 200)" />
+      </g>
+
+      
+      <g filter="url(#element-shadow)">
+        <path d="M 164,114
+                 Q 164,104 174,104
+                 H 226
+                 Q 236,104 236,114
+                 V 164
+                 H 286
+                 Q 296,164 296,174
+                 V 226
+                 Q 296,236 286,236
+                 H 236
+                 V 286
+                 Q 236,296 226,296
+                 H 174
+                 Q 164,296 164,286
+                 V 236
+                 H 114
+                 Q 104,236 104,226
+                 V 174
+                 Q 104,164 114,164
+                 H 164 Z" fill="url(#cross-fill)" stroke="url(#cross-stroke)" stroke-width="2.5" />
+      </g>
+
+      
+      <g fill="none" stroke-linecap="round">
+        
+        <path d="M 48,136 A 168,74 -18 0,1 352,136" stroke="url(#orbit-cyan)" stroke-width="3.5" opacity="0.85" />
+        
+        <path d="M 52,262 A 168,74 16 0,0 348,262" stroke="url(#orbit-cyan)" stroke-width="3.5" opacity="0.85" />
+        
+        <path d="M 88,78 A 145,145 0 0,1 324,298" stroke="#40C4FF" stroke-width="2" opacity="0.55" />
+        <path d="M 312,82 A 145,145 0 0,0 82,302" stroke="#7C4DFF" stroke-width="2" opacity="0.55" />
+      </g>
+
+      
+      <g filter="url(#pulse-glow)">
+        
+        <path d="M 36,200 H 126 L 142,174 L 160,218 L 184,126 L 214,274 L 238,168 L 254,212 L 268,200 H 364" fill="none" stroke="#061533" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity="0.65" />
+        
+        <path d="M 36,200 H 126 L 142,174 L 160,218 L 184,126 L 214,274 L 238,168 L 254,212 L 268,200 H 364" fill="none" stroke="url(#ecg-pulse)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+        
+        <path d="M 36,200 H 126 L 142,174 L 160,218 L 184,126 L 214,274 L 238,168 L 254,212 L 268,200 H 364" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+
+      
+      <g filter="url(#element-shadow)">
+        
+        <circle cx="198" cy="78" r="11" fill="url(#node-sphere)" stroke="#B2EBF2" stroke-width="1.2" />
+        
+        <circle cx="308" cy="134" r="10.5" fill="url(#node-sphere)" stroke="#B388FF" stroke-width="1.2" />
+        
+        <circle cx="114" cy="278" r="12" fill="url(#node-sphere)" stroke="#84FFFF" stroke-width="1.2" />
+        
+        <circle cx="264" cy="306" r="10" fill="url(#node-sphere)" stroke="#B388FF" stroke-width="1.2" />
+      </g>
+
+      
+      <ellipse cx="145" cy="115" rx="108" ry="72" transform="rotate(-28 145 115)" fill="url(#glass-reflection)" />
+      <circle cx="200" cy="200" r="160" fill="url(#bottom-bounce)" />
+
+      
+      <g fill="url(#sparkle-grad)">
+        <circle cx="122" cy="118" r="14" opacity="0.85" />
+        <path d="M 122,102 L 124,116 L 138,118 L 124,120 L 122,134 L 120,120 L 106,118 L 120,116 Z" fill="#FFFFFF" />
+        <circle cx="294" cy="242" r="8" opacity="0.7" />
+        <path d="M 294,233 L 295,241 L 303,242 L 295,243 L 294,251 L 293,243 L 285,242 L 293,241 Z" fill="#FFFFFF" />
+      </g>
+    </g>
+
+    
+    <circle cx="200" cy="200" r="160" fill="none" stroke="url(#rim-grad)" stroke-width="3" />
+    <circle cx="200" cy="200" r="157" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.35" />
+  </g>
+</svg>

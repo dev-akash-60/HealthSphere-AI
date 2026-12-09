@@ -1,0 +1,211 @@
+/* =========================================
+   HEALTHSPHERE AI - GLOBAL BACKGROUND
+========================================= */
+
+.app-background {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    width: 100%;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+}
+
+/* =========================================
+   BACKGROUND CONTAINER
+========================================= */
+
+.background-container,
+.stars-container {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =========================================
+   STAR LAYERS
+========================================= */
+
+#stars,
+#stars2,
+#stars3 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    background: transparent;
+    pointer-events: none;
+    will-change: transform;
+}
+
+/* Small fast stars */
+#stars {
+    width: 2px;
+    height: 2px;
+    box-shadow:
+        85px 120px #fff, 210px 45px #fff, 340px 290px #fff, 480px 160px #fff,
+        620px 80px #fff, 750px 330px #fff, 890px 190px #fff, 1020px 70px #fff,
+        1180px 260px #fff, 1320px 140px #fff, 140px 460px #fff, 290px 580px #fff,
+        430px 410px #fff, 570px 630px #fff, 710px 490px #fff, 840px 710px #fff,
+        980px 520px #fff, 1110px 670px #fff, 1260px 440px #fff, 1390px 590px #fff,
+        190px 820px #fff, 380px 760px #fff, 650px 880px #fff, 920px 830px #fff,
+        1210px 890px #fff, 501px 1110px #fff, 1093px 1480px #fff, 904px 1741px #fff,
+        1550px 220px #fff, 1720px 540px #fff, 1840px 810px #fff, 1630px 1350px #fff;
+    animation: animStar 35s linear infinite !important;
+}
+
+#stars::after {
+    content: "";
+    position: absolute;
+    top: 2000px;
+    left: 0;
+    width: 2px;
+    height: 2px;
+    background: transparent;
+    box-shadow:
+        85px 120px #fff, 210px 45px #fff, 340px 290px #fff, 480px 160px #fff,
+        620px 80px #fff, 750px 330px #fff, 890px 190px #fff, 1020px 70px #fff,
+        1180px 260px #fff, 1320px 140px #fff, 140px 460px #fff, 290px 580px #fff,
+        430px 410px #fff, 570px 630px #fff, 710px 490px #fff, 840px 710px #fff,
+        980px 520px #fff, 1110px 670px #fff, 1260px 440px #fff, 1390px 590px #fff,
+        190px 820px #fff, 380px 760px #fff, 650px 880px #fff, 920px 830px #fff,
+        1210px 890px #fff, 501px 1110px #fff, 1093px 1480px #fff, 904px 1741px #fff,
+        1550px 220px #fff, 1720px 540px #fff, 1840px 810px #fff, 1630px 1350px #fff;
+}
+
+/* Medium stars */
+#stars2 {
+    width: 3px;
+    height: 3px;
+    box-shadow:
+        160px 210px #bae6fd, 410px 110px #fff, 690px 280px #fff, 940px 150px #bae6fd,
+        1230px 230px #fff, 250px 510px #fff, 530px 440px #bae6fd, 810px 590px #fff,
+        1080px 470px #fff, 1340px 530px #bae6fd, 310px 790px #fff, 740px 840px #fff,
+        1150px 760px #bae6fd, 693px 1378px #fff, 934px 1687px #fff, 1620px 390px #fff;
+    animation: animStar 70s linear infinite !important;
+}
+
+#stars2::after {
+    content: "";
+    position: absolute;
+    top: 2000px;
+    left: 0;
+    width: 3px;
+    height: 3px;
+    background: transparent;
+    box-shadow:
+        160px 210px #bae6fd, 410px 110px #fff, 690px 280px #fff, 940px 150px #bae6fd,
+        1230px 230px #fff, 250px 510px #fff, 530px 440px #bae6fd, 810px 590px #fff,
+        1080px 470px #fff, 1340px 530px #bae6fd, 310px 790px #fff, 740px 840px #fff,
+        1150px 760px #bae6fd, 693px 1378px #fff, 934px 1687px #fff, 1620px 390px #fff;
+}
+
+/* Large slow stars */
+#stars3 {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    box-shadow:
+        200px 180px rgba(83, 231, 255, 0.85),
+        640px 390px rgba(255, 255, 255, 0.9),
+        1050px 240px rgba(167, 139, 250, 0.85),
+        420px 680px rgba(255, 255, 255, 0.9),
+        910px 740px rgba(83, 231, 255, 0.85),
+        1290px 610px rgba(255, 255, 255, 0.9),
+        1450px 1150px rgba(167, 139, 250, 0.85),
+        600px 1650px rgba(255, 255, 255, 0.9);
+    animation: animStar 110s linear infinite !important;
+}
+
+#stars3::after {
+    content: "";
+    position: absolute;
+    top: 2000px;
+    left: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow:
+        200px 180px rgba(83, 231, 255, 0.85),
+        640px 390px rgba(255, 255, 255, 0.9),
+        1050px 240px rgba(167, 139, 250, 0.85),
+        420px 680px rgba(255, 255, 255, 0.9),
+        910px 740px rgba(83, 231, 255, 0.85),
+        1290px 610px rgba(255, 255, 255, 0.9),
+        1450px 1150px rgba(167, 139, 250, 0.85),
+        600px 1650px rgba(255, 255, 255, 0.9);
+}
+
+/* =========================================
+   MAIN APP CONTENT
+========================================= */
+
+.app-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes animStar {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+
+    to {
+        transform: translate3d(0, -2000px, 0);
+    }
+}
+/* =========================================
+   RESPONSIVE: MOBILE STAR DENSITY (<= 768px)
+========================================= */
+
+@media (max-width: 768px) {
+
+    #stars,
+    #stars::after {
+        box-shadow:
+            24px 65px #fff, 78px 140px #fff, 135px 40px #fff, 192px 195px #fff,
+            248px 110px #fff, 310px 75px #fff, 368px 165px #fff, 45px 280px #fff,
+            110px 340px #fff, 165px 260px #fff, 225px 390px #fff, 290px 315px #fff,
+            352px 420px #fff, 395px 250px #fff, 32px 510px #fff, 95px 590px #fff,
+            154px 480px #fff, 212px 640px #fff, 275px 550px #fff, 338px 680px #fff,
+            385px 530px #fff, 58px 770px #fff, 128px 840px #fff, 188px 740px #fff,
+            255px 890px #fff, 318px 810px #fff, 372px 930px #fff, 42px 1040px #fff,
+            115px 1160px #fff, 180px 1090px #fff, 245px 1240px #fff, 310px 1140px #fff,
+            365px 1310px #fff, 65px 1420px #fff, 145px 1510px #fff, 220px 1460px #fff,
+            295px 1590px #fff, 360px 1680px #fff, 85px 1790px #fff, 195px 1860px #fff,
+            285px 1940px #fff, 375px 1890px #fff;
+    }
+
+    #stars2,
+    #stars2::after {
+        box-shadow:
+            48px 120px #bae6fd, 142px 230px #fff, 238px 95px #fff, 335px 275px #bae6fd,
+            72px 430px #fff, 178px 520px #bae6fd, 282px 410px #fff, 378px 560px #fff,
+            55px 710px #bae6fd, 162px 820px #fff, 265px 730px #bae6fd, 355px 880px #fff,
+            88px 1080px #fff, 210px 1210px #bae6fd, 325px 1130px #fff, 120px 1490px #bae6fd,
+            260px 1620px #fff, 365px 1750px #bae6fd, 95px 1910px #fff;
+    }
+
+    #stars3,
+    #stars3::after {
+        box-shadow:
+            68px 170px rgba(83, 231, 255, 0.85),
+            245px 310px rgba(255, 255, 255, 0.9),
+            115px 540px rgba(167, 139, 250, 0.85),
+            330px 690px rgba(255, 255, 255, 0.9),
+            85px 960px rgba(83, 231, 255, 0.85),
+            275px 1190px rgba(255, 255, 255, 0.9),
+            150px 1480px rgba(167, 139, 250, 0.85),
+            320px 1780px rgba(255, 255, 255, 0.9);
+    }
+}

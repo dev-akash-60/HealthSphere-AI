@@ -8,8 +8,8 @@ function AICore() {
             position: "symptoms",
         },
         {
-            icon: "📄",
-            name: "Reports",
+            icon: "🧑‍⚕️",
+            name: "Doctor Appointment",
             position: "reports",
         },
         {
@@ -18,7 +18,7 @@ function AICore() {
             position: "xray",
         },
         {
-            icon: "🩹",
+            icon: "👱🏻",
             name: "Skin AI",
             position: "skin",
         },

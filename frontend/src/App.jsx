@@ -1,4 +1,3 @@
-
 import {
     BrowserRouter,
     Routes,
@@ -6,9 +5,7 @@ import {
     useLocation
 } from "react-router-dom";
 
-import {
-    AnimatePresence
-} from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 
 // PAGES
 import LandingPage from "./pages/LandingPage";
@@ -22,7 +19,8 @@ import SkinDisease from "./pages/SkinDisease";
 import XrayAnalysis from "./pages/XrayAnalysis";
 import Chatbot from "./pages/Chatbot";
 import MedicineRecommendation from "./pages/MedicineRecommendation";
-import DoctorRecommendation from "./pages/DoctorRecommendation";
+import DoctorAppointment from "./pages/DoctorAppointment";
+import MyAppointments from "./pages/MyAppointments";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
@@ -30,6 +28,7 @@ import NotFound from "./pages/NotFound";
 // COMPONENTS
 import PageTransition from "./components/PageTransition";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Background from "./components/Background";
 
 // CONTEXT
 import { AuthProvider } from "./context/AuthContext";
@@ -39,97 +38,50 @@ function AnimatedRoutes() {
     const location = useLocation();
 
     return (
-        <AnimatePresence mode="wait">
-            <PageTransition key={location.pathname}>
-                <Routes location={location}>
-                    {/* PUBLIC ROUTES */}
+        <Background>
+            <AnimatePresence mode="wait">
+                <PageTransition key={location.pathname}>
+                    <Routes location={location}>
 
-                    <Route
-                        path="/"
-                        element={<LandingPage />}
-                    />
+                        {/* PUBLIC ROUTES */}
 
-                    <Route
-                        path="/login"
-                        element={<Login />}
-                    />
+                        <Route path="/" element={<LandingPage />} />
+                        <Route path="/login" element={<Login />} />
+                        <Route path="/register" element={<Register />} />
 
-                    <Route
-                        path="/register"
-                        element={<Register />}
-                    />
+                        {/* PROTECTED ROUTES */}
 
-                    {/* PROTECTED ROUTES */}
+                        <Route element={<ProtectedRoute />}>
 
-                    <Route element={<ProtectedRoute />}>
-                        <Route
-                            path="/dashboard"
-                            element={<Dashboard />}
-                        />
+                            <Route path="/dashboard" element={<Dashboard />} />
+                            <Route path="/symptoms" element={<Symptoms />} />
+                            <Route path="/symptom-prediction" element={<SymptomPrediction />} />
+                            <Route path="/report-analysis" element={<ReportAnalysis />} />
+                            <Route path="/skin-disease" element={<SkinDisease />} />
+                            <Route path="/xray-analysis" element={<XrayAnalysis />} />
+                            <Route path="/chatbot" element={<Chatbot />} />
+                            <Route path="/medicine" element={<MedicineRecommendation />} />
 
-                        <Route
-                            path="/symptoms"
-                            element={<Symptoms />}
-                        />
+                            {/* DOCTOR APPOINTMENTS */}
 
-                        <Route
-                            path="/symptom-prediction"
-                            element={<SymptomPrediction />}
-                        />
+                            <Route path="/doctor" element={<DoctorAppointment />} />
+                            <Route path="/my-appointments" element={<MyAppointments />} />
 
-                        <Route
-                            path="/report-analysis"
-                            element={<ReportAnalysis />}
-                        />
+                            <Route path="/profile" element={<Profile />} />
+                            <Route path="/settings" element={<Settings />} />
 
-                        <Route
-                            path="/skin-disease"
-                            element={<SkinDisease />}
-                        />
+                        </Route>
 
-                        <Route
-                            path="/xray-analysis"
-                            element={<XrayAnalysis />}
-                        />
+                        {/* FALLBACK */}
 
-                        <Route
-                            path="/chatbot"
-                            element={<Chatbot />}
-                        />
+                        <Route path="*" element={<NotFound />} />
 
-                        <Route
-                            path="/medicine"
-                            element={<MedicineRecommendation />}
-                        />
-
-                        <Route
-                            path="/doctor"
-                            element={<DoctorRecommendation />}
-                        />
-
-                        <Route
-                            path="/profile"
-                            element={<Profile />}
-                        />
-
-                        <Route
-                            path="/settings"
-                            element={<Settings />}
-                        />
-                    </Route>
-
-                    {/* 404 */}
-
-                    <Route
-                        path="*"
-                        element={<NotFound />}
-                    />
-                </Routes>
-            </PageTransition>
-        </AnimatePresence>
+                    </Routes>
+                </PageTransition>
+            </AnimatePresence>
+        </Background>
     );
 }
-
 
 function App() {
     return (
