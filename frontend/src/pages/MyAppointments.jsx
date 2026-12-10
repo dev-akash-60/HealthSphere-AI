@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -15,8 +14,8 @@ import {
     IndianRupee,
     ClipboardList
 } from "lucide-react";
-
 import "../styles/myAppointments.css";
+import { doctors } from "../data/doctors";
 
 const STORAGE_KEY = "healthsphere_appointments";
 
@@ -67,6 +66,8 @@ function saveAppointments(appointments) {
 }
 
 function AppointmentCard({ appointment, onCancel }) {
+    const [imageError, setImageError] = useState(false);
+
     const isCancelled = appointment.status === "Cancelled";
     const isCompleted = appointment.status === "Completed";
 
@@ -75,6 +76,22 @@ function AppointmentCard({ appointment, onCancel }) {
         : isCompleted
             ? "completed"
             : "upcoming";
+
+    // Match the specific doctor from the doctors array
+    const matchedDoctor = useMemo(() => {
+        if (!Array.isArray(doctors)) return null;
+        return (
+            doctors.find((doc) => doc.id === appointment.doctorId) ||
+            doctors.find(
+                (doc) =>
+                    doc.name?.toLowerCase() ===
+                    appointment.doctorName?.toLowerCase()
+            ) ||
+            null
+        );
+    }, [appointment.doctorId, appointment.doctorName]);
+
+    const doctorImage = appointment.doctorImage || matchedDoctor?.image;
 
     return (
         <motion.article
@@ -88,7 +105,17 @@ function AppointmentCard({ appointment, onCancel }) {
             <div className="my-appointment-card-top">
                 <div className="my-appointment-doctor">
                     <div className="my-appointment-avatar">
-                        <UserRound size={25} />
+                        {doctorImage && !imageError ? (
+                            <img
+                                className="doctor-image"
+                                src={doctorImage}
+                                alt={appointment.doctorName || "Doctor profile"}
+                                loading="lazy"
+                                onError={() => setImageError(true)}
+                            />
+                        ) : (
+                            <UserRound size={25} />
+                        )}
                     </div>
 
                     <div>

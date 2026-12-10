@@ -1,5 +1,4 @@
-
-import { useState, useRef, useLayoutEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -21,104 +20,57 @@ function AppointmentModal({
     onConfirmBooking,
     anchorRect,
 }) {
-    const [consultationType, setConsultationType] = useState(
-        doctor?.consultationType?.[0] || "In-person"
-    );
-
+    const [consultationType, setConsultationType] = useState("In-person");
     const [selectedDate, setSelectedDate] = useState("");
     const [selectedTime, setSelectedTime] = useState("");
     const [reason, setReason] = useState("");
     const [error, setError] = useState("");
 
-    const modalRef = useRef(null);
+    // Reset form state whenever a new doctor is opened
+    useEffect(() => {
+        if (doctor) {
+            setConsultationType(doctor.consultationType?.[0] || "In-person");
+            setSelectedDate("");
+            setSelectedTime("");
+            setReason("");
+            setError("");
+        }
+    }, [doctor]);
 
-    const [position, setPosition] = useState({
-        top: 16,
-        left: 16,
-        ready: false,
-    });
+    // Safely resolve origin whether anchorRect is a DOMRect, { x, y }, or DOM element
+    const initialOffset = useMemo(() => {
+        if (!anchorRect || typeof window === "undefined") {
+            return { x: 0, y: 28, scale: 0.94 };
+        }
 
-    // Position the popup near the clicked Book button.
-    useLayoutEffect(() => {
-        if (!doctor) return;
+        const rect =
+            typeof anchorRect.getBoundingClientRect === "function"
+                ? anchorRect.getBoundingClientRect()
+                : anchorRect;
 
-        const calculatePosition = () => {
-            const modal = modalRef.current;
-            if (!modal) return;
+        const buttonCenterX =
+            typeof rect.left === "number"
+                ? rect.left + (rect.width || 0) / 2
+                : typeof rect.x === "number"
+                    ? rect.x
+                    : window.innerWidth / 2;
 
-            const rect = modal.getBoundingClientRect();
+        const buttonCenterY =
+            typeof rect.top === "number"
+                ? rect.top + (rect.height || 0) / 2
+                : typeof rect.y === "number"
+                    ? rect.y
+                    : window.innerHeight / 2;
 
-            const viewportWidth = window.innerWidth;
-            const viewportHeight = window.innerHeight;
-
-            const margin = 16;
-            const gap = 12;
-
-            const modalWidth = rect.width;
-            const modalHeight = rect.height;
-
-            let left;
-            let top;
-
-            if (anchorRect) {
-                // Align the popup with the clicked button.
-                left = anchorRect.left;
-
-                // Keep the popup inside the horizontal viewport.
-                left = Math.max(
-                    margin,
-                    Math.min(left, viewportWidth - modalWidth - margin)
-                );
-
-                const spaceBelow =
-                    viewportHeight - anchorRect.bottom - gap;
-
-                const spaceAbove = anchorRect.top - gap;
-
-                // Prefer opening below the clicked button.
-                if (spaceBelow >= modalHeight || spaceBelow >= spaceAbove) {
-                    top = anchorRect.bottom + gap;
-                } else {
-                    top = anchorRect.top - modalHeight - gap;
-                }
-
-                // Keep the popup inside the vertical viewport.
-                top = Math.max(
-                    margin,
-                    Math.min(top, viewportHeight - modalHeight - margin)
-                );
-            } else {
-                // Fallback: center the popup if no button position is supplied.
-                left = Math.max(
-                    margin,
-                    (viewportWidth - modalWidth) / 2
-                );
-
-                top = Math.max(
-                    margin,
-                    (viewportHeight - modalHeight) / 2
-                );
-            }
-
-            setPosition({
-                top,
-                left,
-                ready: true,
-            });
+        return {
+            x: buttonCenterX - window.innerWidth / 2,
+            y: buttonCenterY - window.innerHeight / 2,
+            scale: 0.14,
         };
+    }, [anchorRect]);
 
-        // Wait until the modal has rendered before measuring it.
-        requestAnimationFrame(calculatePosition);
-
-        window.addEventListener("resize", calculatePosition);
-
-        return () => {
-            window.removeEventListener("resize", calculatePosition);
-        };
-    }, [doctor, anchorRect]);
-
-    // Prevent background scrolling while the popup is open.
-    useLayoutEffect(() => {
+    // Prevent background scrolling while the modal is open
+    useEffect(() => {
         if (!doctor) return;
 
         const previousOverflow = document.body.style.overflow;
@@ -129,8 +81,8 @@ function AppointmentModal({
         };
     }, [doctor]);
 
-    // Close popup with Escape key.
-    useLayoutEffect(() => {
+    // Close modal with Escape key
+    useEffect(() => {
         if (!doctor) return;
 
         const handleKeyDown = (event) => {
@@ -145,8 +97,6 @@ function AppointmentModal({
             window.removeEventListener("keydown", handleKeyDown);
         };
     }, [doctor, onClose]);
-
-    if (!doctor) return null;
 
     const handleBooking = () => {
         setError("");
@@ -186,223 +136,242 @@ function AppointmentModal({
         onConfirmBooking(appointment);
     };
 
+    if (typeof document === "undefined") return null;
+
     return createPortal(
         <AnimatePresence>
-            <motion.div
-                className="appointment-modal-overlay"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={onClose}
-            >
+            {doctor && (
                 <motion.div
-                    ref={modalRef}
-                    className="appointment-modal"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-labelledby="appointment-modal-title"
-                    style={{
-                        position: "fixed",
-                        top: position.top,
-                        left: position.left,
-                        visibility: position.ready ? "visible" : "hidden",
-                    }}
-                    initial={{ opacity: 0, scale: 0.97 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.97 }}
-                    transition={{ duration: 0.2 }}
-                    onClick={(event) => event.stopPropagation()}
+                    className="appointment-modal-overlay"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.22 }}
+                    onClick={onClose}
                 >
-                    {/* Header */}
-                    <div className="appointment-modal-header">
-                        <div>
-                            <span className="appointment-modal-eyebrow">
-                                HEALTHSPHERE AI
-                            </span>
+                    <motion.div
+                        className="appointment-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="appointment-modal-title"
+                        style={{ margin: "auto" }}
+                        initial={{
+                            opacity: 0,
+                            x: initialOffset.x,
+                            y: initialOffset.y,
+                            scale: initialOffset.scale,
+                        }}
+                        animate={{
+                            opacity: 1,
+                            x: 0,
+                            y: 0,
+                            scale: 1,
+                        }}
+                        exit={{
+                            opacity: 0,
+                            x: initialOffset.x,
+                            y: initialOffset.y,
+                            scale: initialOffset.scale,
+                        }}
+                        transition={{
+                            type: "spring",
+                            stiffness: 340,
+                            damping: 30,
+                            mass: 0.85,
+                        }}
+                        onClick={(event) => event.stopPropagation()}
+                    >
+                        {/* Header */}
+                        <div className="appointment-modal-header">
+                            <div>
+                                <span className="appointment-modal-eyebrow">
+                                    HEALTHSPHERE AI
+                                </span>
 
-                            <h2 id="appointment-modal-title">
-                                Book Appointment
-                            </h2>
+                                <h2 id="appointment-modal-title">
+                                    Book Appointment
+                                </h2>
 
-                            <p>
-                                Schedule your consultation with a doctor.
-                            </p>
+                                <p>
+                                    Schedule your consultation with a doctor.
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={onClose}
+                                className="appointment-modal-close"
+                                aria-label="Close appointment form"
+                            >
+                                <X size={21} />
+                            </button>
                         </div>
 
-                        <button
-                            type="button"
-                            onClick={onClose}
-                            className="appointment-modal-close"
-                            aria-label="Close appointment form"
-                        >
-                            <X size={21} />
-                        </button>
-                    </div>
+                        {/* Doctor Summary */}
+                        <div className="appointment-doctor-summary">
+                            <div className="appointment-doctor-avatar">
+                                {doctor.image ? (
+                                    <img
+                                        src={doctor.image}
+                                        alt={doctor.name}
+                                    />
+                                ) : (
+                                    <UserRound size={25} />
+                                )}
+                            </div>
 
-                    {/* Doctor Summary */}
-                    <div className="appointment-doctor-summary">
-                        <div className="appointment-doctor-avatar">
-                            {doctor.image ? (
-                                <img
-                                    src={doctor.image}
-                                    alt={doctor.name}
-                                />
-                            ) : (
-                                <UserRound size={25} />
-                            )}
+                            <div className="appointment-doctor-info">
+                                <span>{doctor.specialization}</span>
+                                <h3>{doctor.name}</h3>
+                                <p>{doctor.qualification}</p>
+
+                                <small>
+                                    <MapPin size={13} />
+                                    {doctor.hospital}, {doctor.location}
+                                </small>
+                            </div>
+
+                            <div className="appointment-doctor-fee">
+                                <small>Consultation Fee</small>
+                                <strong>₹{doctor.consultationFee}</strong>
+                            </div>
                         </div>
 
-                        <div className="appointment-doctor-info">
-                            <span>{doctor.specialization}</span>
-                            <h3>{doctor.name}</h3>
-                            <p>{doctor.qualification}</p>
+                        {/* Consultation Type */}
+                        <div className="appointment-form-section">
+                            <div className="appointment-section-title">
+                                <Video size={18} />
+                                <h3>Consultation Type</h3>
+                            </div>
 
-                            <small>
-                                <MapPin size={13} />
-                                {doctor.hospital}, {doctor.location}
-                            </small>
+                            <div className="consultation-choice-grid">
+                                {doctor.consultationType.map((type) => (
+                                    <button
+                                        type="button"
+                                        key={type}
+                                        className={`consultation-choice ${consultationType === type ? "active" : ""
+                                            }`}
+                                        onClick={() => setConsultationType(type)}
+                                    >
+                                        {type === "Online" ? (
+                                            <Video size={19} />
+                                        ) : (
+                                            <MapPin size={19} />
+                                        )}
+
+                                        <span>{type}</span>
+
+                                        {consultationType === type && (
+                                            <CheckCircle2 size={16} />
+                                        )}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
 
-                        <div className="appointment-doctor-fee">
-                            <small>Consultation Fee</small>
-                            <strong>₹{doctor.consultationFee}</strong>
-                        </div>
-                    </div>
-
-                    {/* Consultation Type */}
-                    <div className="appointment-form-section">
-                        <div className="appointment-section-title">
-                            <Video size={18} />
-                            <h3>Consultation Type</h3>
-                        </div>
-
-                        <div className="consultation-choice-grid">
-                            {doctor.consultationType.map((type) => (
-                                <button
-                                    type="button"
-                                    key={type}
-                                    className={`consultation-choice ${consultationType === type ? "active" : ""
-                                        }`}
-                                    onClick={() => setConsultationType(type)}
-                                >
-                                    {type === "Online" ? (
-                                        <Video size={19} />
-                                    ) : (
-                                        <MapPin size={19} />
-                                    )}
-
-                                    <span>{type}</span>
-
-                                    {consultationType === type && (
-                                        <CheckCircle2 size={16} />
-                                    )}
-                                </button>
-                            ))}
-                        </div>
-                    </div>
-
-                    {/* Date and Time Picker */}
-                    <div className="appointment-form-section">
-                        <TimeSlotPicker
-                            doctor={doctor}
-                            selectedDate={selectedDate}
-                            selectedTime={selectedTime}
-                            onDateChange={(date) => {
-                                setSelectedDate(date);
-                                setError("");
-                            }}
-                            onTimeChange={(time) => {
-                                setSelectedTime(time);
-                                setError("");
-                            }}
-                        />
-                    </div>
-
-                    {/* Appointment Reason */}
-                    <div className="appointment-form-section">
-                        <div className="appointment-section-title">
-                            <FileText size={18} />
-                            <h3>Reason for Consultation</h3>
+                        {/* Date and Time Picker */}
+                        <div className="appointment-form-section">
+                            <TimeSlotPicker
+                                doctor={doctor}
+                                selectedDate={selectedDate}
+                                selectedTime={selectedTime}
+                                onDateChange={(date) => {
+                                    setSelectedDate(date);
+                                    setError("");
+                                }}
+                                onTimeChange={(time) => {
+                                    setSelectedTime(time);
+                                    setError("");
+                                }}
+                            />
                         </div>
 
-                        <textarea
-                            className="appointment-reason-input"
-                            placeholder="Briefly describe the reason for your visit (optional)..."
-                            value={reason}
-                            onChange={(event) => setReason(event.target.value)}
-                            rows={4}
-                            maxLength={500}
-                        />
+                        {/* Appointment Reason */}
+                        <div className="appointment-form-section">
+                            <div className="appointment-section-title">
+                                <FileText size={18} />
+                                <h3>Reason for Consultation</h3>
+                            </div>
 
-                        <div className="appointment-character-count">
-                            {reason.length}/500 characters
-                        </div>
-                    </div>
+                            <textarea
+                                className="appointment-reason-input"
+                                placeholder="Briefly describe the reason for your visit (optional)..."
+                                value={reason}
+                                onChange={(event) => setReason(event.target.value)}
+                                rows={4}
+                                maxLength={500}
+                            />
 
-                    {/* Booking Summary */}
-                    <div className="appointment-booking-summary">
-                        <div>
-                            <span>Consultation Fee</span>
-                            <strong>
-                                <IndianRupee size={15} />
-                                {doctor.consultationFee}
-                            </strong>
+                            <div className="appointment-character-count">
+                                {reason.length}/500 characters
+                            </div>
                         </div>
 
-                        <div>
-                            <span>Consultation</span>
-                            <strong>{consultationType}</strong>
+                        {/* Booking Summary */}
+                        <div className="appointment-booking-summary">
+                            <div>
+                                <span>Consultation Fee</span>
+                                <strong>
+                                    <IndianRupee size={15} />
+                                    {doctor.consultationFee}
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>Consultation</span>
+                                <strong>{consultationType}</strong>
+                            </div>
+
+                            <div>
+                                <span>Appointment Date</span>
+                                <strong>{selectedDate || "Not selected"}</strong>
+                            </div>
+
+                            <div>
+                                <span>Time Slot</span>
+                                <strong>{selectedTime || "Not selected"}</strong>
+                            </div>
                         </div>
 
-                        <div>
-                            <span>Appointment Date</span>
-                            <strong>{selectedDate || "Not selected"}</strong>
+                        {/* Error Message */}
+                        {error && (
+                            <motion.div
+                                className="appointment-error-message"
+                                initial={{ opacity: 0, y: -5 }}
+                                animate={{ opacity: 1, y: 0 }}
+                            >
+                                {error}
+                            </motion.div>
+                        )}
+
+                        {/* Footer */}
+                        <div className="appointment-modal-footer">
+                            <button
+                                type="button"
+                                className="appointment-cancel-button"
+                                onClick={onClose}
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                type="button"
+                                className="appointment-confirm-button"
+                                onClick={handleBooking}
+                            >
+                                Confirm Booking
+                                <ArrowRight size={17} />
+                            </button>
                         </div>
 
-                        <div>
-                            <span>Time Slot</span>
-                            <strong>{selectedTime || "Not selected"}</strong>
-                        </div>
-                    </div>
-
-                    {/* Error Message */}
-                    {error && (
-                        <motion.div
-                            className="appointment-error-message"
-                            initial={{ opacity: 0, y: -5 }}
-                            animate={{ opacity: 1, y: 0 }}
-                        >
-                            {error}
-                        </motion.div>
-                    )}
-
-                    {/* Footer */}
-                    <div className="appointment-modal-footer">
-                        <button
-                            type="button"
-                            className="appointment-cancel-button"
-                            onClick={onClose}
-                        >
-                            Cancel
-                        </button>
-
-                        <button
-                            type="button"
-                            className="appointment-confirm-button"
-                            onClick={handleBooking}
-                        >
-                            Confirm Booking
-                            <ArrowRight size={17} />
-                        </button>
-                    </div>
-
-                    <p className="appointment-demo-disclaimer">
-                        Demo booking only. No real appointment is reserved,
-                        no payment is processed, and the displayed doctor
-                        information has not been verified.
-                    </p>
+                        <p className="appointment-demo-disclaimer">
+                            Demo booking only. No real appointment is reserved,
+                            no payment is processed, and the displayed doctor
+                            information has not been verified.
+                        </p>
+                    </motion.div>
                 </motion.div>
-            </motion.div>
+            )}
         </AnimatePresence>,
         document.body
     );
