@@ -5,6 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from App.Chatbot.routes import router as chatbot_router
 from App.Routes.disease_prediction import router as disease_router
 from App.XRay.routes import router as xray_router
+from App.Routes.skin_disease import router as skin_disease_router
+from App.DietPlanner.routes import router as diet_router
 
 
 # =========================================================
@@ -62,7 +64,11 @@ app.include_router(
 app.include_router(
     xray_router
 )
+# skin disease
+app.include_router(skin_disease_router)
 
+# diet
+app.include_router(diet_router)
 
 # =========================================================
 # HOME ROUTE

@@ -21,6 +21,8 @@ import {
     Sparkles,
     Stethoscope,
     UserRound,
+    Utensils,
+    FileText,
     Zap,
 } from "lucide-react";
 
@@ -104,14 +106,23 @@ const modules = [
         tone: "green",
     },
     {
-        title: "Medicine AI",
+        title: "Medical Report AI",
         description:
-            "Explore medicine-related information with your health tools.",
-        icon: Pill,
-        path: "/medicine",
+            "Analyze medical reports, identify health parameters, and understand test results with AI-powered assistance.",
+        icon: FileText,
+        path: "/report-analysis",
         category: "HEALTH TOOLS",
         tone: "orange",
     },
+    { 
+        title: "Diet Planner",
+        description:
+            "Generate personalized nutrition targets, explore balanced meals, and build an AI-assisted daily diet plan.",
+        icon: Utensils,
+        path: "/diet-planner",
+        category: "AI NUTRITION",
+        tone: "green",
+    }
 ];
 
 // Animation variants
@@ -680,7 +691,7 @@ function Dashboard() {
                     </div>
 
                     <div className="module-count">
-                        <span>06</span>
+                        <span>07</span>
 
                         <div>
                             <strong>Healthcare modules</strong>

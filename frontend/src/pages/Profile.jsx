@@ -190,7 +190,7 @@ function Profile() {
                                     readOnly
                                     disabled
                                 />
-                                <small>Email is managed through Firebase Authentication.</small>
+                                <small>Email.</small>
                             </div>
 
                             <div className="profile-field full-width">

@@ -1,5 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import GlowCursor from "../components/GlowCursor";
+import {
+    motion,
+    AnimatePresence,
+    useScroll,
+    useTransform,
+    useSpring
+} from "framer-motion";
 import {
     CalendarDays,
     Clock,
@@ -51,10 +58,63 @@ function formatTime(time) {
     });
 }
 
+function getEffectiveStatus(appointment) {
+    if (appointment.status === "Cancelled") return "Cancelled";
+    if (appointment.status === "Completed") return "Completed";
+
+    if (!appointment.appointmentDate) {
+        return appointment.status || "Upcoming";
+    }
+
+    const [year, month, day] = appointment.appointmentDate.split("-").map(Number);
+    let hours = 23;
+    let minutes = 59;
+
+    if (appointment.appointmentTime) {
+        const timeMatch = appointment.appointmentTime
+            .trim()
+            .match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
+        if (timeMatch) {
+            hours = Number(timeMatch[1]);
+            minutes = Number(timeMatch[2]);
+            const modifier = timeMatch[3]?.toUpperCase();
+
+            if (modifier === "PM" && hours < 12) hours += 12;
+            if (modifier === "AM" && hours === 12) hours = 0;
+        }
+    }
+
+    const appointmentDateTime = new Date(year, month - 1, day, hours, minutes, 0);
+
+    if (!Number.isNaN(appointmentDateTime.getTime()) && appointmentDateTime < new Date()) {
+        return "Completed";
+    }
+
+    return "Upcoming";
+}
+
 function getAppointments() {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
-        return stored ? JSON.parse(stored) : [];
+        if (!stored) return [];
+
+        const parsed = JSON.parse(stored);
+        let hasChanges = false;
+
+        const normalized = parsed.map((apt) => {
+            const effectiveStatus = getEffectiveStatus(apt);
+            if (apt.status !== effectiveStatus) {
+                hasChanges = true;
+                return { ...apt, status: effectiveStatus };
+            }
+            return apt;
+        });
+
+        if (hasChanges) {
+            saveAppointments(normalized);
+        }
+
+        return normalized;
     } catch (error) {
         console.error("Unable to load appointments:", error);
         return [];
@@ -77,7 +137,6 @@ function AppointmentCard({ appointment, onCancel }) {
             ? "completed"
             : "upcoming";
 
-    // Match the specific doctor from the doctors array
     const matchedDoctor = useMemo(() => {
         if (!Array.isArray(doctors)) return null;
         return (
@@ -97,10 +156,16 @@ function AppointmentCard({ appointment, onCancel }) {
         <motion.article
             className="my-appointment-card"
             layout
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97 }}
-            transition={{ duration: 0.25 }}
+            initial={{ opacity: 0, y: 28, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+                type: "spring",
+                stiffness: 260,
+                damping: 26,
+                mass: 0.9
+            }}
         >
             <div className="my-appointment-card-top">
                 <div className="my-appointment-doctor">
@@ -229,6 +294,22 @@ function AppointmentCard({ appointment, onCancel }) {
 function MyAppointments() {
     const [appointments, setAppointments] = useState([]);
     const [activeFilter, setActiveFilter] = useState("All");
+    const pageRef = useRef(null);
+
+    const { scrollYProgress } = useScroll({
+        target: pageRef,
+        offset: ["start start", "end end"]
+    });
+
+    const smoothProgress = useSpring(scrollYProgress, {
+        stiffness: 140,
+        damping: 24,
+        restDelta: 0.001
+    });
+
+    const heroIconY = useTransform(smoothProgress, [0, 0.4], [0, -24]);
+    const heroIconRotate = useTransform(smoothProgress, [0, 0.4], [0, -6]);
+    const heroContentY = useTransform(smoothProgress, [0, 0.4], [0, -10]);
 
     useEffect(() => {
         setAppointments(getAppointments());
@@ -246,18 +327,15 @@ function MyAppointments() {
         );
     }, [appointments, activeFilter]);
 
-    const appointmentCounts = useMemo(() => ({
-        all: appointments.length,
-        upcoming: appointments.filter(
-            (item) => item.status === "Upcoming"
-        ).length,
-        completed: appointments.filter(
-            (item) => item.status === "Completed"
-        ).length,
-        cancelled: appointments.filter(
-            (item) => item.status === "Cancelled"
-        ).length
-    }), [appointments]);
+    const appointmentCounts = useMemo(
+        () => ({
+            all: appointments.length,
+            upcoming: appointments.filter((item) => item.status === "Upcoming").length,
+            completed: appointments.filter((item) => item.status === "Completed").length,
+            cancelled: appointments.filter((item) => item.status === "Cancelled").length
+        }),
+        [appointments]
+    );
 
     const handleCancelAppointment = (appointmentId) => {
         const confirmed = window.confirm(
@@ -277,165 +355,197 @@ function MyAppointments() {
     };
 
     return (
-        <main className="my-appointments-page">
-
-            {/* PAGE HEADER */}
-
-            <motion.section
-                className="my-appointments-hero"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-            >
-                <div className="my-appointments-hero-content">
-                    <span className="my-appointments-eyebrow">
-                        HEALTHSPHERE AI · APPOINTMENT CENTER
-                    </span>
-
-                    <h1>
-                        My <span>Appointments</span>
-                    </h1>
-
-                    <p>
-                        Manage your consultations, review booking details,
-                        and keep track of your appointments in one place.
-                    </p>
-                </div>
-
-                <div className="my-appointments-hero-icon">
-                    <CalendarCheck size={65} strokeWidth={1.2} />
-                </div>
-            </motion.section>
-
-            {/* APPOINTMENT STATISTICS */}
-
-            <section className="appointment-summary-grid">
-
-                <div className="appointment-summary-card">
-                    <div className="appointment-summary-icon cyan">
-                        <ClipboardList size={21} />
-                    </div>
-
-                    <div>
-                        <span>Total Appointments</span>
-                        <h2>{appointmentCounts.all}</h2>
-                    </div>
-                </div>
-
-                <div className="appointment-summary-card">
-                    <div className="appointment-summary-icon teal">
-                        <CalendarDays size={21} />
-                    </div>
-
-                    <div>
-                        <span>Upcoming</span>
-                        <h2>{appointmentCounts.upcoming}</h2>
-                    </div>
-                </div>
-
-                <div className="appointment-summary-card">
-                    <div className="appointment-summary-icon green">
-                        <CalendarCheck size={21} />
-                    </div>
-
-                    <div>
-                        <span>Completed</span>
-                        <h2>{appointmentCounts.completed}</h2>
-                    </div>
-                </div>
-
-                <div className="appointment-summary-card">
-                    <div className="appointment-summary-icon red">
-                        <CalendarX size={21} />
-                    </div>
-
-                    <div>
-                        <span>Cancelled</span>
-                        <h2>{appointmentCounts.cancelled}</h2>
-                    </div>
-                </div>
-
-            </section>
-
-            {/* FILTERS */}
-
-            <section className="my-appointments-content">
-
-                <div className="my-appointments-toolbar">
-                    <div>
-                        <h2>Appointment History</h2>
-                        <p>View and manage your consultation bookings.</p>
-                    </div>
-
-                    <div className="appointment-filter-tabs">
-                        {filters.map((filter) => (
-                            <button
-                                key={filter}
-                                type="button"
-                                className={
-                                    activeFilter === filter ? "active" : ""
-                                }
-                                onClick={() => setActiveFilter(filter)}
-                            >
-                                {filter}
-                            </button>
-                        ))}
-                    </div>
-                </div>
-
-                {/* APPOINTMENT LIST */}
-
-                {filteredAppointments.length > 0 ? (
-                    <div className="my-appointments-list">
-                        <AnimatePresence mode="popLayout">
-                            {filteredAppointments.map((appointment) => (
-                                <AppointmentCard
-                                    key={appointment.id}
-                                    appointment={appointment}
-                                    onCancel={handleCancelAppointment}
-                                />
-                            ))}
-                        </AnimatePresence>
-                    </div>
-                ) : (
-                    <motion.div
-                        className="appointments-empty-state"
-                        initial={{ opacity: 0, y: 15 }}
+        <>
+            {/* Subtle top scroll progress bar */}
+            <motion.div
+                className="ma-scroll-progress"
+                style={{ scaleX: smoothProgress }}
+            />
+            {/*
+            <GlowCursor
+                color="#3b82f6"
+                secondaryColor="#8b5cf6"
+                intensity={1.25}
+                trailWidth={2.5}
+                linger={1.2}
+                glow={1.2}
+                hotspot={0.75}
+                followSpeed={0.65}
+                clickBurst
+                quality="medium"
+                theme="dark"
+            >*/}
+                <main className="my-appointments-page" ref={pageRef}>
+                    {/* PAGE HEADER */}
+                    <motion.section
+                        className="my-appointments-hero"
+                        initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5 }}
                     >
-                        <div className="appointments-empty-icon">
-                            <Stethoscope size={35} />
+                        <motion.div
+                            className="my-appointments-hero-content"
+                            style={{ y: heroContentY }}
+                        >
+                            <span className="my-appointments-eyebrow">
+                                HEALTHSPHERE AI · APPOINTMENT CENTER
+                            </span>
+
+                            <h1>
+                                My <span>Appointments</span>
+                            </h1>
+
+                            <p>
+                                Manage your consultations, review booking details,
+                                and keep track of your appointments in one place.
+                            </p>
+                        </motion.div>
+
+                        <motion.div
+                            className="my-appointments-hero-icon"
+                            style={{ y: heroIconY, rotate: heroIconRotate }}
+                        >
+                            <CalendarCheck size={65} strokeWidth={1.2} />
+                        </motion.div>
+                    </motion.section>
+
+                    {/* APPOINTMENT STATISTICS */}
+                    <motion.section
+                        className="appointment-summary-grid"
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, amount: 0.2 }}
+                        variants={{
+                            hidden: {},
+                            visible: {
+                                transition: { staggerChildren: 0.08 }
+                            }
+                        }}
+                    >
+                        {[
+                            {
+                                label: "Total Appointments",
+                                value: appointmentCounts.all,
+                                iconClass: "cyan",
+                                Icon: ClipboardList
+                            },
+                            {
+                                label: "Upcoming",
+                                value: appointmentCounts.upcoming,
+                                iconClass: "teal",
+                                Icon: CalendarDays
+                            },
+                            {
+                                label: "Completed",
+                                value: appointmentCounts.completed,
+                                iconClass: "green",
+                                Icon: CalendarCheck
+                            },
+                            {
+                                label: "Cancelled",
+                                value: appointmentCounts.cancelled,
+                                iconClass: "red",
+                                Icon: CalendarX
+                            }
+                        ].map(({ label, value, iconClass, Icon }) => (
+                            <motion.div
+                                key={label}
+                                className="appointment-summary-card"
+                                variants={{
+                                    hidden: { opacity: 0, y: 20, scale: 0.97 },
+                                    visible: {
+                                        opacity: 1,
+                                        y: 0,
+                                        scale: 1,
+                                        transition: {
+                                            type: "spring",
+                                            stiffness: 280,
+                                            damping: 24
+                                        }
+                                    }
+                                }}
+                            >
+                                <div className={`appointment-summary-icon ${iconClass}`}>
+                                    <Icon size={21} />
+                                </div>
+                                <div>
+                                    <span>{label}</span>
+                                    <h2>{value}</h2>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </motion.section>
+
+                    {/* FILTERS & LIST */}
+                    <section className="my-appointments-content">
+                        <div className="my-appointments-toolbar">
+                            <div>
+                                <h2>Appointment History</h2>
+                                <p>View and manage your consultation bookings.</p>
+                            </div>
+
+                            <div className="appointment-filter-tabs">
+                                {filters.map((filter) => (
+                                    <button
+                                        key={filter}
+                                        type="button"
+                                        className={
+                                            activeFilter === filter ? "active" : ""
+                                        }
+                                        onClick={() => setActiveFilter(filter)}
+                                    >
+                                        {filter}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
 
-                        <h3>
-                            {activeFilter === "All"
-                                ? "No Appointments Yet"
-                                : `No ${activeFilter} Appointments`}
-                        </h3>
+                        {/* APPOINTMENT LIST */}
+                        {filteredAppointments.length > 0 ? (
+                            <div className="my-appointments-list">
+                                <AnimatePresence mode="popLayout">
+                                    {filteredAppointments.map((appointment) => (
+                                        <AppointmentCard
+                                            key={appointment.id}
+                                            appointment={appointment}
+                                            onCancel={handleCancelAppointment}
+                                        />
+                                    ))}
+                                </AnimatePresence>
+                            </div>
+                        ) : (
+                            <motion.div
+                                className="appointments-empty-state"
+                                initial={{ opacity: 0, y: 15 }}
+                                animate={{ opacity: 1, y: 0 }}
+                            >
+                                <div className="appointments-empty-icon">
+                                    <Stethoscope size={35} />
+                                </div>
 
-                        <p>
-                            {activeFilter === "All"
-                                ? "Your booked consultations will appear here. Find a doctor and schedule your first appointment."
-                                : "There are currently no appointments in this category."}
-                        </p>
-                    </motion.div>
-                )}
+                                <h3>
+                                    {activeFilter === "All"
+                                        ? "No Appointments Yet"
+                                        : `No ${activeFilter} Appointments`}
+                                </h3>
 
-            </section>
+                                <p>
+                                    {activeFilter === "All"
+                                        ? "Your booked consultations will appear here. Find a doctor and schedule your first appointment."
+                                        : "There are currently no appointments in this category."}
+                                </p>
+                            </motion.div>
+                        )}
+                    </section>
 
-            {/* DEMO NOTICE */}
-
-            <div className="my-appointments-demo-notice">
-                <CalendarCheck size={17} />
-
-                <p>
-                    <strong>Demo appointment system:</strong> Bookings are
-                    stored locally in this browser. They are not sent to
-                    hospitals or doctors, and no real appointment is confirmed.
-                </p>
-            </div>
-
-        </main>
+                    {/* FOOTER NOTICE */}
+                    <div className="my-appointments-demo-notice">
+                        <CalendarCheck size={17} />
+                        <p>Powered by HealthSphere AI</p>
+                    </div>
+                </main>
+            {/*</GlowCursor>*/}
+        </>
     );
 }
 

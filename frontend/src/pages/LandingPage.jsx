@@ -3,17 +3,18 @@ import AICore from "../components/AICore";
 import BackgroundAnimation from "../components/BackgroundAnimation";
 import FeatureCard from "../components/FeatureCard";
 import logo from "../assets/logo2.svg";
+import GlowCursor from "../components/GlowCursor";
 import { useNavigate } from "react-router-dom";
 
 
 function LandingPage() {
     const navigate = useNavigate();
-    
     return (
         <div className="landing-page">
 
             {/* Animated Background */}
             <BackgroundAnimation />
+            
 
             {/* ================= NAVBAR ================= */}
             <motion.nav
@@ -21,6 +22,7 @@ function LandingPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
             >
+                
                 <h2>HealthSphere AI</h2>
 
                 <div className="nav-links">
@@ -488,8 +490,6 @@ function LandingPage() {
                                 into one unified platform.
                             </p>
 
-                            
-
                         </div>
 
 
@@ -722,8 +722,7 @@ function LandingPage() {
                             substitute for professional medical advice.
                         </p>
                     </div>
-
-                </footer>
+                </footer>                
 
             </main>
 

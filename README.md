@@ -50,11 +50,23 @@ HealthSphere AI/
 │   │   │   ├── prompts.py
 │   │   │   ├── routes.py
 │   │   │   ├── service.py
-│   │   │   └── utils.py
+|   |   |   ├── utils.py
+│   │   │   └── voice_service.py
+|   |   ├──Doctor/
+|   |   |   ├── __init_.py
+|   |   |   ├── data.py
+|   |   |   ├── routes.py
+|   |   |   └── service.py
 │   │   ├── models/
+|   |   |   ├── disease_features.pkl
+|   |   |   ├── disease_prediction_model.pkl
+|   |   |   ├── fracture_prediction_model.keras
+|   |   |   ├── xray_validator_v2.keras
+|   |   |   └──
 │   │   ├── Routes/
 │   │   │   └── disease_prediction.py
 │   │   ├── Services/
+|   |   |   └── disease_prediction_service.py
 │   │   ├── utils/
 │   │   │   ├── config.py
 │   │   │   └── main.py
@@ -75,6 +87,7 @@ HealthSphere AI/
 |   │   │   ├── AICore.jsx
 |   │   │   ├── AICoreDashboard.jsx
 |   |   |   ├── AppointmentModal.jsx
+|   |   |   ├── Background.jsx
 |   │   │   ├── BackgroundAnimation.jsx
 |   │   │   ├── DashboardNavbar.jsx
 |   |   |   ├── DoctorCard.jsx
@@ -83,10 +96,14 @@ HealthSphere AI/
 |   │   │   ├── FeatureCard.jsx
 |   │   │   ├── PageTransition.jsx
 |   │   │   ├── ProtectedRoute.jsx
+|   |   |   ├── RecommendedDoctors.jsx
+|   |   |   ├── TimeSlotPicker.jsx
 |   │   │   └── TransitionOverlay.jsx
 |   │   ├── context/
 |   │   │   ├── AuthContext.jsx
 |   │   │   └── ThemeContext.jsx
+|   |   ├── Data/
+|   |   |   └── doctors.js
 |   │   ├── firebase/
 |   │   │   └── firebase.jsx
 |   │   ├── layouts/
@@ -99,6 +116,7 @@ HealthSphere AI/
 |   │   │   ├── LandingPage.jsx
 |   │   │   ├── Login.jsx
 |   │   │   ├── MedicineRecommendation.jsx
+|   |   |   ├── MyAppointment.jsx
 |   │   │   ├── NotFound.jsx
 |   │   │   ├── Profile.jsx
 |   │   │   ├── Register.jsx
@@ -111,14 +129,23 @@ HealthSphere AI/
 |   │   ├── services/
 |   │   │   ├── api.js
 |   │   │   ├── authService.js
+|   |   |   ├── doctorAppointmentService.js
+|   |   |   ├── pcm-processor.js
 |   │   │   └── predictionService.js
 |   │   ├── styles/
 |   │   │   │   ├── auth.css
+|   |   |   |   ├── background.css
 |   │   │   │   ├── chatbot.css
 |   │   │   │   ├── dashboardHome.css
+|   |   |   |   ├── doctorAppointment.css
+|   |   |   |   ├── doctorComponent.css
 |   │   │   │   ├── global.css
 |   │   │   │   ├── landing.css
 |   │   │   │   ├── login.css
+|   |   |   |   ├── myAppointment.css
+|   |   |   |   ├── navbar.css
+|   |   |   |   ├── pageTransition.css
+|   |   |   |   ├── profile.css
 |   │   │   │   ├── responsive.css
 |   │   │   │   ├── symptomPrediction.css
 |   │   │   │   ├── symptoms.css

@@ -47,3 +47,8 @@ desktop.ini
 *.temp
 *.swp
 *.swo
+
+## Testing Models
+best_efficientnet_skin.keras
+skin_disease_model.keras
+efficientnet_40layers_backup.keras

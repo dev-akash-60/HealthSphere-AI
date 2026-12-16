@@ -2,6 +2,9 @@
    HEALTHSPHERE AI
    MY APPOINTMENTS PAGE
 ========================================= */
+html {
+    scroll-behavior: smooth;
+}
 .my-appointments-page {
     --ma-cyan: #38bdf8;
     --ma-teal: #2dd4bf;
@@ -740,5 +743,54 @@
     .appointment-filter-tabs button {
         padding: 8px 10px;
         font-size: 9px;
+    }
+}
+/* Subtle top scroll progress bar */
+.ma-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    z-index: 100;
+    transform-origin: 0% 50%;
+    background: linear-gradient(90deg, var(--ma-teal), var(--ma-cyan));
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+    pointer-events: none;
+}
+
+/* GPU-accelerated card hover & scroll smoothness */
+.my-appointment-card {
+    padding: 22px;
+    border: 1px solid var(--ma-border);
+    border-radius: 17px;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(12px);
+    will-change: transform, opacity;
+    transition:
+        border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.3s ease;
+}
+
+.my-appointment-card:hover {
+    border-color: rgba(56, 189, 248, 0.3);
+    background: rgba(15, 26, 48, 0.85);
+    box-shadow: 0 14px 34px rgba(2, 8, 23, 0.45);
+}
+
+.my-appointments-hero-icon,
+.my-appointments-hero-content {
+    will-change: transform;
+}
+
+/* Respect user OS motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .ma-scroll-progress {
+        display: none;
     }
 }

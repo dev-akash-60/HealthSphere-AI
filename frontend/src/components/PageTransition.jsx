@@ -214,6 +214,101 @@ const PageTransition = ({ children }) => {
             scope: stairParentRef,
         }
     );
+    /*
+    useGSAP(
+        () => {
+            const stairs = stairParentRef.current?.querySelectorAll(".stair");
+            const page = pageRef.current;
+            const overlay = stairParentRef.current;
+
+            if (!stairs?.length || !page || !overlay) return;
+
+            // Always make the page visible before starting
+            gsap.set(page, {
+                opacity: 1,
+                scale: 1,
+                clearProps: "transform",
+            });
+
+            gsap.set(overlay, {
+                display: "block",
+                visibility: "visible",
+            });
+
+            gsap.set(stairs, {
+                y: "-100%",
+                height: "100%",
+            });
+
+            const timeline = gsap.timeline({
+                onComplete: () => {
+                    gsap.set(overlay, {
+                        display: "none",
+                        visibility: "hidden",
+                    });
+
+                    gsap.set(page, {
+                        opacity: 1,
+                        scale: 1,
+                    });
+                },
+            });
+
+            timeline.to(stairs, {
+                y: "0%",
+                duration: 0.7,
+                stagger: {
+                    amount: 0.3,
+                },
+                ease: "power4.inOut",
+            });
+
+            timeline.to(stairs, {
+                y: "100%",
+                duration: 0.7,
+                stagger: {
+                    each: 0.07,
+                    from: "start",
+                },
+                ease: "power2.inOut",
+            });
+
+            timeline.set(stairs, {
+                y: "-100%",
+            });
+
+            timeline.to(
+                page,
+                {
+                    opacity: 1,
+                    scale: 1,
+                    duration: 0.5,
+                    ease: "power2.out",
+                },
+                "-=0.1"
+            );
+
+            return () => {
+                timeline.kill();
+
+                // Never leave the incoming page invisible
+                gsap.set(page, {
+                    opacity: 1,
+                    scale: 1,
+                });
+
+                gsap.set(overlay, {
+                    display: "none",
+                    visibility: "hidden",
+                });
+            };
+        },
+        {
+            dependencies: [location.pathname],
+            scope: stairParentRef,
+            revertOnUpdate: true,
+        }
+    );*/
 
 
     return (

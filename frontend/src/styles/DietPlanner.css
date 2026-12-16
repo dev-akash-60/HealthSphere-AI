@@ -1,0 +1,1053 @@
+/* ==========================================================================
+   HEALTHSPHERE AI - NUTRISPHERE DIET PLANNER STYLESHEET (60FPS OPTIMIZED)
+   ========================================================================== */
+
+:root {
+    --bg-obsidian: #030712;
+    --bg-navy: #071426;
+    --surface-card: rgba(9, 20, 38, 0.94);
+    --surface-card-alt: rgba(6, 15, 30, 0.96);
+    --border-subtle: rgba(56, 189, 248, 0.18);
+    --accent-cyan: #38bdf8;
+    --accent-teal: #2dd4bf;
+    --accent-purple: #8b5cf6;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 12px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@keyframes rotateGlow {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes floatParticleGPU {
+    0% {
+        transform: translate3d(0, 0, 0) scale(0.9);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.85;
+    }
+
+    85% {
+        opacity: 0.85;
+    }
+
+    100% {
+        transform: translate3d(var(--drift-x, 40px), -105vh, 0) scale(1.15);
+        opacity: 0;
+    }
+}
+
+@keyframes pulseOrb {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.04);
+    }
+}
+
+@keyframes spinLoader {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================================
+   SCROLL REVEAL ANIMATIONS (GPU COMPOSITED)
+   ========================================================================== */
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.985);
+    transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    will-change: auto;
+}
+
+/* ==========================================================================
+   BASE PAGE & GPU FLOATING PARTICLES
+   ========================================================================== */
+
+.diet-planner-page {
+    position: relative;
+    min-height: 100vh;
+    padding: 2.5rem clamp(1rem, 4vw, 3.5rem) 5rem;
+    background:
+        radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.13), transparent 38%),
+        radial-gradient(circle at 88% 18%, rgba(139, 92, 246, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(45, 212, 191, 0.08), transparent 45%),
+        linear-gradient(160deg, var(--bg-obsidian) 0%, var(--bg-navy) 55%, #040b16 100%);
+    color: var(--text-primary);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: clip;
+    isolation: isolate;
+}
+
+.diet-particles-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+    contain: strict;
+}
+
+.diet-particles-layer .particle {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    will-change: transform, opacity;
+    animation: floatParticleGPU linear infinite;
+}
+
+.particle.p1 {
+    left: 6%;
+    width: 4px;
+    height: 4px;
+    background: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8;
+    animation-duration: 16s;
+    animation-delay: -2s;
+    --drift-x: 35px;
+}
+
+.particle.p2 {
+    left: 14%;
+    width: 3px;
+    height: 3px;
+    background: #2dd4bf;
+    box-shadow: 0 0 8px #2dd4bf;
+    animation-duration: 21s;
+    animation-delay: -9s;
+    --drift-x: -40px;
+}
+
+.particle.p3 {
+    left: 23%;
+    width: 5px;
+    height: 5px;
+    background: #8b5cf6;
+    box-shadow: 0 0 12px #8b5cf6;
+    animation-duration: 19s;
+    animation-delay: -5s;
+    --drift-x: 50px;
+}
+
+.particle.p4 {
+    left: 32%;
+    width: 3px;
+    height: 3px;
+    background: #ffffff;
+    box-shadow: 0 0 8px #38bdf8;
+    animation-duration: 24s;
+    animation-delay: -14s;
+    --drift-x: -25px;
+}
+
+.particle.p5 {
+    left: 41%;
+    width: 4px;
+    height: 4px;
+    background: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8;
+    animation-duration: 18s;
+    animation-delay: -7s;
+    --drift-x: 30px;
+}
+
+.particle.p6 {
+    left: 50%;
+    width: 3px;
+    height: 3px;
+    background: #2dd4bf;
+    box-shadow: 0 0 8px #2dd4bf;
+    animation-duration: 22s;
+    animation-delay: -11s;
+    --drift-x: -45px;
+}
+
+.particle.p7 {
+    left: 59%;
+    width: 5px;
+    height: 5px;
+    background: #38bdf8;
+    box-shadow: 0 0 12px #38bdf8;
+    animation-duration: 17s;
+    animation-delay: -3s;
+    --drift-x: 40px;
+}
+
+.particle.p8 {
+    left: 68%;
+    width: 3px;
+    height: 3px;
+    background: #8b5cf6;
+    box-shadow: 0 0 10px #8b5cf6;
+    animation-duration: 23s;
+    animation-delay: -16s;
+    --drift-x: -35px;
+}
+
+.particle.p9 {
+    left: 76%;
+    width: 4px;
+    height: 4px;
+    background: #2dd4bf;
+    box-shadow: 0 0 10px #2dd4bf;
+    animation-duration: 20s;
+    animation-delay: -8s;
+    --drift-x: 28px;
+}
+
+.particle.p10 {
+    left: 84%;
+    width: 3px;
+    height: 3px;
+    background: #ffffff;
+    box-shadow: 0 0 8px #ffffff;
+    animation-duration: 25s;
+    animation-delay: -12s;
+    --drift-x: -30px;
+}
+
+.particle.p11 {
+    left: 91%;
+    width: 4px;
+    height: 4px;
+    background: #38bdf8;
+    box-shadow: 0 0 10px #38bdf8;
+    animation-duration: 18s;
+    animation-delay: -6s;
+    --drift-x: -20px;
+}
+
+.particle.p12 {
+    left: 96%;
+    width: 3px;
+    height: 3px;
+    background: #8b5cf6;
+    box-shadow: 0 0 9px #8b5cf6;
+    animation-duration: 22s;
+    animation-delay: -15s;
+    --drift-x: 25px;
+}
+
+.diet-planner-page>section {
+    max-width: 1240px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY & TAGS
+   ========================================================================== */
+
+.diet-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    margin-bottom: 0.85rem;
+}
+
+.diet-section-heading {
+    margin-bottom: 1.75rem;
+}
+
+.diet-section-heading h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.4rem;
+    background: linear-gradient(135deg, #ffffff 30%, #bae6fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.diet-section-heading p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+}
+
+/* ==========================================================================
+   HERO SECTION & AI ORB
+   ========================================================================== */
+
+.diet-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 2.5rem clamp(1.5rem, 4vw, 3rem);
+    margin-bottom: 2.5rem;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, rgba(11, 26, 51, 0.94), rgba(7, 16, 34, 0.96));
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.diet-hero-content {
+    max-width: 650px;
+}
+
+.diet-hero-content h1 {
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0 0 0.75rem;
+    line-height: 1.1;
+}
+
+.diet-hero-content h1 span {
+    background: linear-gradient(120deg, var(--accent-cyan), var(--accent-teal), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.diet-hero-content p {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+}
+
+/* GPU-Composited Rotating AI Orb */
+.diet-hero-orb {
+    position: relative;
+    width: 132px;
+    height: 132px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    padding: 3px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 36px rgba(56, 189, 248, 0.24);
+}
+
+.diet-hero-orb::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160%;
+    height: 160%;
+    background: conic-gradient(var(--accent-cyan),
+            var(--accent-purple),
+            var(--accent-teal),
+            var(--accent-cyan));
+    animation: rotateGlow 6s linear infinite;
+    will-change: transform;
+}
+
+.diet-orb-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #102a4e, #040b18 80%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: pulseOrb 7s ease-in-out infinite;
+}
+
+.diet-orb-inner span {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    background: linear-gradient(135deg, #fff, var(--accent-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.diet-orb-inner small {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--accent-teal);
+    margin-top: 2px;
+}
+
+/* ==========================================================================
+   PROFILE FORM SECTION
+   ========================================================================== */
+
+.diet-form-section {
+    padding: 2.25rem clamp(1.25rem, 3.5vw, 2.75rem);
+    margin-bottom: 3rem;
+    border-radius: var(--radius-xl);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 20px 50px rgba(2, 6, 23, 0.55);
+}
+
+.diet-input-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
+}
+
+.diet-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.diet-input-group.full-width {
+    grid-column: 1 / -1;
+    margin-top: 0.35rem;
+}
+
+.diet-input-group label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    letter-spacing: 0.02em;
+}
+
+.diet-input-group input,
+.diet-input-group select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(4, 11, 24, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    box-sizing: border-box;
+}
+
+.diet-input-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.diet-input-group input:focus,
+.diet-input-group select:focus {
+    border-color: var(--accent-cyan);
+    background: rgba(7, 20, 38, 0.98);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+.diet-input-group select option {
+    background: #071426;
+    color: #f8fafc;
+}
+
+/* Diet Preference Pill Buttons */
+.diet-preference-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+}
+
+.diet-option {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(4, 11, 24, 0.82);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.diet-option:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+.diet-option.active {
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(139, 92, 246, 0.26));
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.2);
+}
+
+/* Error Banner */
+.diet-error {
+    margin-top: 1.25rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-md);
+    background: rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(244, 63, 94, 0.42);
+    color: #fda4af;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Submit CTA Button */
+.generate-diet-button {
+    margin-top: 1.75rem;
+    width: 100%;
+    padding: 1rem 1.75rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--accent-cyan), #2563eb 55%, var(--accent-purple));
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.generate-diet-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 38px rgba(56, 189, 248, 0.42);
+    filter: brightness(1.06);
+}
+
+.generate-diet-button:disabled {
+    opacity: 0.72;
+    cursor: not-allowed;
+}
+
+.diet-loader {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spinLoader 0.75s linear infinite;
+}
+
+/* ==========================================================================
+   RESULTS SECTION
+   ========================================================================== */
+
+.diet-results {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+}
+
+/* Body Metrics Grid */
+.nutrition-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+}
+
+.nutrition-metric-card {
+    position: relative;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, rgba(11, 25, 48, 0.95), rgba(6, 14, 28, 0.98));
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.nutrition-metric-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 18px 36px rgba(56, 189, 248, 0.16);
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+    margin-bottom: 0.55rem;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.15;
+    margin-bottom: 0.45rem;
+}
+
+.metric-value small {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-left: 0.3rem;
+}
+
+.metric-description {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    text-transform: capitalize;
+}
+
+/* ==========================================================================
+   MACRONUTRIENT TARGET CARDS
+   ========================================================================== */
+
+.macro-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.macro-card {
+    padding: 1.4rem 1.6rem;
+    border-radius: var(--radius-lg);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.macro-card:hover {
+    transform: translateY(-3px);
+}
+
+.macro-card span {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.macro-card strong {
+    font-size: 1.45rem;
+    font-weight: 800;
+}
+
+.macro-card.protein {
+    border-left: 4px solid var(--accent-cyan);
+}
+
+.macro-card.protein strong {
+    color: var(--accent-cyan);
+}
+
+.macro-card.carbs {
+    border-left: 4px solid var(--accent-teal);
+}
+
+.macro-card.carbs strong {
+    color: var(--accent-teal);
+}
+
+.macro-card.fats {
+    border-left: 4px solid var(--accent-purple);
+}
+
+.macro-card.fats strong {
+    color: #c4b5fd;
+}
+
+/* ==========================================================================
+   MEAL PLAN CARDS (GPU-ACCELERATED GLOW BORDER)
+   ========================================================================== */
+
+.meal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.meal-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.75rem;
+    border-radius: var(--radius-xl);
+    background: var(--surface-card-alt);
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+    transition: transform 0.25s ease;
+    z-index: 0;
+}
+
+.meal-card::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 180%;
+    height: 180%;
+    background: conic-gradient(rgba(56, 189, 248, 0.15) 0deg,
+            rgba(45, 212, 191, 0.75) 90deg,
+            rgba(139, 92, 246, 0.75) 210deg,
+            rgba(56, 189, 248, 0.15) 360deg);
+    animation: rotateGlow 9s linear infinite;
+    will-change: transform;
+    z-index: -2;
+}
+
+.meal-card::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    border-radius: calc(var(--radius-xl) - 1.5px);
+    background: linear-gradient(165deg, #0b182e, #050c1a);
+    z-index: -1;
+}
+
+.meal-card:hover {
+    transform: translateY(-4px);
+}
+
+.meal-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.meal-eyebrow {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--accent-teal);
+    margin-bottom: 0.25rem;
+}
+
+.meal-card-header h3 {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.meal-calories {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    white-space: nowrap;
+}
+
+.meal-food-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin: 1.25rem 0;
+}
+
+.meal-food-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(3, 9, 20, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.food-information {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.food-information strong {
+    font-size: 0.96rem;
+    color: var(--text-primary);
+}
+
+.food-information span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: capitalize;
+}
+
+.food-warning {
+    margin-top: 0.25rem;
+    font-size: 0.76rem;
+    color: #fbbf24;
+}
+
+.food-portion {
+    padding: 0.3rem 0.7rem;
+    border-radius: 8px;
+    background: rgba(45, 212, 191, 0.12);
+    color: var(--accent-teal);
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.meal-nutrition-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    text-align: center;
+}
+
+.meal-nutrition-summary div span {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.meal-nutrition-summary div strong {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   DAILY SUMMARY & RECOMMENDATIONS
+   ========================================================================== */
+
+.daily-nutrition-card,
+.diet-recommendations {
+    padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+    border-radius: var(--radius-xl);
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+}
+
+.daily-nutrition-card h2,
+.diet-recommendations h2 {
+    margin: 0 0 1.25rem;
+    font-size: 1.55rem;
+    color: var(--text-primary);
+}
+
+.daily-total-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+}
+
+.daily-total-item {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(4, 11, 24, 0.82);
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    text-align: center;
+}
+
+.daily-total-item span {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.daily-total-item strong {
+    font-size: 1.1rem;
+    color: var(--accent-cyan);
+}
+
+.diet-recommendations p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    margin: 0 0 1.1rem;
+}
+
+.diet-recommendations ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.diet-recommendations li {
+    position: relative;
+    padding: 0.85rem 1rem 0.85rem 2.25rem;
+    border-radius: var(--radius-md);
+    background: rgba(4, 11, 24, 0.76);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+    line-height: 1.5;
+}
+
+.diet-recommendations li::before {
+    content: "✦";
+    position: absolute;
+    left: 0.9rem;
+    top: 0.85rem;
+    color: var(--accent-teal);
+    font-size: 0.9rem;
+}
+
+.diet-disclaimer {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS & REDUCED MOTION
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .nutrition-metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .daily-total-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .diet-hero {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+        padding: 1.25rem 1.2rem;
+        gap: 1rem;
+        margin-bottom: 1.75rem;
+        border-radius: var(--radius-lg);
+    }
+
+    .diet-hero-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .diet-hero .diet-tag {
+        font-size: 0.62rem;
+        padding: 0.25rem 0.65rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .diet-hero-content h1 {
+        font-size: 1.65rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .diet-hero-content p {
+        font-size: 0.86rem;
+        line-height: 1.45;
+    }
+
+    .diet-hero-orb {
+        width: 78px;
+        height: 78px;
+        padding: 2.5px;
+        flex-shrink: 0;
+    }
+
+    .diet-orb-inner span {
+        font-size: 1.15rem;
+    }
+
+    .diet-orb-inner small {
+        font-size: 0.5rem;
+        letter-spacing: 0.12em;
+    }
+
+    .diet-input-grid,
+    .macro-grid,
+    .meal-grid,
+    .diet-preference-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .diet-hero {
+        padding: 1rem 0.95rem;
+        gap: 0.75rem;
+        margin-bottom: 1.35rem;
+    }
+
+    .diet-hero .diet-tag {
+        font-size: 0.58rem;
+        letter-spacing: 0.08em;
+        padding: 0.22rem 0.55rem;
+    }
+
+    .diet-hero-content h1 {
+        font-size: 1.4rem;
+    }
+
+    .diet-hero-content p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .diet-hero-orb {
+        width: 66px;
+        height: 66px;
+        padding: 2px;
+    }
+
+    .diet-orb-inner span {
+        font-size: 1rem;
+    }
+
+    .diet-orb-inner small {
+        font-size: 0.44rem;
+        letter-spacing: 0.1em;
+    }
+
+    .nutrition-metrics-grid,
+    .daily-total-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .diet-planner-page {
+        padding-top: 1.25rem;
+    }
+}
