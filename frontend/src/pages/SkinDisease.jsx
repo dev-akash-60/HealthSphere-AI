@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { recordAIActivity } from "../utils/healthStats";
 import "../styles/skinDisease.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
@@ -7,6 +8,39 @@ function formatDiseaseName(name = "") {
     return name
         .replaceAll("_", " ")
         .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function deriveSkinRiskLevel(result) {
+    const disease = (result?.predicted_disease || "").toLowerCase();
+    const confidence = Number(result?.confidence || 0);
+
+    const highRiskKeywords = [
+        "melanoma",
+        "carcinoma",
+        "malignant",
+        "basal",
+        "squamous",
+        "cancer",
+    ];
+    const moderateRiskKeywords = [
+        "actinic",
+        "keratosis",
+        "psoriasis",
+        "eczema",
+        "dermatitis",
+        "infection",
+        "tinea",
+        "herpes",
+    ];
+
+    if (highRiskKeywords.some((kw) => disease.includes(kw))) {
+        return confidence >= 40 ? "HIGH" : "MODERATE";
+    }
+    if (moderateRiskKeywords.some((kw) => disease.includes(kw))) {
+        return confidence >= 65 ? "HIGH" : "MODERATE";
+    }
+    if (confidence >= 80) return "MODERATE";
+    return "LOW";
 }
 
 export default function SkinDisease() {
@@ -135,6 +169,13 @@ export default function SkinDisease() {
             }
 
             setResult(data.result);
+
+            // Sync prediction count, risk level & health score to Dashboard
+            recordAIActivity({
+                module: "skin-disease",
+                incrementPrediction: true,
+                riskLevel: deriveSkinRiskLevel(data.result),
+            });
         } catch (err) {
             setError(err.message || "Unable to connect to the diagnostic server.");
         } finally {
@@ -190,7 +231,6 @@ export default function SkinDisease() {
 
                         <div className="skin-card-heading">
                             <div className="heading-left">
-
                                 <h2>Specimen Input</h2>
                                 <span className="sub-label">Optical Capture Chamber</span>
                             </div>
@@ -349,7 +389,26 @@ export default function SkinDisease() {
                                     </>
                                 ) : (
                                     <>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scan-box preview-icon"><path d="M12 12v5.5" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M7.264 9.252 12 12l4.737-2.748" /><path d="M7.995 8.514A2 2 0 0 0 7 10.244v3.516a2 2 0 0 0 .996 1.73l3 1.74a2 2 0 0 0 2.008 0l3-1.74A2 2 0 0 0 17 13.76v-3.517a2 2 0 0 0-.995-1.73l-3-1.742a2 2 0 0 0-1.892-.064z" /></svg>
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            width="16"
+                                            height="16"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            strokeWidth="3"
+                                            strokeLinecap="round"
+                                            strokeLinejoin="round"
+                                            className="lucide lucide-scan-box preview-icon"
+                                        >
+                                            <path d="M12 12v5.5" />
+                                            <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                                            <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                                            <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                                            <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                                            <path d="M7.264 9.252 12 12l4.737-2.748" />
+                                            <path d="M7.995 8.514A2 2 0 0 0 7 10.244v3.516a2 2 0 0 0 .996 1.73l3 1.74a2 2 0 0 0 2.008 0l3-1.74A2 2 0 0 0 17 13.76v-3.517a2 2 0 0 0-.995-1.73l-3-1.742a2 2 0 0 0-1.892-.064z" />
+                                        </svg>
                                         Analyze Skin Image
                                     </>
                                 )}

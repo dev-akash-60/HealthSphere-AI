@@ -1,6 +1,6 @@
-
 import React, { useEffect, useRef, useState } from "react";
 import api from "../services/api";
+import { recordAIActivity } from "../utils/healthStats";
 
 import {
     Upload,
@@ -9,9 +9,6 @@ import {
     FileImage,
     ShieldCheck,
     AlertTriangle,
-    Loader2,
-    LoaderPinwheel,
-    BoneFracture,
     ScanEye,
     Activity,
     Bone,
@@ -185,6 +182,17 @@ const normalizeResult = (data) => {
     };
 };
 
+const deriveXrayRiskLevel = (normalized) => {
+    if (normalized?.isFractured === true) {
+        const pct = getPercentage(normalized.fractureConfidence);
+        return pct !== null && pct < 60 ? "MODERATE" : "HIGH";
+    }
+    if (normalized?.isFractured === false) {
+        return "LOW";
+    }
+    return null;
+};
+
 const XrayAnalysis = () => {
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
@@ -331,6 +339,15 @@ const XrayAnalysis = () => {
             }
 
             setResult(normalized);
+
+            // Sync valid X-ray prediction count, risk level & health score to Dashboard
+            if (normalized.isXray === true) {
+                recordAIActivity({
+                    module: "xray-analysis",
+                    incrementPrediction: true,
+                    riskLevel: deriveXrayRiskLevel(normalized),
+                });
+            }
         } catch (err) {
             console.error("X-ray analysis error:", err);
 
@@ -367,9 +384,6 @@ const XrayAnalysis = () => {
 
     return (
         <div className="xray-page">
-
-           
-
             {/* PAGE HEADER */}
             <div className="xray-header">
                 <div className="xray-header-icon">
@@ -391,10 +405,8 @@ const XrayAnalysis = () => {
             </div>
 
             <div className="xray-content">
-
                 {/* UPLOAD SECTION */}
                 <div className="xray-card upload-card">
-
                     <div className="section-heading">
                         <div className="section-icon">
                             <ScanLine size={20} />
@@ -470,7 +482,6 @@ const XrayAnalysis = () => {
                         </div>
                     ) : (
                         <div className="preview-section">
-
                             <div className="preview-header">
                                 <div className="preview-file-info">
                                     <FileImage size={20} />
@@ -596,7 +607,6 @@ const XrayAnalysis = () => {
                 {/* RESULTS */}
                 {result && (
                     <div className="xray-card result-card">
-
                         <div className="section-heading">
                             <div className="section-icon">
                                 <Activity size={20} />
@@ -850,7 +860,6 @@ const XrayAnalysis = () => {
 
                 {/* INFORMATION CARDS */}
                 <div className="xray-info-grid">
-
                     <div className="info-card">
                         <div className="info-icon">
                             <Upload size={22} />

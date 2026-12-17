@@ -2,6 +2,10 @@ import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import {
+    computeDashboardMetrics,
+    recordAIActivity,
+} from "../utils/healthStats";
 
 import {
     Activity,
@@ -15,52 +19,19 @@ import {
     HeartPulse,
     Image,
     Info,
-    Pill,
     ScanLine,
     ShieldCheck,
     Sparkles,
     Stethoscope,
     UserRound,
     Utensils,
-    FileText,
     Zap,
 } from "lucide-react";
-
-// Dashboard statistics
-const stats = [
-    {
-        title: "Health Score",
-        value: "85%",
-        detail: "Your wellness overview",
-        icon: HeartPulse,
-        tone: "violet",
-    },
-    {
-        title: "AI Predictions",
-        value: "24",
-        detail: "Analyses completed",
-        icon: Brain,
-        tone: "cyan",
-    },
-    {
-        title: "Appointments",
-        value: "00",
-        detail: "Your scheduled consultations",
-        icon: CalendarDays,
-        tone: "pink",
-    },
-    {
-        title: "Risk Level",
-        value: "LOW",
-        detail: "Based on demo dashboard data",
-        icon: ShieldCheck,
-        tone: "green",
-    },
-];
 
 // Healthcare modules
 const modules = [
     {
+        id: "symptoms",
         title: "Symptom Prediction",
         description:
             "Explore possible conditions based on the symptoms you enter.",
@@ -70,6 +41,7 @@ const modules = [
         tone: "violet",
     },
     {
+        id: "doctor",
         title: "Doctor Appointment",
         description:
             "Discover medical specialists, compare consultation options, and book appointments.",
@@ -79,6 +51,7 @@ const modules = [
         tone: "cyan",
     },
     {
+        id: "xray-analysis",
         title: "X-Ray Analysis",
         description:
             "Upload an X-ray image for AI-assisted image analysis.",
@@ -88,6 +61,7 @@ const modules = [
         tone: "blue",
     },
     {
+        id: "skin-disease",
         title: "Skin Detection",
         description:
             "Explore skin-image analysis with your AI healthcare tools.",
@@ -97,6 +71,7 @@ const modules = [
         tone: "pink",
     },
     {
+        id: "chatbot",
         title: "AI Assistant",
         description:
             "Ask health-related questions through your digital assistant.",
@@ -106,15 +81,7 @@ const modules = [
         tone: "green",
     },
     {
-        title: "Medical Report AI",
-        description:
-            "Analyze medical reports, identify health parameters, and understand test results with AI-powered assistance.",
-        icon: FileText,
-        path: "/report-analysis",
-        category: "HEALTH TOOLS",
-        tone: "orange",
-    },
-    { 
+        id: "diet-planner",
         title: "Diet Planner",
         description:
             "Generate personalized nutrition targets, explore balanced meals, and build an AI-assisted daily diet plan.",
@@ -122,7 +89,7 @@ const modules = [
         path: "/diet-planner",
         category: "AI NUTRITION",
         tone: "green",
-    }
+    },
 ];
 
 // Animation variants
@@ -213,7 +180,7 @@ function Dashboard() {
     const { user } = useAuth();
     const heroVisualRef = useRef(null);
 
-    const [appointmentCount, setAppointmentCount] = useState(0);
+    const [metrics, setMetrics] = useState(() => computeDashboardMetrics());
     const [avatarError, setAvatarError] = useState(false);
     const [corePulseBoost, setCorePulseBoost] = useState(false);
 
@@ -256,39 +223,70 @@ function Dashboard() {
         stage.style.setProperty("--hry", "0deg");
     };
 
-    // Load upcoming appointments from localStorage
+    // Sync all dashboard statistics whenever appointments or AI activity update
     useEffect(() => {
-        const loadAppointments = () => {
-            try {
-                const storedAppointments = JSON.parse(
-                    localStorage.getItem("healthsphere_appointments") || "[]"
-                );
-
-                const upcoming = storedAppointments.filter(
-                    (appointment) => appointment.status === "Upcoming"
-                );
-
-                setAppointmentCount(upcoming.length);
-            } catch (error) {
-                console.error(
-                    "Unable to load appointment statistics:",
-                    error
-                );
-
-                setAppointmentCount(0);
-            }
+        const syncMetrics = () => {
+            setMetrics(computeDashboardMetrics());
         };
 
-        loadAppointments();
+        syncMetrics();
 
-        window.addEventListener("focus", loadAppointments);
-        window.addEventListener("storage", loadAppointments);
+        window.addEventListener("focus", syncMetrics);
+        window.addEventListener("storage", syncMetrics);
+        window.addEventListener("healthsphere:stats-updated", syncMetrics);
 
         return () => {
-            window.removeEventListener("focus", loadAppointments);
-            window.removeEventListener("storage", loadAppointments);
+            window.removeEventListener("focus", syncMetrics);
+            window.removeEventListener("storage", syncMetrics);
+            window.removeEventListener("healthsphere:stats-updated", syncMetrics);
         };
     }, []);
+
+    const dynamicStats = [
+        {
+            title: "Health Score",
+            value: metrics.healthScore,
+            detail: metrics.healthScoreDetail,
+            icon: HeartPulse,
+            tone: "violet",
+            onClick: () => navigate("/profile"),
+        },
+        {
+            title: "AI Predictions",
+            value: metrics.predictionsValue,
+            detail: metrics.predictionsDetail,
+            icon: Brain,
+            tone: "cyan",
+            onClick: () => navigate("/symptoms"),
+        },
+        {
+            title: "Appointments",
+            value: metrics.appointmentsValue,
+            detail: metrics.appointmentsDetail,
+            icon: CalendarDays,
+            tone: "pink",
+            onClick: () => navigate("/my-appointments"),
+        },
+        {
+            title: "Risk Level",
+            value: metrics.riskLevel,
+            detail: metrics.riskDetail,
+            icon: ShieldCheck,
+            tone: metrics.riskTone,
+            onClick: () => navigate("/symptoms"),
+        },
+    ];
+
+    const handleOpenModule = (mod) => {
+        // Track module exploration without inflating prediction count.
+        // Actual predictions/riskLevel should be recorded inside each tool
+        // when the user finishes an AI check.
+        recordAIActivity({
+            module: mod.id,
+            incrementPrediction: false,
+        });
+        navigate(mod.path);
+    };
 
     return (
         <main className="dashboard-container">
@@ -304,6 +302,7 @@ function Dashboard() {
                 transition={{ duration: 0.55 }}
             >
                 <button
+                    type="button"
                     className="dashboard-brand"
                     onClick={() => navigate("/dashboard")}
                     aria-label="HealthSphere AI home"
@@ -331,6 +330,7 @@ function Dashboard() {
 
                 <div className="nav-actions">
                     <button
+                        type="button"
                         className="nav-icon-button about-action"
                         onClick={() => navigate("/dashboard")}
                         aria-label="About HealthSphere AI"
@@ -340,6 +340,7 @@ function Dashboard() {
                     </button>
 
                     <button
+                        type="button"
                         className="nav-icon-button notification-action"
                         aria-label="Notifications"
                         title="Notifications"
@@ -350,6 +351,7 @@ function Dashboard() {
                     </button>
 
                     <button
+                        type="button"
                         className="nav-icon-button appointments-action"
                         onClick={() => navigate("/my-appointments")}
                         aria-label="My Appointments"
@@ -359,6 +361,7 @@ function Dashboard() {
                     </button>
 
                     <button
+                        type="button"
                         className="profile-button"
                         onClick={() => navigate("/profile")}
                         aria-label="Open profile"
@@ -405,7 +408,7 @@ function Dashboard() {
                         <span>YOUR PERSONAL AI HEALTH SPACE</span>
                     </div>
 
-                    <h1 className="hero-Statement">
+                    <h1 className="hero-statement">
                         The Future Of
                         <br />
                         <span className="hero-gradient-text">
@@ -421,6 +424,7 @@ function Dashboard() {
 
                     <div className="hero-buttons">
                         <motion.button
+                            type="button"
                             className="premium-button primary-button"
                             whileHover={{ y: -3, scale: 1.015 }}
                             whileTap={{ scale: 0.97 }}
@@ -439,6 +443,7 @@ function Dashboard() {
                         </motion.button>
 
                         <motion.button
+                            type="button"
                             className="premium-button secondary-button"
                             whileHover={{ y: -3 }}
                             whileTap={{ scale: 0.97 }}
@@ -548,6 +553,13 @@ function Dashboard() {
                             e.stopPropagation();
                             navigate("/symptoms");
                         }}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                navigate("/symptoms");
+                            }
+                        }}
                         role="button"
                         tabIndex={0}
                     >
@@ -602,13 +614,13 @@ function Dashboard() {
                     </h2>
 
                     <p>
-                        A quick look at your current dashboard summary.
+                        Live metrics updated automatically from your workspace activity.
                     </p>
                 </div>
 
                 <div className="overview-badge">
                     <Activity size={16} />
-                    <span>Dashboard overview</span>
+                    <span>Live activity sync</span>
                 </div>
             </motion.div>
 
@@ -619,13 +631,8 @@ function Dashboard() {
                 initial="hidden"
                 animate="visible"
             >
-                {stats.map((stat) => {
+                {dynamicStats.map((stat) => {
                     const Icon = stat.icon;
-
-                    const displayValue =
-                        stat.title === "Appointments"
-                            ? String(appointmentCount).padStart(2, "0")
-                            : stat.value;
 
                     return (
                         <Interactive3DCard
@@ -633,6 +640,15 @@ function Dashboard() {
                             key={stat.title}
                             variants={itemVariants}
                             maxTilt={6}
+                            onClick={stat.onClick}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                    e.preventDefault();
+                                    stat.onClick();
+                                }
+                            }}
                         >
                             <div className="stat-card-top">
                                 <div className="stat-icon">
@@ -652,7 +668,7 @@ function Dashboard() {
                             </p>
 
                             <div className="stat-value">
-                                {displayValue}
+                                {stat.value}
                             </div>
 
                             <p className="stat-detail">
@@ -691,7 +707,7 @@ function Dashboard() {
                     </div>
 
                     <div className="module-count">
-                        <span>07</span>
+                        <span>06</span>
 
                         <div>
                             <strong>Healthcare modules</strong>
@@ -716,7 +732,7 @@ function Dashboard() {
                                 key={module.title}
                                 variants={itemVariants}
                                 maxTilt={6}
-                                onClick={() => navigate(module.path)}
+                                onClick={() => handleOpenModule(module)}
                                 role="button"
                                 tabIndex={0}
                                 onKeyDown={(event) => {
@@ -725,7 +741,7 @@ function Dashboard() {
                                         event.key === " "
                                     ) {
                                         event.preventDefault();
-                                        navigate(module.path);
+                                        handleOpenModule(module);
                                     }
                                 }}
                                 ariaLabel={`Open ${module.title}`}
