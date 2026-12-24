@@ -257,7 +257,7 @@ const DietPlanner = () => {
                     </span>
 
                     <h1>
-                        NutriSphere <span>AI</span>
+                        AI Diet <span>Planner</span>
                     </h1>
 
                     <p>

@@ -8,32 +8,36 @@ The project combines machine learning, medical image analysis, and web technolog
 
 ## ✨ Features
 
-* **🔐 User Authentication:** Registration and login interface for accessing the platform.
-* **🩺 Symptom-Based Disease Prediction:** Predicts possible diseases from user-provided symptoms using a machine learning model.
-* **📊 Personal Dashboard:** Provides a centralized interface for accessing healthcare modules and viewing dashboard summaries.
-* **🩻 X-Ray Analysis:** Supports X-ray image uploads and AI-assisted bone fracture analysis.
-* **📄 Medical Report Analysis:** A module for exploring and understanding medical report information.
-* **🧴 Skin Disease Detection:** An interface for image-based skin condition analysis.
-* **🤖 AI Healthcare Assistant:** A chatbot interface for health-related questions.
-* **💊 Medicine AI:** A dedicated module for medicine-related information and recommendations.
+- **🔐 User Authentication:** Registration and login interface for secure access to the platform.
+- **🩺 Symptom-Based Disease Prediction:** Predicts possible diseases from user-provided symptoms using a machine learning model.
+- **📊 Personal Dashboard:** Provides a centralized interface for accessing healthcare modules and viewing dashboard summaries.
+- **🩻 X-Ray Analysis:** Uses AI models to validate X-ray images and detect potential bone fractures.
+- **📅 Doctor Appointment Booking:** Allows users to select doctors, hospitals, appointment dates, time slots, and online/offline consultation modes.
+- **🧴 Skin Disease Detection:** Performs image-based skin condition classification using a deep learning model.
+- **🤖 AI Healthcare Assistant:** Provides interactive healthcare assistance through both text-based chat and voice support.
+- **🥗 AI Diet & Nutrition Planner:** Generates personalized meal plans based on BMI, BMR, TDEE, and individual nutritional requirements.
 
 *Feature availability may vary as the project is still under development.*
 
 ## 🛠️ Technology Stack
 
-| Technology       | Purpose                                          |
-| ---------------- | ------------------------------------------------ |
-| React.js         | Interactive frontend                             |
-| Vite             | Frontend development and build tooling           |
-| JavaScript       | Application logic                                |
-| CSS              | Responsive styling and animations                |
-| Framer Motion    | UI animations and transitions                    |
-| Lucide React     | Interface icons                                  |
-| Python           | Machine learning and backend development         |
-| Flask / FastAPI  | Backend API development, depending on the module |
-| NumPy and Pandas | Data processing                                  |
-| Scikit-learn     | Machine learning workflows                       |
-| TensorFlow       | Deep learning experiments, where applicable      |
+| Technology                    | Purpose                                              |
+| ----------------------------- | ---------------------------------------------------- |
+| React.js                      | Interactive frontend                                 |
+| Vite                          | Frontend development and build tooling               |
+| JavaScript                    | Application logic                                    |
+| CSS                           | Responsive styling and animations                    |
+| Framer Motion, GSAP           | UI animations and transitions                        |
+| Lucide React                  | Interface icons                                      |
+| Firebase                      | Authentication, database, and cloud hosting          |
+| Python                        | Machine learning and backend development             |
+| FastAPI                       | Backend API development, depending on the module     |
+| Uvicorn                       | ASGI server for running the FastAPI backend          |
+| WebSockets                    | Real-time, bidirectional client-server communication |
+| NumPy and Pandas              | Data processing                                      |
+| Scikit-learn                  | Machine learning workflows                           |
+| TensorFlow / Keras            | Deep learning experiments                            |
+
 
 ## 🏗️ Project Architecture
 
@@ -166,6 +170,11 @@ HealthSphere AI/
 ```
 
 *This is a suggested organizational layout. Adjust it to match the actual folders and files in your repository.*
+## 🌐 Live Demo
+
+<h2 align="center">
+  🚀 <a href="https://healthsphere-ai-by8o.onrender.com">Live Demo</a>
+</h2>
 
 ## 🚀 Getting Started
 

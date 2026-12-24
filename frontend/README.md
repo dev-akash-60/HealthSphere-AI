@@ -50,6 +50,7 @@ HealthSphere AI/
 |   │   │   ├── AICore.jsx
 |   │   │   ├── AICoreDashboard.jsx
 |   |   |   ├── AppointmentModal.jsx
+|   |   |   ├── Background.jsx
 |   │   │   ├── BackgroundAnimation.jsx
 |   │   │   ├── DashboardNavbar.jsx
 |   |   |   ├── DoctorCard.jsx
@@ -57,7 +58,8 @@ HealthSphere AI/
 |   |   |   ├── DoctorProfile.jsx
 |   │   │   ├── FeatureCard.jsx
 |   │   │   ├── PageTransition.jsx
-|   │   │   ├── ProtectedRoute.jsx
+|   |   |   ├── ProtectedRoute.jsx
+|   │   │   ├── RecommendedDoctores
 |   │   │   └── TransitionOverlay.jsx
 |   │   ├── context/
 |   │   │   ├── AuthContext.jsx

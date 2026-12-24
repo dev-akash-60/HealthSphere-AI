@@ -46,10 +46,25 @@ function formatDate(dateString) {
 function formatTime(time) {
     if (!time) return "Time not available";
 
-    const [hours, minutes] = time.split(":");
-    const date = new Date();
+    const match = time
+        .trim()
+        .match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
 
-    date.setHours(Number(hours), Number(minutes || 0), 0, 0);
+    if (!match) return time;
+
+    let hours = Number(match[1]);
+    const minutes = Number(match[2]);
+    const modifier = match[3]?.toUpperCase();
+
+    if (modifier === "PM" && hours < 12) hours += 12;
+    if (modifier === "AM" && hours === 12) hours = 0;
+
+    const date = new Date();
+    date.setHours(hours, minutes, 0, 0);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Time not available";
+    }
 
     return date.toLocaleTimeString("en-IN", {
         hour: "numeric",

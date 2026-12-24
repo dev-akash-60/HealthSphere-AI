@@ -2,11 +2,8 @@ import { motion } from "framer-motion";
 import AICore from "../components/AICore";
 import BackgroundAnimation from "../components/BackgroundAnimation";
 import FeatureCard from "../components/FeatureCard";
-import logo from "../assets/logo2.svg";
-import GlowCursor from "../components/GlowCursor";
 import { useNavigate } from "react-router-dom";
-
-
+import "../styles/landing.css"
 function LandingPage() {
     const navigate = useNavigate();
     return (
@@ -261,9 +258,9 @@ function LandingPage() {
                         />
 
                         <FeatureCard
-                            icon="📄"
-                            title="Medical Report Analysis"
-                            description="Extract and summarise important information from medical reports."
+                            icon="🥗"
+                            title="AI Diet & Nutrition Planning"
+                            description="Generate personalized meal plans based on your body metrics, nutritional requirements, dietary preferences, and health goals."
                         />
 
                         <FeatureCard
@@ -291,9 +288,9 @@ function LandingPage() {
                         />
 
                         <FeatureCard
-                            icon="💊"
-                            title="Smart Recommendations"
-                            description="Receive personalised health guidance based on AI analysis."
+                            icon="👨‍⚕️"
+                            title="Doctor Appointment Booking"
+                            description="Find suitable doctors, explore available time slots, and book online or offline appointments with ease."
                         />
 
                         <FeatureCard
@@ -558,7 +555,7 @@ function LandingPage() {
                                     <div className="contact-links">
 
                                         <a
-                                            href="mailto:your-email@example.com"
+                                            href="mailto:demoemail@example.com"
                                         >
                                             <img
                                                 src="https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_32dp.png"
@@ -569,7 +566,7 @@ function LandingPage() {
                                         </a>
 
                                         <a
-                                            href="https://github.com/"
+                                            href="https://github.com/dev-akash-60"
                                             target="_blank"
                                             rel="noreferrer"
                                         >
@@ -582,7 +579,7 @@ function LandingPage() {
                                         </a>
 
                                         <a
-                                            href="https://linkedin.com/"
+                                            href="https://www.linkedin.com/in/akash-ghosh-779574323"
                                             target="_blank"
                                             rel="noreferrer"
                                         >
@@ -655,7 +652,7 @@ function LandingPage() {
                                     <div className="contact-links">
 
                                         <a
-                                            href="mailto:friend-email@example.com"
+                                            href="mailto:demoemail@example.com"
                                         >
                                             <img
                                                 src="https://www.gstatic.com/images/branding/product/1x/gmail_2020q4_32dp.png"
@@ -666,7 +663,7 @@ function LandingPage() {
                                         </a>
 
                                         <a
-                                            href="https://github.com/"
+                                            href="https://github.com/swagatode2-ops"
                                             target="_blank"
                                             rel="noreferrer"
                                         >
@@ -679,7 +676,7 @@ function LandingPage() {
                                         </a>
 
                                         <a
-                                            href="https://linkedin.com/"
+                                            href=" https://www.linkedin.com/in/swagato-de-17b03a3a9"
                                             target="_blank"
                                             rel="noreferrer"
                                         >

@@ -136,9 +136,10 @@
 }
 
 .result-icon {
-    position: absolute;
+    position: relative;
+    display: block;
+    margin: 0 auto 14px;
     color: #3effb8;
-    margin-bottom: 12px;
     filter: drop-shadow(0 0 16px rgba(52, 211, 153, 0.35));
 }
 

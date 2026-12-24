@@ -2,38 +2,6 @@
    HEALTHSPHERE AI - X-RAY ANALYSIS
    Premium dark medical AI interface
 ========================================================= */
-/*
-.xray-page {
-    --xray-cyan: #38bdf8;
-    --xray-blue: #0ea5e9;
-    --xray-indigo: #6366f1;
-    --xray-purple: #8b5cf6;
-    --xray-green: #34d399;
-    --xray-red: #fb7185;
-    --xray-yellow: #fbbf24;
-
-    --xray-text: #f8fafc;
-    --xray-muted: #94a3b8;
-    --xray-subtle: #64748b;
-    --xray-border: rgba(148, 163, 184, 0.14);
-
-    min-height: 100vh;
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: 55px 6% 70px;
-
-    color: var(--xray-text);
-    background:
-        radial-gradient(ellipse at 12% 8%, rgba(14, 165, 233, 0.14), transparent 32%),
-        radial-gradient(ellipse at 90% 45%, rgba(99, 102, 241, 0.12), transparent 34%),
-        radial-gradient(ellipse at 50% 100%, rgba(45, 212, 191, 0.06), transparent 35%),
-        #070b14;
-}*/
-/* =========================================================
-   HEALTHSPHERE AI - X-RAY ANALYSIS
-   Premium dark medical AI interface
-========================================================= */
 
 .xray-page {
     --xray-cyan: #38bdf8;
@@ -816,15 +784,20 @@
 .stage-status {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 8px;
 
     margin-top: 8px;
-    padding: 4px 8px;
+    padding: 10px 14px;
 
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 750;
-    letter-spacing: 0.3px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.2px;
+    line-height: 1.5;
+}
+
+.stage-status svg {
+    flex-shrink: 0;
 }
 
 .success-status {
@@ -846,30 +819,97 @@
 }
 
 /* =========================================================
-   RESULT MESSAGE
+   MODEL RESULT BLOCKS (Fixed Stacking)
 ========================================================= */
 
-.result-message {
-    display: flex;
-    align-items: center;
-    gap: 21px;
+.model-result-block {
+    margin-top: 19px;
+    padding: 22px;
 
-    padding: 25px;
+    border-radius: 17px;
+
+    background: rgba(2, 6, 23, 0.40);
+    border: 1px solid rgba(148, 163, 184, 0.13);
+}
+
+.model-result-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+
+    margin-bottom: 18px;
+}
+
+.model-result-heading h3 {
+    margin: 0;
+    color: #e2e8f0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.model-result-heading p {
+    margin: 0;
+    color: var(--xray-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.model-step-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #7dd3fc;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* =========================================================
+   RESULT MESSAGE (Fixed ShieldCheck / Prediction Overlap)
+========================================================= */
+
+.xray-page .result-message {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 20px !important;
+
+    width: 100% !important;
+    padding: 24px !important;
+    overflow: hidden;
 
     border-radius: 19px;
     border: 1px solid transparent;
 }
 
-.result-icon {
-    width: 72px;
-    height: 72px;
+.xray-page .result-message .result-icon {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    margin: 0 !important;
+
+    width: 64px !important;
+    height: 64px !important;
+    min-width: 64px !important;
+    flex: 0 0 64px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    border-radius: 18px;
+}
+
+.xray-page .result-message .result-icon svg {
+    display: block;
     flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 21px;
 }
 
 .result-icon.fracture {
@@ -907,23 +947,31 @@
     border-color: rgba(251, 191, 36, 0.19);
 }
 
-.result-message>div:last-child {
-    min-width: 0;
+.xray-page .result-message>div:last-child {
+    position: relative !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
 }
-
 .result-label {
-    display: inline-block;
+    display: block;
+    margin: 0;
     color: var(--xray-cyan);
-    font-size: 10px;
-    letter-spacing: 1.8px;
+    font-size: 11px;
+    letter-spacing: 1.6px;
     font-weight: 800;
+    line-height: 1.2;
 }
 
 .result-message h3 {
-    margin: 8px 0;
+    margin: 0;
     color: #f8fafc;
-    font-size: clamp(19px, 2.5vw, 23px);
-    line-height: 1.35;
+    font-size: clamp(19px, 2.5vw, 22px);
+    line-height: 1.3;
     font-weight: 750;
 }
 
@@ -931,49 +979,7 @@
     margin: 0;
     color: var(--xray-muted);
     font-size: 13px;
-    line-height: 1.7;
-}
-
-/* =========================================================
-   MODEL RESULT BLOCKS
-========================================================= */
-
-.model-result-block {
-    margin-top: 19px;
-    padding: 22px;
-
-    border-radius: 17px;
-
-    background: rgba(2, 6, 23, 0.40);
-    border: 1px solid rgba(148, 163, 184, 0.13);
-}
-
-.model-result-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-
-    margin-bottom: 16px;
-}
-
-.model-result-heading h3 {
-    margin: 0;
-    color: #e2e8f0;
-    font-size: 15px;
-    font-weight: 700;
-}
-
-.model-step-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-
-    color: #7dd3fc;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1px;
+    line-height: 1.6;
 }
 
 /* Invalid X-ray notice */
@@ -1030,6 +1036,10 @@
     color: #f1f5f9;
     font-size: 16px;
     font-weight: 750;
+}
+
+.confidence-item {
+    margin-top: 20px;
 }
 
 .confidence-item+.confidence-item {
@@ -1462,8 +1472,9 @@
     }
 
     .result-message {
+        flex-direction: row;
         align-items: flex-start;
-        gap: 13px;
+        gap: 14px;
         padding: 16px;
         border-radius: 15px;
     }
@@ -1471,6 +1482,7 @@
     .result-icon {
         width: 48px;
         height: 48px;
+        flex: 0 0 48px;
         border-radius: 14px;
     }
 
@@ -1481,7 +1493,7 @@
 
     .result-message h3 {
         font-size: 16px;
-        margin: 5px 0;
+        margin: 0;
     }
 
     .result-message p {
@@ -1661,6 +1673,7 @@
     .result-icon {
         width: 42px;
         height: 42px;
+        flex: 0 0 42px;
     }
 
     .result-message h3 {
@@ -1670,6 +1683,18 @@
     .scan-status {
         font-size: 9px;
         padding: 7px 10px;
+    }
+    .xray-page .result-message {
+        gap: 14px !important;
+        padding: 16px !important;
+    }
+
+    .xray-page .result-message .result-icon {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        flex: 0 0 48px !important;
+        border-radius: 14px;
     }
 }
 
