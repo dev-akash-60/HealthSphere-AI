@@ -2,213 +2,243 @@
    HEALTHSPHERE AI
    PREMIUM SYMPTOM PREDICTION UI
 ========================================================= */
-/*
-.symptoms-page {
-    min-height: 100vh;
-    position: relative;
-    overflow: hidden;
-    padding: 50px 24px 100px;
 
-    background:
-        radial-gradient(circle at 10% 10%,
-            rgba(14, 165, 233, 0.16),
-            transparent 30%),
-        radial-gradient(circle at 90% 20%,
-            rgba(99, 102, 241, 0.15),
-            transparent 30%),
-        radial-gradient(circle at 50% 100%,
-            rgba(16, 185, 129, 0.08),
-            transparent 35%),
-        #050b16;
-
-    color: #f8fafc;
-}
-*/
-.symptoms-page {
-    min-height: 100vh;
-    position: relative;
-    overflow: hidden;
-    padding: 50px 24px 100px;
-
-    background:
-        radial-gradient(circle at 10% 10%,
-            rgba(14, 165, 233, 0.16),
-            transparent 30%),
-        radial-gradient(circle at 90% 20%,
-            rgba(99, 102, 241, 0.15),
-            transparent 30%),
-        radial-gradient(circle at 50% 100%,
-            rgba(16, 185, 129, 0.08),
-            transparent 35%);
-
-    color: #f8fafc;
+:root {
+    --hs-bg: #050b16;
+    --hs-surface: rgba(255, 255, 255, 0.045);
+    --hs-surface-hover: rgba(255, 255, 255, 0.075);
+    --hs-border: rgba(148, 163, 184, 0.14);
+    --hs-cyan: #38bdf8;
+    --hs-cyan-soft: rgba(56, 189, 248, 0.14);
+    --hs-teal: #2dd4bf;
+    --hs-indigo: #818cf8;
+    --hs-green: #22c55e;
+    --hs-amber: #fbbf24;
+    --hs-red: #f87171;
+    --hs-text: #f8fafc;
+    --hs-muted: #94a3b8;
+    --hs-dim: #64748b;
 }
 
 /* =========================================================
-   BACKGROUND GLOW
+   PAGE SHELL & AMBIENT BACKGROUND
 ========================================================= */
 
-.symptoms-page::before {
-    content: "";
-    position: absolute;
-
-    width: 500px;
-    height: 500px;
-
-    top: -220px;
-    left: -220px;
-
-    background: rgba(14, 165, 233, 0.10);
-
-    filter: blur(100px);
-
-    border-radius: 50%;
-
-    pointer-events: none;
+.symptoms-page,
+.prediction-page {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: clip;
+    isolation: isolate;
+    padding: 56px 24px 110px;
+    color: var(--hs-text);
+    background:
+        radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.15), transparent 36%),
+        radial-gradient(circle at 50% 98%, rgba(45, 212, 191, 0.09), transparent 40%),
+        var(--hs-bg);
 }
 
-.symptoms-page::after {
-    content: "";
-
-    position: absolute;
-
-    width: 500px;
-    height: 500px;
-
-    right: -250px;
-    bottom: -250px;
-
-    background: rgba(99, 102, 241, 0.10);
-
-    filter: blur(110px);
-
-    border-radius: 50%;
-
+.prediction-ambient {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
     pointer-events: none;
+    z-index: -1;
 }
 
+.ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.55;
+    will-change: transform;
+    animation: predictionFloat 14s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+    width: 460px;
+    height: 460px;
+    top: -160px;
+    left: -140px;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.24), transparent 68%);
+}
+
+.orb-2 {
+    width: 520px;
+    height: 520px;
+    right: -180px;
+    top: 25%;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.22), transparent 68%);
+    animation-delay: -5s;
+}
+
+.orb-3 {
+    width: 400px;
+    height: 400px;
+    bottom: -150px;
+    left: 32%;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.18), transparent 68%);
+    animation-delay: -9s;
+}
+
+@keyframes predictionFloat {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate3d(28px, -22px, 0) scale(1.06);
+    }
+
+    100% {
+        transform: translate3d(-22px, 26px, 0) scale(0.96);
+    }
+}
 
 /* =========================================================
-   MAIN CONTAINER
+   MAIN CONTAINERS
 ========================================================= */
 
 .symptoms-container {
     width: min(1200px, 100%);
-
-    margin: auto;
-
+    margin: 0 auto;
     position: relative;
-
     z-index: 2;
 }
 
+.prediction-container {
+    width: min(920px, 100%);
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* =========================================================
+   AI BADGE
+========================================================= */
+
+.prediction-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    margin-bottom: 18px;
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.09);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: #7dd3fc;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    backdrop-filter: blur(14px);
+}
+
+.badge-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--hs-green);
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.85);
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.45;
+        transform: scale(0.75);
+    }
+}
 
 /* =========================================================
    HEADER
 ========================================================= */
 
 .symptoms-header {
-    margin-bottom: 32px;
+    margin-bottom: 34px;
 }
 
 .symptoms-header h1 {
     margin: 0;
-
-    font-size: clamp(32px, 5vw, 52px);
-
+    font-size: clamp(34px, 5vw, 56px);
     font-weight: 800;
-
-    letter-spacing: -1.5px;
-
-    background:
-        linear-gradient(120deg,
-            #ffffff,
-            #7dd3fc 45%,
-            #818cf8);
-
+    line-height: 1.06;
+    letter-spacing: -1.8px;
+    background: linear-gradient(120deg, #ffffff 8%, #7dd3fc 46%, #818cf8 92%);
     -webkit-background-clip: text;
     background-clip: text;
-
     -webkit-text-fill-color: transparent;
 }
 
 .symptoms-header p {
-    margin-top: 12px;
-
-    color: #94a3b8;
-
+    margin: 14px 0 0;
+    max-width: 680px;
+    color: var(--hs-muted);
     font-size: 16px;
-
-    max-width: 600px;
-
-    line-height: 1.7;
+    line-height: 1.75;
 }
-
 
 /* =========================================================
    SEARCH BAR
 ========================================================= */
 
 .symptom-search {
+    position: relative;
     display: flex;
-
     align-items: center;
-
     gap: 14px;
-
-    padding: 17px 20px;
-
-    margin-bottom: 22px;
-
-    border-radius: 16px;
-
-    background:
-        linear-gradient(135deg,
-            rgba(255, 255, 255, 0.07),
-            rgba(255, 255, 255, 0.025));
-
-    border: 1px solid rgba(148, 163, 184, 0.15);
-
-    backdrop-filter: blur(20px);
-
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+    border: 1px solid var(--hs-border);
     box-shadow:
-        0 20px 50px rgba(0, 0, 0, 0.20);
+        0 20px 55px rgba(0, 0, 0, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(22px);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
 
-    transition: 0.3s ease;
+.symptom-search:hover {
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.3);
 }
 
 .symptom-search:focus-within {
-    border-color: rgba(56, 189, 248, 0.55);
-
+    transform: translateY(-2px);
+    border-color: rgba(56, 189, 248, 0.65);
     box-shadow:
-        0 0 0 4px rgba(14, 165, 233, 0.08),
-        0 20px 60px rgba(0, 0, 0, 0.25);
+        0 0 0 4px rgba(14, 165, 233, 0.1),
+        0 24px 65px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .symptom-search svg {
-    color: #38bdf8;
-
+    color: var(--hs-cyan);
     flex-shrink: 0;
 }
 
 .symptom-search input {
     width: 100%;
-
     border: none;
-
     outline: none;
-
     background: transparent;
-
-    color: #f8fafc;
-
+    color: var(--hs-text);
     font-size: 15px;
+    line-height: 1.4;
 }
 
 .symptom-search input::placeholder {
-    color: #64748b;
+    color: var(--hs-dim);
 }
-
 
 /* =========================================================
    SELECTED COUNT
@@ -216,32 +246,22 @@
 
 .selected-count {
     display: inline-flex;
-
     align-items: center;
-
-    padding: 9px 14px;
-
-    margin-bottom: 18px;
-
-    border-radius: 30px;
-
-    background: rgba(14, 165, 233, 0.08);
-
-    border: 1px solid rgba(56, 189, 248, 0.15);
-
-    color: #94a3b8;
-
-    font-size: 14px;
+    gap: 6px;
+    padding: 8px 14px;
+    margin-bottom: 16px;
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.09);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    color: var(--hs-muted);
+    font-size: 13.5px;
 }
 
 .selected-count strong {
-    color: #38bdf8;
-
-    margin-left: 5px;
-
+    color: var(--hs-cyan);
     font-size: 15px;
+    font-weight: 700;
 }
-
 
 /* =========================================================
    SELECTED SYMPTOMS
@@ -249,185 +269,149 @@
 
 .selected-symptoms {
     display: flex;
-
     flex-wrap: wrap;
-
     gap: 10px;
-
     padding: 18px;
-
-    margin-bottom: 25px;
-
+    margin-bottom: 24px;
     border-radius: 18px;
-
-    background:
-        linear-gradient(135deg,
-            rgba(14, 165, 233, 0.07),
-            rgba(99, 102, 241, 0.05));
-
-    border: 1px solid rgba(56, 189, 248, 0.12);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.08), rgba(99, 102, 241, 0.05));
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(18px);
 }
 
 .selected-symptoms button {
-    display: flex;
-
+    display: inline-flex;
     align-items: center;
-
-    gap: 8px;
-
-    border: 1px solid rgba(56, 189, 248, 0.35);
-
-    border-radius: 30px;
-
+    gap: 7px;
     padding: 8px 13px;
-
-    background:
-        rgba(14, 165, 233, 0.14);
-
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.38);
+    background: rgba(14, 165, 233, 0.14);
     color: #bae6fd;
-
     font-size: 13px;
-
+    font-weight: 500;
     cursor: pointer;
-
-    transition: 0.25s ease;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .selected-symptoms button:hover {
-    background: rgba(239, 68, 68, 0.14);
-
-    border-color: rgba(248, 113, 113, 0.4);
-
+    background: rgba(239, 68, 68, 0.16);
+    border-color: rgba(248, 113, 113, 0.45);
     color: #fecaca;
-
     transform: translateY(-2px);
 }
 
+.selected-symptoms button:active {
+    transform: translateY(0) scale(0.97);
+}
 
 /* =========================================================
-   SYMPTOM GRID
+   SYMPTOM GRID & CARDS
 ========================================================= */
 
 .symptoms-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(auto-fill, minmax(220px, 1fr));
-
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
     gap: 12px;
-
     margin-bottom: 30px;
 }
 
-
-/* =========================================================
-   SYMPTOM CARD
-========================================================= */
-
 .symptom-card {
     position: relative;
-
+    overflow: hidden;
     display: flex;
-
     align-items: center;
-
-    gap: 10px;
-
+    gap: 11px;
     min-height: 58px;
-
     padding: 14px 16px;
-
-    border-radius: 14px;
-    background:
-        linear-gradient(145deg,
-            rgba(255, 255, 255, 0.055),
-            rgba(255, 255, 255, 0.018));
-
-    border: 1px solid rgba(148, 163, 184, 0.12);
-
+    border-radius: 15px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.018));
+    border: 1px solid rgba(148, 163, 184, 0.13);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
     color: #cbd5e1;
-
     cursor: pointer;
-
     text-align: left;
-
     font-size: 14px;
-
+    font-weight: 500;
+    line-height: 1.35;
     backdrop-filter: blur(12px);
-
     transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        background 0.25s ease,
-        box-shadow 0.25s ease;
+        transform 0.22s ease,
+        border-color 0.22s ease,
+        background 0.22s ease,
+        box-shadow 0.22s ease,
+        color 0.22s ease;
+}
+
+/* Moving shine on hover */
+.symptom-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.075), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.55s ease;
+    pointer-events: none;
 }
 
 .symptom-card:hover {
     transform: translateY(-3px);
-
-    border-color: rgba(56, 189, 248, 0.35);
-
-    background:
-        linear-gradient(145deg,
-            rgba(14, 165, 233, 0.10),
-            rgba(99, 102, 241, 0.06));
-
-    box-shadow:
-        0 12px 30px rgba(0, 0, 0, 0.20);
+    color: #f8fafc;
+    border-color: rgba(56, 189, 248, 0.4);
+    background: linear-gradient(145deg, rgba(14, 165, 233, 0.11), rgba(99, 102, 241, 0.07));
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
 }
 
+.symptom-card:hover::after {
+    left: 135%;
+}
 
-/* Selected */
+.symptom-card:active {
+    transform: translateY(-1px) scale(0.985);
+}
+
+.symptom-card svg {
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
 
 .symptom-card.selected {
     color: #e0f2fe;
-
-    background:
-        linear-gradient(135deg,
-            rgba(14, 165, 233, 0.18),
-            rgba(99, 102, 241, 0.12));
-
-    border-color:
-        rgba(56, 189, 248, 0.55);
-
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(99, 102, 241, 0.13));
+    border-color: rgba(56, 189, 248, 0.6);
     box-shadow:
-        0 0 0 1px rgba(56, 189, 248, 0.08),
-        0 12px 35px rgba(14, 165, 233, 0.08);
+        0 0 0 1px rgba(56, 189, 248, 0.14),
+        0 12px 34px rgba(14, 165, 233, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .symptom-card.selected svg {
-    color: #38bdf8;
+    color: var(--hs-cyan);
+    transform: scale(1.08);
 }
 
-
 /* =========================================================
-   ERROR
+   ERROR MESSAGE
 ========================================================= */
 
 .prediction-error {
     display: flex;
-
     align-items: center;
-
     gap: 10px;
-
     padding: 15px 17px;
-
     margin-bottom: 20px;
-
     border-radius: 14px;
-
-    background:
-        rgba(239, 68, 68, 0.08);
-
-    border:
-        1px solid rgba(248, 113, 113, 0.25);
-
+    background: rgba(239, 68, 68, 0.09);
+    border: 1px solid rgba(248, 113, 113, 0.28);
     color: #fecaca;
-
     font-size: 14px;
 }
-
 
 /* =========================================================
    PREDICT BUTTON
@@ -435,120 +419,77 @@
 
 .predict-button {
     position: sticky;
-
     bottom: 20px;
-
     z-index: 20;
-
+    overflow: hidden;
     width: 100%;
-
     min-height: 62px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 10px;
-
-    padding: 16px 22px;
-
-    border: none;
-
-    border-radius: 16px;
-
-    background:
-        linear-gradient(110deg,
-            #0284c7,
-            #2563eb,
-            #4f46e5);
-
+    padding: 16px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 17px;
+    background: linear-gradient(110deg, #0284c7, #2563eb, #4f46e5);
     background-size: 200% 200%;
-
-    color: white;
-
+    color: #ffffff;
     font-size: 16px;
-
     font-weight: 700;
-
-    letter-spacing: 0.2px;
-
+    letter-spacing: 0.25px;
     cursor: pointer;
-
     box-shadow:
-        0 15px 40px rgba(37, 99, 235, 0.25),
-        0 0 30px rgba(14, 165, 233, 0.08);
-
-    transition:
-        transform 0.25s ease,
-        box-shadow 0.25s ease;
-
+        0 16px 45px rgba(37, 99, 235, 0.3),
+        0 0 35px rgba(14, 165, 233, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, opacity 0.22s ease;
     animation: gradientMove 5s ease infinite;
+}
+
+.predict-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+    transform: skewX(-20deg);
+    animation: buttonShine 4.2s infinite;
+    pointer-events: none;
 }
 
 .predict-button:hover {
     transform: translateY(-3px);
-
     box-shadow:
-        0 20px 50px rgba(37, 99, 235, 0.35),
-        0 0 35px rgba(14, 165, 233, 0.15);
+        0 22px 55px rgba(37, 99, 235, 0.42),
+        0 0 40px rgba(14, 165, 233, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
 }
 
 .predict-button:active {
-    transform: translateY(0);
+    transform: translateY(0) scale(0.99);
 }
 
 .predict-button:disabled {
-    opacity: 0.65;
-
+    opacity: 0.72;
     cursor: not-allowed;
-
     transform: none;
+    background: linear-gradient(110deg, #075985, #1e40af, #3730a3);
 }
 
-
-/* =========================================================
-   LOADING ANIMATION
-========================================================= */
-
-/*.spin {
-    animation:
-        spin 1s linear infinite;
-}
-
-@keyframes spin {
-
-    from {
-        transform: rotate(0deg);
+@keyframes buttonShine {
+    0% {
+        left: -100%;
     }
 
-    to {
-        transform: rotate(360deg);
-    }
-}*/
-
-.activity-icon {
-    animation: activity-pulse 1.2s ease-in-out infinite;
-}
-
-@keyframes activity-pulse {
-
-    0%,
+    45%,
     100% {
-        opacity: 0.4;
-        transform: scale(0.9);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.15);
+        left: 135%;
     }
 }
-
 
 @keyframes gradientMove {
-
     0% {
         background-position: 0% 50%;
     }
@@ -562,34 +503,23 @@
     }
 }
 
-
-/* =========================================================
-   RESULT PAGE
-========================================================= */
-
-.prediction-page {
-    min-height: 100vh;
-
-    padding: 50px 24px 80px;
-
-    color: white;
-
-    background:
-        radial-gradient(circle at 15% 10%,
-            rgba(14, 165, 233, 0.15),
-            transparent 30%),
-        radial-gradient(circle at 90% 20%,
-            rgba(99, 102, 241, 0.15),
-            transparent 30%),
-        #050b16;
+.activity-icon {
+    animation: activity-pulse 1.2s ease-in-out infinite;
 }
 
-.prediction-container {
-    width: min(900px, 100%);
+@keyframes activity-pulse {
 
-    margin: auto;
+    0%,
+    100% {
+        opacity: 0.45;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
 }
-
 
 /* =========================================================
    RESULT HEADER
@@ -597,95 +527,65 @@
 
 .prediction-header {
     display: flex;
-
     align-items: center;
-
-    gap: 22px;
-
+    gap: 20px;
     margin-bottom: 30px;
 }
 
 .back-button {
-    display: flex;
-
+    display: inline-flex;
     align-items: center;
-
     gap: 8px;
-
-    padding: 10px 15px;
-
+    padding: 10px 16px;
     border-radius: 12px;
-
-    border:
-        1px solid rgba(148, 163, 184, 0.15);
-
-    background:
-        rgba(255, 255, 255, 0.04);
-
+    border: 1px solid var(--hs-border);
+    background: rgba(255, 255, 255, 0.045);
     color: #cbd5e1;
-
+    font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
-
-    transition: 0.25s ease;
+    backdrop-filter: blur(12px);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .back-button:hover {
-    background: rgba(255, 255, 255, 0.08);
-
-    color: white;
-
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(56, 189, 248, 0.35);
+    color: #ffffff;
     transform: translateX(-3px);
 }
 
 .prediction-title {
     display: flex;
-
     align-items: center;
-
     gap: 14px;
 }
 
 .prediction-icon {
     width: 54px;
-
     height: 54px;
-
+    flex-shrink: 0;
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     border-radius: 16px;
-
-    background:
-        linear-gradient(135deg,
-            rgba(14, 165, 233, 0.2),
-            rgba(99, 102, 241, 0.2));
-
-    border:
-        1px solid rgba(56, 189, 248, 0.2);
-
-    color: #38bdf8;
-
-    box-shadow:
-        0 10px 30px rgba(14, 165, 233, 0.08);
+    background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.2));
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    color: var(--hs-cyan);
+    box-shadow: 0 10px 30px rgba(14, 165, 233, 0.12);
 }
 
 .prediction-title h1 {
     margin: 0;
-
     font-size: 24px;
+    letter-spacing: -0.4px;
 }
 
 .prediction-title p {
     margin: 4px 0 0;
-
-    color: #64748b;
-
+    color: var(--hs-dim);
     font-size: 14px;
 }
-
 
 /* =========================================================
    MAIN RESULT CARD
@@ -693,100 +593,72 @@
 
 .main-result-card {
     position: relative;
-
     overflow: hidden;
-
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-
-    padding: 55px 25px;
-
+    padding: 52px 28px;
     margin-bottom: 24px;
-
     border-radius: 24px;
-
-    background:
-        linear-gradient(145deg,
-            rgba(255, 255, 255, 0.075),
-            rgba(255, 255, 255, 0.025));
-
-    border:
-        1px solid rgba(148, 163, 184, 0.14);
-
-    backdrop-filter: blur(25px);
-
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    backdrop-filter: blur(24px);
     box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.28);
+        0 30px 80px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .main-result-card::before {
     content: "";
-
     position: absolute;
-
-    width: 250px;
-
-    height: 250px;
-
-    top: -150px;
-
+    width: 340px;
+    height: 340px;
+    top: -170px;
     left: 50%;
-
     transform: translateX(-50%);
-
-    background: rgba(14, 165, 233, 0.13);
-
-    filter: blur(80px);
-
-    border-radius: 50%;
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.2), transparent 70%);
+    pointer-events: none;
 }
 
 .result-icon {
     position: relative;
-
-    color: #22c55e;
-
-    margin-bottom: 14px;
-
-    filter:
-        drop-shadow(0 0 15px rgba(34, 197, 94, 0.25));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 18px;
+    border-radius: 20px;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    color: var(--hs-green);
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.16);
 }
 
 .result-label {
     position: relative;
-
-    margin: 0 0 8px;
-
-    color: #94a3b8;
-
-    font-size: 14px;
-
+    margin: 0 0 10px;
+    color: var(--hs-muted);
+    font-size: 12.5px;
+    font-weight: 600;
     text-transform: uppercase;
-
-    letter-spacing: 1.5px;
+    letter-spacing: 1.8px;
 }
 
 .main-result-card h2 {
     position: relative;
-
     margin: 0;
-
     font-size: clamp(30px, 5vw, 46px);
-
     font-weight: 800;
-
-    background:
-        linear-gradient(120deg,
-            #ffffff,
-            #67e8f9,
-            #818cf8);
-
+    line-height: 1.15;
+    letter-spacing: -1px;
+    background: linear-gradient(120deg, #ffffff 10%, #67e8f9 55%, #818cf8);
     -webkit-background-clip: text;
-
     background-clip: text;
-
     -webkit-text-fill-color: transparent;
 }
-
 
 /* =========================================================
    RESULT CARDS
@@ -794,136 +666,116 @@
 
 .predictions-card,
 .symptoms-card {
-    padding: 25px;
-
+    padding: 26px;
     margin-bottom: 22px;
-
     border-radius: 20px;
-
-    background:
-        linear-gradient(145deg,
-            rgba(255, 255, 255, 0.055),
-            rgba(255, 255, 255, 0.018));
-
-    border:
-        1px solid rgba(148, 163, 184, 0.12);
-
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.018));
+    border: 1px solid var(--hs-border);
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(20px);
 }
 
 .card-heading {
     display: flex;
-
     align-items: center;
-
     gap: 10px;
-
     margin-bottom: 20px;
 }
 
 .card-heading svg {
-    color: #38bdf8;
+    color: var(--hs-cyan);
 }
 
 .card-heading h2 {
     margin: 0;
-
     font-size: 19px;
+    font-weight: 700;
 }
 
-
 /* =========================================================
-   PREDICTION ROW
+   PREDICTION ROWS
 ========================================================= */
 
 .prediction-row {
     padding: 16px 0;
-
-    border-bottom:
-        1px solid rgba(148, 163, 184, 0.08);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+    transition: background 0.2s ease;
 }
 
 .prediction-row:last-child {
     border-bottom: none;
+    padding-bottom: 4px;
 }
 
 .prediction-name {
     display: flex;
-
     align-items: center;
-
     gap: 12px;
-
     margin-bottom: 10px;
-
     color: #e2e8f0;
+    font-weight: 600;
 }
 
 .rank {
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     width: 30px;
-
     height: 30px;
-
+    flex-shrink: 0;
     border-radius: 9px;
-
-    background:
-        rgba(14, 165, 233, 0.10);
-
-    color: #38bdf8;
-
+    background: rgba(14, 165, 233, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    color: var(--hs-cyan);
     font-size: 12px;
-
     font-weight: 700;
 }
 
 .probability-container {
     display: flex;
-
     align-items: center;
-
-    gap: 12px;
+    gap: 14px;
 }
 
 .probability-bar {
     flex: 1;
-
-    height: 7px;
-
+    height: 8px;
     overflow: hidden;
-
-    border-radius: 20px;
-
-    background: rgba(148, 163, 184, 0.10);
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.12);
 }
 
 .probability-fill {
     height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #0284c7, #38bdf8, #818cf8);
+    background-size: 200% 100%;
+    animation: barFlow 4s ease infinite;
+}
 
-    border-radius: 20px;
+@keyframes barFlow {
+    0% {
+        background-position: 0% 50%;
+    }
 
-    background:
-        linear-gradient(90deg,
-            #0284c7,
-            #38bdf8,
-            #818cf8);
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 .probability-container strong {
-    width: 65px;
-
+    width: 64px;
     text-align: right;
-
-    color: #94a3b8;
-
-    font-size: 13px;
+    color: #cbd5e1;
+    font-size: 13.5px;
+    font-variant-numeric: tabular-nums;
 }
-
 
 /* =========================================================
    SYMPTOM TAGS
@@ -931,28 +783,19 @@
 
 .symptoms-list {
     display: flex;
-
     flex-wrap: wrap;
-
     gap: 9px;
 }
 
 .symptom-tag {
-    padding: 8px 12px;
-
-    border-radius: 20px;
-
-    background:
-        rgba(14, 165, 233, 0.08);
-
-    border:
-        1px solid rgba(56, 189, 248, 0.15);
-
+    padding: 8px 13px;
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.09);
+    border: 1px solid rgba(56, 189, 248, 0.2);
     color: #bae6fd;
-
     font-size: 13px;
+    font-weight: 500;
 }
-
 
 /* =========================================================
    MEDICAL DISCLAIMER
@@ -960,106 +803,192 @@
 
 .medical-disclaimer {
     display: flex;
-
     gap: 14px;
-
-    padding: 18px;
-
+    padding: 18px 20px;
     margin-bottom: 22px;
-
     border-radius: 16px;
-
-    background:
-        rgba(245, 158, 11, 0.06);
-
-    border:
-        1px solid rgba(245, 158, 11, 0.16);
-
+    background: rgba(245, 158, 11, 0.07);
+    border: 1px solid rgba(245, 158, 11, 0.2);
     color: #fde68a;
 }
 
 .medical-disclaimer svg {
     flex-shrink: 0;
+    margin-top: 2px;
 }
 
 .medical-disclaimer strong {
     display: block;
-
-    margin-bottom: 5px;
-
-    color: #fbbf24;
+    margin-bottom: 4px;
+    color: var(--hs-amber);
+    font-size: 14px;
 }
 
 .medical-disclaimer p {
     margin: 0;
-
     color: #cbd5e1;
-
-    line-height: 1.6;
-
+    line-height: 1.65;
     font-size: 13px;
 }
 
-
 /* =========================================================
-   NEW PREDICTION
+   NEW PREDICTION BUTTON
 ========================================================= */
 
 .new-prediction-button {
     width: 100%;
-
     min-height: 58px;
-
-    border: none;
-
-    border-radius: 15px;
-
-    background:
-        linear-gradient(110deg,
-            #0284c7,
-            #2563eb,
-            #4f46e5);
-
-    color: white;
-
-    font-size: 15px;
-
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    background: linear-gradient(110deg, #0284c7, #2563eb, #4f46e5);
+    color: #ffffff;
+    font-size: 15.5px;
     font-weight: 700;
-
     cursor: pointer;
-
-    transition: 0.25s ease;
+    box-shadow: 0 14px 36px rgba(37, 99, 235, 0.25);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .new-prediction-button:hover {
     transform: translateY(-2px);
-
-    box-shadow:
-        0 15px 40px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 18px 44px rgba(37, 99, 235, 0.36);
 }
 
+.new-prediction-button:active {
+    transform: translateY(0) scale(0.99);
+}
+/* =========================================================
+   TOOLBAR: SELECTED COUNT + PRIORITY + CLEAR ALL
+========================================================= */
 
+.symptoms-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.symptoms-toolbar .selected-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    margin: 0;
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    color: #94a3b8;
+    font-size: 13.5px;
+    backdrop-filter: blur(12px);
+}
+
+.symptoms-toolbar .selected-count strong {
+    color: #38bdf8;
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.risk-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid transparent;
+    backdrop-filter: blur(12px);
+}
+
+.risk-indicator strong {
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+.risk-low {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.32);
+    color: #86efac;
+}
+
+.risk-moderate {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.34);
+    color: #fde68a;
+}
+
+.risk-high {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(248, 113, 113, 0.38);
+    color: #fecaca;
+}
+
+.clear-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.clear-all-btn:hover {
+    background: rgba(239, 68, 68, 0.15);
+    border-color: rgba(248, 113, 113, 0.4);
+    color: #fecaca;
+    transform: translateY(-1px);
+}
+
+.clear-all-btn:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* Mobile tweak */
+@media (max-width: 480px) {
+    .symptoms-toolbar {
+        gap: 10px;
+    }
+
+    .symptoms-toolbar .selected-count,
+    .risk-indicator,
+    .clear-all-btn {
+        padding: 7px 12px;
+        font-size: 12.5px;
+    }
+}
 /* =========================================================
    EMPTY RESULT
 ========================================================= */
 
 .prediction-empty {
     min-height: 70vh;
-
     display: flex;
-
     flex-direction: column;
-
     align-items: center;
-
     justify-content: center;
-
     text-align: center;
+    padding: 24px;
 }
 
 .prediction-empty svg {
     color: #f59e0b;
-
     margin-bottom: 15px;
 }
 
@@ -1068,34 +997,28 @@
 }
 
 .prediction-empty p {
-    color: #64748b;
-
-    margin-bottom: 20px;
+    color: var(--hs-dim);
+    margin: 0 0 22px;
 }
 
 .prediction-empty button {
-    display: flex;
-
+    display: inline-flex;
     align-items: center;
-
     gap: 8px;
-
-    padding: 12px 18px;
-
+    padding: 12px 20px;
     border: none;
-
     border-radius: 12px;
-
-    background:
-        linear-gradient(110deg,
-            #0284c7,
-            #2563eb);
-
-    color: white;
-
+    background: linear-gradient(110deg, #0284c7, #2563eb);
+    color: #ffffff;
+    font-weight: 600;
     cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
+.prediction-empty button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.3);
+}
 
 /* =========================================================
    RESPONSIVE
@@ -1103,38 +1026,24 @@
 
 @media (max-width: 768px) {
 
-    .symptoms-page {
-        padding: 30px 15px 80px;
+    .symptoms-page,
+    .prediction-page {
+        padding: 32px 16px 90px;
     }
 
     .symptoms-header h1 {
-        font-size: 34px;
-    }
-
-    .symptoms-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .symptom-card {
-        min-height: 55px;
-    }
-
-    .predict-button {
-        min-height: 58px;
-    }
-
-    .prediction-page {
-        padding: 30px 15px 60px;
+        font-size: 36px;
+        letter-spacing: -1.2px;
     }
 
     .prediction-header {
         align-items: flex-start;
-
         flex-direction: column;
+        gap: 14px;
     }
 
     .main-result-card {
-        padding: 45px 20px;
+        padding: 42px 20px;
     }
 
     .predictions-card,
@@ -1143,457 +1052,16 @@
     }
 }
 
-@media (max-width: 480px) {
-
-    .symptoms-header h1 {
-        font-size: 29px;
-    }
-
-    .symptoms-header p {
-        font-size: 14px;
-    }
-
+@media (max-width: 600px) {
     .symptoms-grid {
-        gap: 9px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
     }
 
     .symptom-card {
+        min-height: 54px;
+        padding: 12px 13px;
         font-size: 13px;
-    }
-
-    .prediction-title h1 {
-        font-size: 20px;
-    }
-
-    .main-result-card h2 {
-        font-size: 29px;
-    }
-}
-/* =========================================================
-   HEALTHSPHERE AI
-   PREMIUM DISEASE PREDICTION EXPERIENCE
-========================================================= */
-
-.symptoms-page {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-
-/* =========================================================
-   AMBIENT BACKGROUND
-========================================================= */
-
-.prediction-ambient {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: -1;
-}
-
-.ambient-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(100px);
-    opacity: 0.18;
-    animation: predictionFloat 12s ease-in-out infinite alternate;
-}
-
-.orb-1 {
-    width: 350px;
-    height: 350px;
-
-    background: #0ea5e9;
-
-    top: -120px;
-    left: -100px;
-}
-
-.orb-2 {
-    width: 400px;
-    height: 400px;
-
-    background: #6366f1;
-
-    right: -150px;
-    top: 30%;
-
-    animation-delay: -4s;
-}
-
-.orb-3 {
-    width: 300px;
-    height: 300px;
-
-    background: #14b8a6;
-
-    bottom: -120px;
-    left: 35%;
-
-    animation-delay: -7s;
-}
-
-@keyframes predictionFloat {
-
-    0% {
-        transform:
-            translate3d(0, 0, 0) scale(1);
-    }
-
-    50% {
-        transform:
-            translate3d(30px, -25px, 0) scale(1.08);
-    }
-
-    100% {
-        transform:
-            translate3d(-25px, 30px, 0) scale(0.95);
-    }
-}
-
-
-/* =========================================================
-   AI BADGE
-========================================================= */
-
-.prediction-badge {
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 8px;
-
-    padding: 8px 13px;
-
-    margin-bottom: 18px;
-
-    border-radius: 30px;
-
-    background:
-        rgba(14, 165, 233, 0.08);
-
-    border:
-        1px solid rgba(56, 189, 248, 0.18);
-
-    color: #7dd3fc;
-
-    font-size: 11px;
-
-    font-weight: 700;
-
-    letter-spacing: 1.4px;
-
-    backdrop-filter: blur(15px);
-}
-
-.badge-dot {
-    width: 7px;
-    height: 7px;
-
-    border-radius: 50%;
-
-    background: #22c55e;
-
-    box-shadow:
-        0 0 12px rgba(34, 197, 94, 0.8);
-
-    animation: badgePulse 2s infinite;
-}
-
-@keyframes badgePulse {
-
-    0%,
-    100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-    50% {
-        opacity: 0.5;
-        transform: scale(0.75);
-    }
-}
-
-
-/* =========================================================
-   PREMIUM HEADER
-========================================================= */
-
-.symptoms-header h1 {
-    font-size: clamp(36px, 5vw, 56px);
-
-    line-height: 1.05;
-
-    letter-spacing: -2px;
-
-    background:
-        linear-gradient(120deg,
-            #ffffff 10%,
-            #7dd3fc 45%,
-            #818cf8 90%);
-
-    -webkit-background-clip: text;
-    background-clip: text;
-
-    -webkit-text-fill-color: transparent;
-}
-
-.symptoms-header p {
-    max-width: 680px;
-
-    font-size: 16px;
-
-    color: #94a3b8;
-
-    line-height: 1.8;
-}
-
-
-/* =========================================================
-   PREMIUM SEARCH
-========================================================= */
-
-.symptom-search {
-    position: relative;
-
-    border-radius: 18px;
-
-    background:
-        linear-gradient(135deg,
-            rgba(255, 255, 255, 0.07),
-            rgba(255, 255, 255, 0.025));
-
-    border:
-        1px solid rgba(148, 163, 184, 0.15);
-
-    box-shadow:
-        0 20px 60px rgba(0, 0, 0, 0.2);
-
-    backdrop-filter: blur(25px);
-
-    transition:
-        border-color 0.3s ease,
-        box-shadow 0.3s ease,
-        transform 0.3s ease;
-}
-
-.symptom-search:hover {
-    transform: translateY(-2px);
-
-    border-color:
-        rgba(56, 189, 248, 0.25);
-}
-
-.symptom-search:focus-within {
-
-    border-color:
-        rgba(56, 189, 248, 0.55);
-
-    box-shadow:
-        0 0 0 4px rgba(14, 165, 233, 0.07),
-        0 25px 70px rgba(0, 0, 0, 0.25);
-}
-
-
-/* =========================================================
-   PREMIUM SYMPTOM CARDS
-========================================================= */
-
-.symptom-card {
-    position: relative;
-
-    overflow: hidden;
-
-    border-radius: 15px;
-
-    background:
-        linear-gradient(145deg,
-            rgba(255, 255, 255, 0.055),
-            rgba(255, 255, 255, 0.015));
-
-    border:
-        1px solid rgba(148, 163, 184, 0.11);
-
-    backdrop-filter: blur(14px);
-
-    transition:
-        border-color 0.25s ease,
-        background 0.25s ease,
-        box-shadow 0.25s ease;
-}
-
-
-/* Moving shine */
-
-.symptom-card::after {
-
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: -120%;
-
-    width: 70%;
-    height: 100%;
-
-    background:
-        linear-gradient(90deg,
-            transparent,
-            rgba(255, 255, 255, 0.06),
-            transparent);
-
-    transform: skewX(-20deg);
-
-    transition: 0.5s ease;
-}
-
-.symptom-card:hover::after {
-    left: 130%;
-}
-
-
-/* Selected */
-
-.symptom-card.selected {
-
-    background:
-        linear-gradient(135deg,
-            rgba(14, 165, 233, 0.17),
-            rgba(99, 102, 241, 0.12));
-
-    border-color:
-        rgba(56, 189, 248, 0.5);
-
-    box-shadow:
-        0 10px 35px rgba(14, 165, 233, 0.09),
-        inset 0 0 25px rgba(14, 165, 233, 0.025);
-}
-
-
-/* =========================================================
-   PREMIUM SELECTED SYMPTOMS
-========================================================= */
-
-.selected-symptoms {
-
-    background:
-        linear-gradient(135deg,
-            rgba(14, 165, 233, 0.07),
-            rgba(99, 102, 241, 0.05));
-
-    border:
-        1px solid rgba(56, 189, 248, 0.12);
-
-    box-shadow:
-        0 15px 45px rgba(0, 0, 0, 0.12);
-
-    backdrop-filter: blur(20px);
-}
-
-
-/* =========================================================
-   PREMIUM PREDICT BUTTON
-========================================================= */
-
-.predict-button {
-
-    position: sticky;
-
-    bottom: 20px;
-
-    overflow: hidden;
-
-    border-radius: 17px;
-
-    background:
-        linear-gradient(110deg,
-            #0284c7,
-            #2563eb,
-            #4f46e5);
-
-    box-shadow:
-        0 15px 45px rgba(37, 99, 235, 0.25),
-        0 0 35px rgba(14, 165, 233, 0.08);
-}
-
-
-/* Animated shine */
-
-.predict-button::before {
-
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-
-    left: -100%;
-
-    width: 50%;
-
-    height: 100%;
-
-    background:
-        linear-gradient(90deg,
-            transparent,
-            rgba(255, 255, 255, 0.25),
-            transparent);
-
-    transform: skewX(-20deg);
-
-    animation:
-        buttonShine 4s infinite;
-}
-
-@keyframes buttonShine {
-
-    0% {
-        left: -100%;
-    }
-
-    45% {
-        left: 130%;
-    }
-
-    100% {
-        left: 130%;
-    }
-}
-
-
-/* =========================================================
-   LOADING
-========================================================= */
-
-.predict-button:disabled {
-
-    background:
-        linear-gradient(110deg,
-            #075985,
-            #1e40af,
-            #3730a3);
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 600px) {
-    .symptoms-grid{
-        display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-            justify-content: start;
-    }
-
-    .symptoms-header h1 {
-        font-size: 36px;
-
-        letter-spacing: -1.3px;
     }
 
     .symptoms-header p {
@@ -1604,7 +1072,42 @@
         font-size: 10px;
     }
 
+    .predict-button {
+        min-height: 56px;
+        font-size: 15px;
+    }
+
     .ambient-orb {
-        opacity: 0.12;
+        opacity: 0.35;
+    }
+}
+
+@media (max-width: 480px) {
+    .symptoms-header h1 {
+        font-size: 30px;
+    }
+
+    .prediction-title h1 {
+        font-size: 20px;
+    }
+
+    .main-result-card h2 {
+        font-size: 28px;
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY: REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ambient-orb,
+    .badge-dot,
+    .predict-button,
+    .predict-button::before,
+    .activity-icon,
+    .probability-fill {
+        animation: none;
     }
 }

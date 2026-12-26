@@ -1,12 +1,11 @@
-import { useEffect, useState, useRef } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useState, useRef, useCallback, useMemo } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import {
     computeDashboardMetrics,
     recordAIActivity,
 } from "../utils/healthStats";
-
 import {
     Activity,
     ArrowRight,
@@ -17,7 +16,7 @@ import {
     CalendarDays,
     CheckCircle2,
     HeartPulse,
-    Image,
+    Image as ImageIcon,
     Info,
     ScanLine,
     ShieldCheck,
@@ -28,13 +27,11 @@ import {
     Zap,
 } from "lucide-react";
 
-// Healthcare modules
-const modules = [
+const MODULES = [
     {
         id: "symptoms",
         title: "Symptom Prediction",
-        description:
-            "Explore possible conditions based on the symptoms you enter.",
+        description: "Explore possible conditions based on the symptoms you enter.",
         icon: Activity,
         path: "/symptoms",
         category: "AI DIAGNOSTICS",
@@ -43,8 +40,7 @@ const modules = [
     {
         id: "doctor",
         title: "Doctor Appointment",
-        description:
-            "Discover medical specialists, compare consultation options, and book appointments.",
+        description: "Discover medical specialists, compare consultation options, and book appointments.",
         icon: Stethoscope,
         path: "/doctor",
         category: "HEALTHCARE SERVICES",
@@ -53,8 +49,7 @@ const modules = [
     {
         id: "xray-analysis",
         title: "X-Ray Analysis",
-        description:
-            "Upload an X-ray image for AI-assisted image analysis.",
+        description: "Upload an X-ray image for AI-assisted image analysis.",
         icon: ScanLine,
         path: "/xray-analysis",
         category: "COMPUTER VISION",
@@ -63,9 +58,8 @@ const modules = [
     {
         id: "skin-disease",
         title: "Skin Detection",
-        description:
-            "Explore skin-image analysis with your AI healthcare tools.",
-        icon: Image,
+        description: "Explore skin-image analysis with your AI healthcare tools.",
+        icon: ImageIcon,
         path: "/skin-disease",
         category: "IMAGE ANALYSIS",
         tone: "pink",
@@ -73,8 +67,7 @@ const modules = [
     {
         id: "chatbot",
         title: "AI Assistant",
-        description:
-            "Ask health-related questions through your digital assistant.",
+        description: "Ask health-related questions through your digital assistant.",
         icon: Bot,
         path: "/chatbot",
         category: "SMART ASSISTANT",
@@ -83,91 +76,88 @@ const modules = [
     {
         id: "diet-planner",
         title: "Diet Planner",
-        description:
-            "Generate personalized nutrition targets, explore balanced meals, and build an AI-assisted daily diet plan.",
+        description: "Generate personalized nutrition targets, explore balanced meals, and build an AI-assisted daily diet plan.",
         icon: Utensils,
         path: "/diet-planner",
         category: "AI NUTRITION",
-        tone: "green",
+        tone: "amber",
     },
 ];
 
-// Animation variants
 const containerVariants = {
     hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.08,
-        },
-    },
+    visible: { transition: { staggerChildren: 0.08 } },
 };
 
 const itemVariants = {
-    hidden: {
-        opacity: 0,
-        y: 22,
-    },
+    hidden: { opacity: 0, y: 22 },
     visible: {
         opacity: 1,
         y: 0,
-        transition: {
-            duration: 0.55,
-            ease: "easeOut",
-        },
+        transition: { duration: 0.55, ease: "easeOut" },
     },
 };
 
-// Interactive 3D Optical Glass Surface with Cursor Spotlight & Specular Tilt
-function Interactive3DCard({
-    children,
-    className = "",
-    maxTilt = 7,
-    variants,
-    onClick,
-    role,
-    tabIndex,
-    onKeyDown,
-    ariaLabel,
-}) {
-    const cardRef = useRef(null);
+function useRafTilt(maxTilt, disabled, varPrefix = "") {
+    const ref = useRef(null);
+    const rafRef = useRef(null);
 
-    const handleMouseMove = (e) => {
-        const card = cardRef.current;
-        if (!card) return;
+    useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
 
-        const rect = card.getBoundingClientRect();
-        const relX = (e.clientX - rect.left) / rect.width;
-        const relY = (e.clientY - rect.top) / rect.height;
+    const onMouseMove = useCallback(
+        (e) => {
+            if (disabled) return;
+            const el = ref.current;
+            if (!el) return;
 
-        const rx = ((relY - 0.5) * -maxTilt * 2).toFixed(2);
-        const ry = ((relX - 0.5) * maxTilt * 2).toFixed(2);
+            const clientX = e.clientX;
+            const clientY = e.clientY;
 
-        card.style.setProperty("--rx", `${rx}deg`);
-        card.style.setProperty("--ry", `${ry}deg`);
-        card.style.setProperty("--mx", `${(relX * 100).toFixed(1)}%`);
-        card.style.setProperty("--my", `${(relY * 100).toFixed(1)}%`);
-    };
+            cancelAnimationFrame(rafRef.current);
+            rafRef.current = requestAnimationFrame(() => {
+                const rect = el.getBoundingClientRect();
+                if (!rect.width || !rect.height) return;
 
-    const handleMouseLeave = () => {
-        const card = cardRef.current;
-        if (!card) return;
+                const relX = (clientX - rect.left) / rect.width;
+                const relY = (clientY - rect.top) / rect.height;
 
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
-    };
+                const rx = ((relY - 0.5) * -maxTilt * 2).toFixed(2);
+                const ry = ((relX - 0.5) * maxTilt * 2).toFixed(2);
+
+                el.style.setProperty(`--${varPrefix}rx`, `${rx}deg`);
+                el.style.setProperty(`--${varPrefix}ry`, `${ry}deg`);
+                el.style.setProperty(`--${varPrefix}mx`, `${(relX * 100).toFixed(1)}%`);
+                el.style.setProperty(`--${varPrefix}my`, `${(relY * 100).toFixed(1)}%`);
+            });
+        },
+        [disabled, maxTilt, varPrefix]
+    );
+
+    const onMouseLeave = useCallback(() => {
+        cancelAnimationFrame(rafRef.current);
+        const el = ref.current;
+        if (!el) return;
+        el.style.setProperty(`--${varPrefix}rx`, "0deg");
+        el.style.setProperty(`--${varPrefix}ry`, "0deg");
+        el.style.setProperty(`--${varPrefix}mx`, "50%");
+        el.style.setProperty(`--${varPrefix}my`, "50%");
+    }, [varPrefix]);
+
+    return { ref, onMouseMove, onMouseLeave };
+}
+
+function Interactive3DCard({ children, className = "", maxTilt = 7, variants, disabled, ...rest }) {
+    const { ref, onMouseMove, onMouseLeave } = useRafTilt(maxTilt, disabled);
 
     return (
         <motion.article
-            ref={cardRef}
+            ref={ref}
             className={`tilt-3d-surface ${className}`}
             variants={variants}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            onClick={onClick}
-            role={role}
-            tabIndex={tabIndex}
-            onKeyDown={onKeyDown}
-            aria-label={ariaLabel}
+            whileTap={disabled ? undefined : { scale: 0.985 }}
+            onMouseMove={onMouseMove}
+            onMouseLeave={onMouseLeave}
+            {...rest}
         >
             <div className="tilt-3d-spotlight" aria-hidden="true" />
             {children}
@@ -178,7 +168,10 @@ function Interactive3DCard({
 function Dashboard() {
     const navigate = useNavigate();
     const { user } = useAuth();
-    const heroVisualRef = useRef(null);
+    const prefersReducedMotion = useReducedMotion();
+
+    // Passes "h" prefix to match CSS vars --hrx, --hry, --hmx, --hmy on .hero-visual
+    const heroTilt = useRafTilt(7, prefersReducedMotion, "h");
 
     const [metrics, setMetrics] = useState(() => computeDashboardMetrics());
     const [avatarError, setAvatarError] = useState(false);
@@ -188,48 +181,21 @@ function Dashboard() {
         setAvatarError(false);
     }, [user?.photoURL]);
 
-    const getUserInitials = () => {
-        const displayName = user?.displayName || user?.email || "";
-        if (!displayName) return null;
+    const firstName = user?.displayName?.split(" ")[0];
 
-        return displayName
-            .split(" ")
+    const initials = useMemo(() => {
+        const source = user?.displayName || user?.email || "";
+        if (!source) return null;
+        return source
+            .split(/[\s@]+/)
             .filter(Boolean)
             .slice(0, 2)
-            .map((word) => word[0].toUpperCase())
+            .map((part) => part[0].toUpperCase())
             .join("");
-    };
+    }, [user?.displayName, user?.email]);
 
-    // Interactive 3D parallax tracking for the Hero Bio-Sphere stage
-    const handleHeroMouseMove = (e) => {
-        const stage = heroVisualRef.current;
-        if (!stage) return;
-
-        const rect = stage.getBoundingClientRect();
-        const relX = (e.clientX - rect.left) / rect.width - 0.5;
-        const relY = (e.clientY - rect.top) / rect.height - 0.5;
-
-        stage.style.setProperty("--hrx", `${(-relY * 14).toFixed(2)}deg`);
-        stage.style.setProperty("--hry", `${(relX * 14).toFixed(2)}deg`);
-        stage.style.setProperty("--hmx", `${((relX + 0.5) * 100).toFixed(1)}%`);
-        stage.style.setProperty("--hmy", `${((relY + 0.5) * 100).toFixed(1)}%`);
-    };
-
-    const handleHeroMouseLeave = () => {
-        const stage = heroVisualRef.current;
-        if (!stage) return;
-
-        stage.style.setProperty("--hrx", "0deg");
-        stage.style.setProperty("--hry", "0deg");
-    };
-
-    // Sync all dashboard statistics whenever appointments or AI activity update
     useEffect(() => {
-        const syncMetrics = () => {
-            setMetrics(computeDashboardMetrics());
-        };
-
-        syncMetrics();
+        const syncMetrics = () => setMetrics(computeDashboardMetrics());
 
         window.addEventListener("focus", syncMetrics);
         window.addEventListener("storage", syncMetrics);
@@ -242,62 +208,62 @@ function Dashboard() {
         };
     }, []);
 
-    const dynamicStats = [
-        {
-            title: "Health Score",
-            value: metrics.healthScore,
-            detail: metrics.healthScoreDetail,
-            icon: HeartPulse,
-            tone: "violet",
-            onClick: () => navigate("/profile"),
-        },
-        {
-            title: "AI Predictions",
-            value: metrics.predictionsValue,
-            detail: metrics.predictionsDetail,
-            icon: Brain,
-            tone: "cyan",
-            onClick: () => navigate("/symptoms"),
-        },
-        {
-            title: "Appointments",
-            value: metrics.appointmentsValue,
-            detail: metrics.appointmentsDetail,
-            icon: CalendarDays,
-            tone: "pink",
-            onClick: () => navigate("/my-appointments"),
-        },
-        {
-            title: "Risk Level",
-            value: metrics.riskLevel,
-            detail: metrics.riskDetail,
-            icon: ShieldCheck,
-            tone: metrics.riskTone,
-            onClick: () => navigate("/symptoms"),
-        },
-    ];
+    const dynamicStats = useMemo(
+        () => [
+            {
+                title: "Health Score",
+                value: metrics.healthScore,
+                detail: metrics.healthScoreDetail,
+                icon: HeartPulse,
+                tone: "violet",
+                onClick: () => navigate("/profile"),
+            },
+            {
+                title: "AI Predictions",
+                value: metrics.predictionsValue,
+                detail: metrics.predictionsDetail,
+                icon: Brain,
+                tone: "cyan",
+                onClick: () => navigate("/symptoms"),
+            },
+            {
+                title: "Appointments",
+                value: metrics.appointmentsValue,
+                detail: metrics.appointmentsDetail,
+                icon: CalendarDays,
+                tone: "pink",
+                onClick: () => navigate("/my-appointments"),
+            },
+            {
+                title: "Risk Level",
+                value: metrics.riskLevel,
+                detail: metrics.riskDetail,
+                icon: ShieldCheck,
+                tone: metrics.riskTone,
+                onClick: () => navigate("/symptoms"),
+            },
+        ],
+        [metrics, navigate]
+    );
 
-    const handleOpenModule = (mod) => {
-        // Track module exploration without inflating prediction count.
-        // Actual predictions/riskLevel should be recorded inside each tool
-        // when the user finishes an AI check.
-        recordAIActivity({
-            module: mod.id,
-            incrementPrediction: false,
-        });
-        navigate(mod.path);
-    };
+    const handleOpenModule = useCallback(
+        (mod) => {
+            recordAIActivity({ module: mod.id, incrementPrediction: false });
+            navigate(mod.path);
+        },
+        [navigate]
+    );
 
     return (
         <main className="dashboard-container">
-            <div className="dashboard-background-glow dashboard-glow-one" />
-            <div className="dashboard-background-glow dashboard-glow-two" />
-            <div className="dashboard-grid-overlay" />
+            <div className="dashboard-background-glow dashboard-glow-one" aria-hidden="true" />
+            <div className="dashboard-background-glow dashboard-glow-two" aria-hidden="true" />
+            <div className="dashboard-grid-overlay" aria-hidden="true" />
 
             {/* Top Navigation */}
             <motion.nav
                 className="dashboard-navbar"
-                initial={{ opacity: 0, y: -16 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: -16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.55 }}
             >
@@ -311,15 +277,11 @@ function Dashboard() {
                         <HeartPulse size={25} strokeWidth={2.2} />
                         <span className="brand-mark-dot" />
                     </span>
-
                     <span className="brand-copy">
                         <span className="brand-name">
                             HealthSphere<span> AI</span>
                         </span>
-
-                        <span className="brand-caption">
-                            INTELLIGENT HEALTHCARE
-                        </span>
+                        <span className="brand-caption">INTELLIGENT HEALTHCARE</span>
                     </span>
                 </button>
 
@@ -332,7 +294,7 @@ function Dashboard() {
                     <button
                         type="button"
                         className="nav-icon-button about-action"
-                        onClick={() => navigate("/dashboard")}
+                        onClick={() => navigate("/about")}
                         aria-label="About HealthSphere AI"
                         title="About HealthSphere AI"
                     >
@@ -344,7 +306,7 @@ function Dashboard() {
                         className="nav-icon-button notification-action"
                         aria-label="Notifications"
                         title="Notifications"
-                        onClick={() => navigate("/dashboard")}
+                        onClick={() => navigate("/notifications")}
                     >
                         <Bell size={18} />
                         <span className="notification-dot" />
@@ -374,23 +336,16 @@ function Dashboard() {
                                     className="profile-avatar-img"
                                     onError={() => setAvatarError(true)}
                                 />
-                            ) : getUserInitials() ? (
-                                <span className="profile-avatar-initials">
-                                    {getUserInitials()}
-                                </span>
+                            ) : initials ? (
+                                <span className="profile-avatar-initials">{initials}</span>
                             ) : (
                                 <UserRound size={18} />
                             )}
                         </span>
-
                         <span className="profile-button-text">
-                            {user?.displayName?.split(" ")[0] || "My Profile"}
+                            {firstName || "My Profile"}
                         </span>
-
-                        <ArrowUpRight
-                            size={15}
-                            className="profile-arrow"
-                        />
+                        <ArrowUpRight size={15} className="profile-arrow" />
                     </button>
                 </div>
             </motion.nav>
@@ -398,55 +353,51 @@ function Dashboard() {
             {/* Hero Section */}
             <motion.section
                 className="dashboard-hero"
-                initial={{ opacity: 0, y: 24 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
             >
                 <div className="hero-copy">
                     <div className="hero-eyebrow">
                         <Sparkles size={15} />
-                        <span>YOUR PERSONAL AI HEALTH SPACE</span>
+                        <span>
+                            {firstName
+                                ? `WELCOME BACK, ${firstName.toUpperCase()}`
+                                : "YOUR PERSONAL AI HEALTH SPACE"}
+                        </span>
                     </div>
 
                     <h1 className="hero-statement">
                         The Future Of
                         <br />
-                        <span className="hero-gradient-text">
-                            a smarter perspective.
-                        </span>
+                        <span className="hero-gradient-text">a smarter perspective.</span>
                     </h1>
 
                     <p className="hero-description">
-                        Discover your health insights with intelligent tools
-                        designed to explore symptoms, access medical
-                        assistance, and connect with healthcare professionals.
+                        Discover your health insights with intelligent tools designed to explore
+                        symptoms, access medical assistance, and connect with healthcare professionals.
                     </p>
 
                     <div className="hero-buttons">
                         <motion.button
                             type="button"
                             className="premium-button primary-button"
-                            whileHover={{ y: -3, scale: 1.015 }}
-                            whileTap={{ scale: 0.97 }}
+                            whileHover={prefersReducedMotion ? undefined : { y: -3, scale: 1.015 }}
+                            whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                             onClick={() => navigate("/symptoms")}
                         >
                             <span className="button-icon-wrap">
                                 <Zap size={18} fill="currentColor" />
                             </span>
-
                             Start Health Analysis
-
-                            <ArrowRight
-                                size={18}
-                                className="button-arrow"
-                            />
+                            <ArrowRight size={18} className="button-arrow" />
                         </motion.button>
 
                         <motion.button
                             type="button"
                             className="premium-button secondary-button"
-                            whileHover={{ y: -3 }}
-                            whileTap={{ scale: 0.97 }}
+                            whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+                            whileTap={prefersReducedMotion ? undefined : { scale: 0.97 }}
                             onClick={() => navigate("/chatbot")}
                         >
                             <Bot size={19} />
@@ -458,27 +409,18 @@ function Dashboard() {
                         <span className="trust-icon">
                             <ShieldCheck size={16} />
                         </span>
-
-                        <span>
-                            Designed for smarter health exploration
-                        </span>
-
+                        <span>Designed for smarter health exploration</span>
                         <span className="trust-separator">•</span>
-
-                        <span className="trust-highlight">
-                            AI-powered tools
-                        </span>
+                        <span className="trust-highlight">AI-powered tools</span>
                     </div>
                 </div>
 
                 {/* Interactive 3D Volumetric AI Bio-Sphere Stage */}
                 <div
-                    ref={heroVisualRef}
+                    ref={heroTilt.ref}
                     className={`hero-visual hero-visual-3d ${corePulseBoost ? "is-boosted" : ""}`}
-                    onMouseMove={handleHeroMouseMove}
-                    onMouseLeave={handleHeroMouseLeave}
-                    onClick={() => setCorePulseBoost((prev) => !prev)}
-                    title="Move cursor to tilt in 3D • Click core to pulse scan"
+                    onMouseMove={heroTilt.onMouseMove}
+                    onMouseLeave={heroTilt.onMouseLeave}
                 >
                     <div className="hero-visual-spotlight" aria-hidden="true" />
 
@@ -488,19 +430,14 @@ function Dashboard() {
                     </div>
 
                     <div className="orbit-scene orbit-scene-3d">
-                        {/* 3D Tilted Gyroscope Gimbal Rings */}
                         <div className="orbit orbit-outer gyro-ring-1" />
                         <div className="orbit orbit-middle gyro-ring-2" />
                         <div className="orbit orbit-inner gyro-ring-3" />
 
-                        {/* Interactive Orbiting Telemetry Nodes */}
                         <button
                             type="button"
                             className="orbit-node orbit-node-one"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                navigate("/symptoms");
-                            }}
+                            onClick={() => navigate("/symptoms")}
                             aria-label="Open Symptom Prediction"
                             title="Symptom Diagnostics"
                         >
@@ -510,10 +447,7 @@ function Dashboard() {
                         <button
                             type="button"
                             className="orbit-node orbit-node-two"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                navigate("/xray-analysis");
-                            }}
+                            onClick={() => navigate("/xray-analysis")}
                             aria-label="Open X-Ray Analysis"
                             title="Neural Vision"
                         >
@@ -523,10 +457,7 @@ function Dashboard() {
                         <button
                             type="button"
                             className="orbit-node orbit-node-three"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                navigate("/chatbot");
-                            }}
+                            onClick={() => navigate("/chatbot")}
                             aria-label="Open AI Assistant"
                             title="Live Vitals AI"
                         >
@@ -535,55 +466,38 @@ function Dashboard() {
 
                         <div className="core-glow" />
 
-                        {/* Shaded Volumetric 3D Sphere */}
-                        <div className="core-circle volumetric-sphere">
+                        <button
+                            type="button"
+                            className="core-circle volumetric-sphere"
+                            aria-pressed={corePulseBoost}
+                            aria-label="Toggle diagnostic core pulse"
+                            onClick={() => setCorePulseBoost((prev) => !prev)}
+                        >
                             <div className="sphere-specular-glint" />
                             <div className="core-circle-inner">
-                                <HeartPulse
-                                    size={46}
-                                    strokeWidth={1.75}
-                                />
+                                <HeartPulse size={46} strokeWidth={1.75} />
                             </div>
-                        </div>
+                        </button>
                     </div>
 
-                    <div
+                    <button
+                        type="button"
                         className="visual-bottom-card"
-                        onClick={(e) => {
-                            e.stopPropagation();
-                            navigate("/symptoms");
-                        }}
-                        onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                navigate("/symptoms");
-                            }
-                        }}
-                        role="button"
-                        tabIndex={0}
+                        onClick={() => navigate("/symptoms")}
                     >
                         <div className="visual-bottom-icon">
                             <Sparkles size={17} />
                         </div>
-
                         <div className="visual-bottom-copy">
-                            <strong>
-                                Intelligence meets wellness
-                            </strong>
-
+                            <strong>Intelligence meets wellness</strong>
                             <span>
                                 {corePulseBoost
                                     ? "Diagnostic scan boosted • Click node"
                                     : "Interactive 3D healthcare ecosystem"}
                             </span>
                         </div>
-
-                        <ArrowUpRight
-                            size={17}
-                            className="visual-bottom-arrow"
-                        />
-                    </div>
+                        <ArrowUpRight size={17} className="visual-bottom-arrow" />
+                    </button>
 
                     <div className="floating-chip floating-chip-top">
                         <span className="chip-pulse" />
@@ -600,24 +514,17 @@ function Dashboard() {
             {/* Overview Heading */}
             <motion.div
                 className="dashboard-section-heading"
-                initial={{ opacity: 0, y: 16 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
             >
                 <div>
-                    <span className="section-eyebrow">
-                        YOUR OVERVIEW
-                    </span>
-
+                    <span className="section-eyebrow">YOUR OVERVIEW</span>
                     <h2>
                         Health at a glance<span>.</span>
                     </h2>
-
-                    <p>
-                        Live metrics updated automatically from your workspace activity.
-                    </p>
+                    <p>Live metrics updated automatically from your workspace activity.</p>
                 </div>
-
                 <div className="overview-badge">
                     <Activity size={16} />
                     <span>Live activity sync</span>
@@ -628,18 +535,18 @@ function Dashboard() {
             <motion.section
                 className="stats-grid"
                 variants={containerVariants}
-                initial="hidden"
+                initial={prefersReducedMotion ? false : "hidden"}
                 animate="visible"
             >
                 {dynamicStats.map((stat) => {
                     const Icon = stat.icon;
-
                     return (
                         <Interactive3DCard
-                            className={`dashboard-stat-card tone-${stat.tone}`}
                             key={stat.title}
+                            className={`dashboard-stat-card tone-${stat.tone}`}
                             variants={itemVariants}
                             maxTilt={6}
+                            disabled={prefersReducedMotion}
                             onClick={stat.onClick}
                             role="button"
                             tabIndex={0}
@@ -652,29 +559,15 @@ function Dashboard() {
                         >
                             <div className="stat-card-top">
                                 <div className="stat-icon">
-                                    <Icon
-                                        size={21}
-                                        strokeWidth={1.9}
-                                    />
+                                    <Icon size={21} strokeWidth={1.9} />
                                 </div>
-
                                 <span className="stat-mini-icon">
                                     <ArrowUpRight size={17} />
                                 </span>
                             </div>
-
-                            <p className="stat-title">
-                                {stat.title}
-                            </p>
-
-                            <div className="stat-value">
-                                {stat.value}
-                            </div>
-
-                            <p className="stat-detail">
-                                {stat.detail}
-                            </p>
-
+                            <p className="stat-title">{stat.title}</p>
+                            <div className="stat-value">{stat.value}</div>
+                            <p className="stat-detail">{stat.detail}</p>
                             <div className="stat-bottom-line">
                                 <span />
                             </div>
@@ -687,28 +580,20 @@ function Dashboard() {
             <section className="modules-section">
                 <motion.div
                     className="dashboard-section-heading modules-heading"
-                    initial={{ opacity: 0, y: 16 }}
+                    initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
+                    viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.5 }}
                 >
                     <div>
-                        <span className="section-eyebrow">
-                            EXPLORE THE PLATFORM
-                        </span>
-
+                        <span className="section-eyebrow">EXPLORE THE PLATFORM</span>
                         <h2>
                             Your AI health toolkit<span>.</span>
                         </h2>
-
-                        <p>
-                            Choose a module to get started with your health journey.
-                        </p>
+                        <p>Choose a module to get started with your health journey.</p>
                     </div>
-
                     <div className="module-count">
-                        <span>06</span>
-
+                        <span>{String(MODULES.length).padStart(2, "0")}</span>
                         <div>
                             <strong>Healthcare modules</strong>
                             <small>One connected platform</small>
@@ -719,62 +604,47 @@ function Dashboard() {
                 <motion.div
                     className="modules-grid"
                     variants={containerVariants}
-                    initial="hidden"
+                    initial={prefersReducedMotion ? false : "hidden"}
                     whileInView="visible"
-                    viewport={{ once: true, amount: 0.08 }}
+                    viewport={{ once: true, amount: "some" }}
                 >
-                    {modules.map((module, index) => {
+                    {MODULES.map((module, index) => {
                         const Icon = module.icon;
-
                         return (
                             <Interactive3DCard
+                                key={module.id}
                                 className={`module-card module-${module.tone}`}
-                                key={module.title}
                                 variants={itemVariants}
                                 maxTilt={6}
+                                disabled={prefersReducedMotion}
                                 onClick={() => handleOpenModule(module)}
                                 role="button"
                                 tabIndex={0}
-                                onKeyDown={(event) => {
-                                    if (
-                                        event.key === "Enter" ||
-                                        event.key === " "
-                                    ) {
-                                        event.preventDefault();
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter" || e.key === " ") {
+                                        e.preventDefault();
                                         handleOpenModule(module);
                                     }
                                 }}
-                                ariaLabel={`Open ${module.title}`}
+                                aria-label={`Open ${module.title}`}
                             >
                                 <div className="module-card-top">
                                     <div className="module-icon">
-                                        <Icon
-                                            size={24}
-                                            strokeWidth={1.8}
-                                        />
+                                        <Icon size={24} strokeWidth={1.8} />
                                     </div>
-
                                     <span className="module-index">
                                         {String(index + 1).padStart(2, "0")}
                                     </span>
                                 </div>
-
-                                <span className="module-category">
-                                    {module.category}
-                                </span>
-
+                                <span className="module-category">{module.category}</span>
                                 <h3>{module.title}</h3>
-
                                 <p>{module.description}</p>
-
                                 <div className="module-card-footer">
                                     <span>Explore module</span>
-
                                     <span className="module-arrow">
                                         <ArrowUpRight size={18} />
                                     </span>
                                 </div>
-
                                 <div className="module-card-shine" />
                             </Interactive3DCard>
                         );
@@ -787,17 +657,12 @@ function Dashboard() {
                 <div className="footer-brand-mark">
                     <HeartPulse size={17} />
                 </div>
-
                 <p>
                     <strong>HealthSphere AI</strong>
-                    <span>
-                        Intelligent tools for your healthcare journey.
-                    </span>
+                    <span>Intelligent tools for your healthcare journey.</span>
                 </p>
-
                 <span className="footer-disclaimer">
-                    AI insights are informational and are not a substitute
-                    for professional medical advice.
+                    AI insights are informational and are not a substitute for professional medical advice.
                 </span>
             </footer>
         </main>

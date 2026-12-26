@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import api from "../services/api";
 import { recordAIActivity } from "../utils/healthStats";
-
+import AIRecommendedDoctors from "../components/AIRecommendedDoctors";
 import {
     Upload,
     X,
@@ -108,18 +108,27 @@ const parseXrayPrediction = (value) => {
     return null;
 };
 
-// Supports confidence values in either decimal or percentage format.
+// Supports confidence values in decimal, percentage number, or "99.34%" string format.
 const getPercentage = (value) => {
-    const number = Number(value);
+    if (value === null || value === undefined || value === "") {
+        return null;
+    }
+
+    const hadPercentSign =
+        typeof value === "string" && value.trim().endsWith("%");
+
+    const cleaned =
+        typeof value === "string" ? value.trim().replace(/%$/, "") : value;
+
+    const number = Number(cleaned);
 
     if (!Number.isFinite(number)) {
         return null;
     }
 
-    return Math.min(
-        100,
-        Math.max(0, number > 1 ? number : number * 100)
-    );
+    const percentage = hadPercentSign || number > 1 ? number : number * 100;
+
+    return Math.min(100, Math.max(0, percentage));
 };
 
 const formatConfidence = (value) => {
@@ -309,6 +318,8 @@ const XrayAnalysis = () => {
 
     // Analyze uploaded X-ray using both backend models.
     const handleAnalyze = async () => {
+        if (loading) return;
+
         if (!file) {
             setError("Please upload an X-ray image first.");
             return;
@@ -341,7 +352,10 @@ const XrayAnalysis = () => {
             setResult(normalized);
 
             // Sync valid X-ray prediction count, risk level & health score to Dashboard
-            if (normalized.isXray === true) {
+            if (
+                normalized.isXray === true &&
+                normalized.isFractured !== null
+            ) {
                 recordAIActivity({
                     module: "xray-analysis",
                     incrementPrediction: true,
@@ -367,10 +381,13 @@ const XrayAnalysis = () => {
         }
     };
 
-    // Start a fresh analysis without removing the image.
+    // Re-run analysis on the current image, or reset if no file is present.
     const handleAnalyzeAgain = () => {
-        setResult(null);
-        setError("");
+        if (file) {
+            handleAnalyze();
+        } else {
+            handleRemove();
+        }
     };
 
     // Release preview URL when component unmounts.
@@ -792,8 +809,8 @@ const XrayAnalysis = () => {
                                         <div className="confidence-track">
                                             <div
                                                 className={`confidence-fill ${result.isFractured === true
-                                                        ? "fracture-fill"
-                                                        : "healthy-fill"
+                                                    ? "fracture-fill"
+                                                    : "healthy-fill"
                                                     }`}
                                                 style={{
                                                     width: `${getPercentage(
@@ -847,10 +864,24 @@ const XrayAnalysis = () => {
                             </p>
                         </div>
 
+                        {/* AI RECOMMENDED DOCTORS */}
+                        {result.isXray === true &&
+                            (result.isFractured === true ||
+                                result.isFractured === false) && (
+                                <AIRecommendedDoctors
+                                    condition={
+                                        result.isFractured
+                                            ? "Possible Fracture Detected"
+                                            : "No Fracture Detected"
+                                    }
+                                />
+                            )}
+
                         <button
                             type="button"
                             className="analyze-again-btn"
                             onClick={handleAnalyzeAgain}
+                            disabled={loading}
                         >
                             <RefreshCw size={18} />
                             Analyze Image Again

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { recordAIActivity } from "../utils/healthStats";
+import AIRecommendedDoctors from "../components/AIRecommendedDoctors";
 import "../styles/skinDisease.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
@@ -570,6 +571,24 @@ export default function SkinDisease() {
                     </div>
                 </section>
             </main>
+
+            {/* AI RECOMMENDED DOCTORS */}
+            {result && (() => {
+                const detectedCondition =
+                    result.predicted_disease ||
+                    result.prediction ||
+                    result.disease ||
+                    result.top_predictions?.[0]?.disease ||
+                    "";
+
+                return detectedCondition ? (
+                    <section className="skin-recommended-doctors">
+                        <AIRecommendedDoctors
+                            condition={formatDiseaseName(detectedCondition)}
+                        />
+                    </section>
+                ) : null;
+            })()}
 
             <footer className="skin-disclaimer">
                 <div className="disclaimer-icon">

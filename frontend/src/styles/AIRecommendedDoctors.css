@@ -1,0 +1,586 @@
+/* =========================================
+   AI RECOMMENDED DOCTORS — PREMIUM GLASS
+   ========================================= */
+.ai-recommended-doctors {
+    position: relative;
+    margin-top: 36px;
+    padding: 36px;
+    border-radius: 26px;
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    background: transparent;
+    backdrop-filter: blur(24px) saturate(135%);
+    -webkit-backdrop-filter: blur(24px) saturate(135%);
+    box-shadow:
+        0 28px 70px -18px rgba(2, 8, 23, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        0 1px 0 rgba(255, 255, 255, 0.09) inset;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Top specular rim highlight */
+.ai-recommended-doctors::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(56, 189, 248, 0.65),
+            rgba(45, 212, 191, 0.7),
+            transparent);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Soft ambient glow halo behind top edge */
+.ai-recommended-doctors::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 22%;
+    right: 22%;
+    height: 36px;
+    background: radial-gradient(ellipse at top,
+            rgba(56, 189, 248, 0.22),
+            rgba(45, 212, 191, 0.08) 50%,
+            transparent 80%);
+    filter: blur(12px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.ai-recommended-doctors>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   HEADING
+   ========================================= */
+.ai-doctors-heading {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.ai-doctors-heading-icon {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    color: #2dd4bf;
+    background: linear-gradient(145deg,
+            rgba(56, 189, 248, 0.18),
+            rgba(45, 212, 191, 0.12));
+    border: 1px solid rgba(45, 212, 191, 0.32);
+    flex-shrink: 0;
+    box-shadow:
+        0 10px 28px rgba(45, 212, 191, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.ai-doctors-heading>div:last-child>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ai-doctors-heading h2 {
+    margin: 5px 0 6px;
+    font-size: clamp(22px, 2.4vw, 29px);
+    font-weight: 750;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: #f8fafc;
+}
+
+.ai-doctors-heading h2 strong {
+    background: linear-gradient(95deg, #38bdf8 0%, #2dd4bf 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+}
+
+.ai-doctors-heading p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.55;
+    max-width: 560px;
+}
+
+/* =========================================
+   BOOKING CONFIRMATION TOAST
+   ========================================= */
+.ai-booking-toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    border-radius: 14px;
+    background: linear-gradient(135deg,
+            rgba(45, 212, 191, 0.16),
+            rgba(13, 148, 136, 0.1));
+    border: 1px solid rgba(45, 212, 191, 0.42);
+    color: #e6fffa;
+    font-size: 13.5px;
+    font-weight: 500;
+    backdrop-filter: blur(12px);
+    box-shadow:
+        0 12px 30px rgba(45, 212, 191, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* =========================================
+   CONDITION SUMMARY BANNER
+   ========================================= */
+.ai-condition-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 24px;
+    margin-bottom: 30px;
+    border-radius: 18px;
+    border: 1px solid rgba(45, 212, 191, 0.24);
+    background: linear-gradient(125deg,
+            rgba(56, 189, 248, 0.09) 0%,
+            rgba(45, 212, 191, 0.06) 55%,
+            rgba(15, 23, 42, 0.5) 100%);
+    box-shadow:
+        0 12px 30px -12px rgba(2, 8, 23, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.ai-condition-info span {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.ai-condition-info h3 {
+    margin: 6px 0 0;
+    color: #f8fafc;
+    font-size: 21px;
+    font-weight: 700;
+    text-transform: capitalize;
+    letter-spacing: -0.015em;
+}
+
+.ai-condition-specialty {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg,
+            rgba(45, 212, 191, 0.16),
+            rgba(56, 189, 248, 0.12));
+    border: 1px solid rgba(45, 212, 191, 0.38);
+    color: #5eead4;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow:
+        0 6px 18px rgba(45, 212, 191, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* =========================================
+   RESULTS HEADING
+   ========================================= */
+.ai-doctors-results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.13);
+}
+
+.ai-doctors-results-heading h3 {
+    margin: 0;
+    color: #f1f5f9;
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.ai-doctors-results-heading p {
+    margin: 4px 0 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.ai-doctors-results-heading>span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    color: #7dd3fc;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* =========================================
+   DOCTORS LIST — HORIZONTAL SPECIALIST CARD
+   ========================================= */
+.ai-doctors-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ai-specialist-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 28px;
+    border-radius: 22px;
+    background:
+        radial-gradient(340px circle at 92% 0%, rgba(56, 189, 248, 0.09), transparent 65%),
+        linear-gradient(155deg, rgba(16, 33, 58, 0.88) 0%, rgba(8, 19, 36, 0.94) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    box-shadow:
+        0 18px 40px -14px rgba(2, 8, 23, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+    transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.28s ease,
+        box-shadow 0.28s ease;
+}
+
+.ai-specialist-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 14%;
+    right: 14%;
+    height: 1px;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(56, 189, 248, 0.5),
+            rgba(45, 212, 191, 0.45),
+            transparent);
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    pointer-events: none;
+}
+
+.ai-specialist-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(45, 212, 191, 0.48);
+    box-shadow:
+        0 26px 56px -14px rgba(2, 8, 23, 0.8),
+        0 0 32px -8px rgba(45, 212, 191, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ai-specialist-card:hover::before {
+    opacity: 1;
+}
+
+/* Left Side: Avatar + Details */
+.ai-specialist-main {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+}
+
+.ai-specialist-avatar {
+    width: 112px;
+    height: 112px;
+    border-radius: 18px;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #0c4a6e, #0f766e);
+    border: 1.5px solid rgba(56, 189, 248, 0.34);
+    box-shadow:
+        0 10px 26px rgba(2, 8, 23, 0.5),
+        0 0 0 3px rgba(56, 189, 248, 0.08);
+    color: #f8fafc;
+    font-size: 28px;
+    font-weight: 700;
+    transition: transform 0.28s ease, border-color 0.28s ease;
+}
+
+.ai-specialist-card:hover .ai-specialist-avatar {
+    transform: scale(1.03);
+    border-color: rgba(45, 212, 191, 0.65);
+}
+
+.ai-specialist-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Text Info */
+.ai-specialist-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.ai-specialist-specialty {
+    color: #2dd4bf;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.ai-specialist-name {
+    margin: 0;
+    color: #f8fafc;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.ai-specialist-qualification {
+    margin: 0 0 4px;
+    color: #94a3b8;
+    font-size: 14.5px;
+    line-height: 1.4;
+}
+
+.ai-specialist-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.ai-specialist-rating strong {
+    color: #fbbf24;
+    font-weight: 700;
+}
+
+.ai-specialist-rating span {
+    color: #94a3b8;
+}
+
+.ai-specialist-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    color: #2dd4bf;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Right Side: Action Buttons */
+.ai-specialist-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.ai-btn-view,
+.ai-btn-book {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ai-btn-view {
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.36);
+    color: #e0f2fe;
+    backdrop-filter: blur(8px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ai-btn-view:hover {
+    background: rgba(56, 189, 248, 0.2);
+    border-color: rgba(56, 189, 248, 0.72);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
+}
+
+.ai-btn-book {
+    background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+    border: 1px solid rgba(94, 234, 212, 0.45);
+    color: #ffffff;
+    font-weight: 700;
+    box-shadow:
+        0 8px 24px rgba(13, 148, 136, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.ai-btn-book::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg,
+            transparent 20%,
+            rgba(255, 255, 255, 0.26) 50%,
+            transparent 80%);
+    transform: translateX(-120%);
+    transition: transform 0.6s ease;
+    pointer-events: none;
+}
+
+.ai-btn-book:hover {
+    background: linear-gradient(135deg, #0ea5e9 0%, #14b8a6 100%);
+    transform: translateY(-2px);
+    box-shadow:
+        0 14px 30px rgba(45, 212, 191, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.ai-btn-book:hover::after {
+    transform: translateX(120%);
+}
+
+.ai-btn-view:active,
+.ai-btn-book:active {
+    transform: translateY(0);
+}
+
+/* =========================================
+   EMPTY STATE
+   ========================================= */
+.ai-no-doctors {
+    padding: 52px 24px;
+    text-align: center;
+    border-radius: 18px;
+    background: rgba(15, 27, 45, 0.48);
+    border: 1px dashed rgba(148, 163, 184, 0.24);
+    color: #94a3b8;
+}
+
+.ai-no-doctors h3 {
+    color: #f1f5f9;
+    margin: 14px 0 8px;
+    font-size: 18px;
+    font-weight: 650;
+}
+
+.ai-no-doctors p {
+    margin: 0 auto;
+    max-width: 420px;
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   DISCLAIMER
+   ========================================= */
+.ai-doctors-disclaimer {
+    margin: 26px 0 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    color: #7c8da1;
+    font-size: 11.5px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+   ========================================= */
+@media (max-width: 720px) {
+    .ai-recommended-doctors {
+        padding: 22px 16px;
+        border-radius: 20px;
+    }
+
+    .ai-doctors-heading {
+        gap: 14px;
+        align-items: flex-start;
+    }
+
+    .ai-doctors-heading-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+    }
+
+    .ai-condition-info {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 18px;
+    }
+
+    .ai-condition-specialty {
+        white-space: normal;
+    }
+
+    .ai-doctors-results-heading>span {
+        display: none;
+    }
+
+    .ai-specialist-card {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+    }
+
+    .ai-specialist-main {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .ai-specialist-avatar {
+        width: 92px;
+        height: 92px;
+    }
+
+    .ai-specialist-name {
+        font-size: 22px;
+    }
+
+    .ai-specialist-actions {
+        width: 100%;
+    }
+
+    .ai-btn-view,
+    .ai-btn-book {
+        flex: 1;
+    }
+}

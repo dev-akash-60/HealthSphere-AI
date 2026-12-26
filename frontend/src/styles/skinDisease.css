@@ -612,7 +612,13 @@
     border-radius: 12px;
     background: #040914;
 }
-
+.skin-recommended-doctors {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 28px;
+    position: relative;
+    z-index: 5;
+}
 .skin-preview {
     display: block;
     width: 100%;
