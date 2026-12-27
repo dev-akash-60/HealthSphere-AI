@@ -32,11 +32,7 @@
     isolation: isolate;
     padding: 56px 24px 110px;
     color: var(--hs-text);
-    background:
-        radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.16), transparent 36%),
-        radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.15), transparent 36%),
-        radial-gradient(circle at 50% 98%, rgba(45, 212, 191, 0.09), transparent 40%),
-        var(--hs-bg);
+    background: transparent;
 }
 
 .prediction-ambient {
@@ -172,7 +168,7 @@
     font-weight: 800;
     line-height: 1.06;
     letter-spacing: -1.8px;
-    background: linear-gradient(120deg, #ffffff 8%, #7dd3fc 46%, #818cf8 92%);
+    background: linear-gradient(120deg, #20717d 8%, #9821b5 46%, #793879 92%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;

@@ -11,6 +11,7 @@ import {
     ArrowLeft,
     Brain,
     CheckCircle2,
+    Heart
 } from "lucide-react";
 import { predictDisease } from "../services/predictionService";
 import { recordAIActivity } from "../utils/healthStats";
@@ -615,7 +616,7 @@ export default function Symptoms() {
                 >
                     {loading ? (
                         <>
-                            <Activity size={20} className="activity-icon" />
+                            <Heart size={20} className="activity-icon" />
                             Analyzing Symptoms...
                         </>
                     ) : (

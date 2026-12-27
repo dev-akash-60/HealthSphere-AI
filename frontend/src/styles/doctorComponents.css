@@ -55,7 +55,7 @@
 
 .doctor-profile-image {
     display: block;
-    object-fit:cover;
+    object-fit: cover;
     margin: 0 auto;
     object-position: top;
 }
@@ -219,7 +219,7 @@
     font-size: 10px;
     font-weight: 750;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .doctor-view-button {
@@ -435,7 +435,7 @@
     background: linear-gradient(145deg,
             rgba(17, 29, 49, 0.94),
             rgba(8, 16, 31, 0.96));
-    transition: 0.3s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .recommended-doctor-card:hover {
@@ -465,7 +465,7 @@
     object-fit: cover;
     display: block;
     margin: 0 auto;
-    object-position: top
+    object-position: top;
 }
 
 .recommended-doctor-image span {
@@ -571,7 +571,7 @@
     font-size: 10px;
     font-weight: 750;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .recommended-view-button {
@@ -663,24 +663,28 @@
     align-items: center;
     justify-content: center;
     padding: 20px;
-    overflow-y: auto;
+    overflow: hidden;
     overscroll-behavior: contain;
     background: rgba(2, 6, 23, 0.84);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
     box-sizing: border-box;
 }
+
 .doctor-profile-overlay *,
 .doctor-profile-overlay *::before,
 .doctor-profile-overlay *::after {
     box-sizing: border-box;
 }
+
 .doctor-profile-modal {
     position: relative;
     width: 100%;
     max-width: 760px;
     max-height: 90vh;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     padding: 28px;
     border: 1px solid var(--dc-border);
     border-radius: 22px;
@@ -993,7 +997,7 @@
     font-size: 11px;
     font-weight: 750;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .doctor-profile-back {
@@ -1023,7 +1027,7 @@
 }
 
 /* =========================================
-   RESPONSIVE COMPONENT STYLES
+   RESPONSIVE & MOBILE PERFORMANCE
 ========================================= */
 
 @media (max-width: 1100px) {
@@ -1045,12 +1049,28 @@
         grid-template-columns: 1fr;
     }
 
+    .doctor-profile-overlay {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(2, 6, 23, 0.92);
+    }
+
     .doctor-profile-modal {
         padding: 20px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
     }
 
     .doctor-profile-stats {
         grid-template-columns: 1fr;
+    }
+
+    .doctor-card {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .doctor-card:hover,
+    .recommended-doctor-card:hover {
+        transform: none;
     }
 }
 

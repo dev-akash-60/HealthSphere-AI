@@ -858,3 +858,47 @@
         align-self: center;
     }
 }
+/* =========================================
+   MOBILE PERFORMANCE OPTIMIZATION
+========================================= */
+
+/* Tighten shorthand transitions so browsers don't animate layout properties */
+.recommended-doctor-card,
+.doctor-view-button,
+.doctor-book-button,
+.recommended-view-button,
+.recommended-book-button,
+.doctor-profile-back,
+.doctor-profile-book {
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 768px) {
+
+    /* 1. Remove heavy full-screen blur behind the modal */
+    .doctor-profile-overlay {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(2, 6, 23, 0.92);
+        /* Prevent double-scroll container lag on touch devices */
+        overflow: hidden;
+    }
+
+    /* 2. Make only the inner modal scroll smoothly */
+    .doctor-profile-modal {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 3. Disable hover lift/shadow repaints on touch screens */
+    .doctor-card:hover,
+    .recommended-doctor-card:hover {
+        transform: none;
+    }
+
+    /* 4. Lighter shadows on stacked cards while scrolling */
+    .doctor-card {
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+}

@@ -63,6 +63,7 @@ export default function SkinDisease() {
     }, [preview]);
 
     const handleCardMouseMove = (e) => {
+        if (window.matchMedia("(pointer: coarse)").matches) return;
         const card = e.currentTarget;
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
