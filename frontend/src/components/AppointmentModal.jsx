@@ -26,6 +26,10 @@ function AppointmentModal({
     const [reason, setReason] = useState("");
     const [error, setError] = useState("");
 
+    const isMobile =
+        typeof window !== "undefined" &&
+        window.matchMedia("(max-width: 768px)").matches;
+
     // Reset form state whenever a new doctor is opened
     useEffect(() => {
         if (doctor) {
@@ -37,10 +41,10 @@ function AppointmentModal({
         }
     }, [doctor]);
 
-    // Safely resolve origin whether anchorRect is a DOMRect, { x, y }, or DOM element
+    // Keep the button-origin zoom on desktop; use a fast, lightweight slide on mobile
     const initialOffset = useMemo(() => {
-        if (!anchorRect || typeof window === "undefined") {
-            return { x: 0, y: 28, scale: 0.94 };
+        if (isMobile || !anchorRect || typeof window === "undefined") {
+            return { x: 0, y: 24, scale: 0.98 };
         }
 
         const rect =
@@ -67,7 +71,7 @@ function AppointmentModal({
             y: buttonCenterY - window.innerHeight / 2,
             scale: 0.14,
         };
-    }, [anchorRect]);
+    }, [anchorRect, isMobile]);
 
     // Prevent background scrolling while the modal is open
     useEffect(() => {
@@ -146,7 +150,7 @@ function AppointmentModal({
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.22 }}
+                    transition={{ duration: 0.2 }}
                     onClick={onClose}
                 >
                     <motion.div
@@ -154,7 +158,10 @@ function AppointmentModal({
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="appointment-modal-title"
-                        style={{ margin: "auto" }}
+                        style={{
+                            margin: "auto",
+                            willChange: "transform, opacity",
+                        }}
                         initial={{
                             opacity: 0,
                             x: initialOffset.x,
@@ -173,12 +180,16 @@ function AppointmentModal({
                             y: initialOffset.y,
                             scale: initialOffset.scale,
                         }}
-                        transition={{
-                            type: "spring",
-                            stiffness: 340,
-                            damping: 30,
-                            mass: 0.85,
-                        }}
+                        transition={
+                            isMobile
+                                ? { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
+                                : {
+                                    type: "spring",
+                                    stiffness: 340,
+                                    damping: 30,
+                                    mass: 0.85,
+                                }
+                        }
                         onClick={(event) => event.stopPropagation()}
                     >
                         {/* Header */}

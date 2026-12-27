@@ -13,31 +13,7 @@
 /* =========================================
    APPOINTMENT MODAL OVERLAY
 ========================================= */
-.appointment-modal-overlay {
-    --ab-cyan: #38bdf8;
-    --ab-teal: #2dd4bf;
-    --ab-muted: #94a3b8;
-    --ab-border: rgba(148, 175, 255, 0.16);
 
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100vw !important;
-    height: 100dvh !important;
-    z-index: 99999 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    padding: 20px !important;
-    margin: 0 !important;
-}
-
-.appointment-modal-overlay>.appointment-modal {
-    position: relative !important;
-    inset: auto !important;
-    margin: auto !important;
-    width: 100% !important;
-    max-width: 760px !important;
-}
 .appointment-modal-overlay {
     --ab-cyan: #38bdf8;
     --ab-teal: #2dd4bf;
@@ -48,51 +24,47 @@
     --dc-muted: #94a3b8;
     --dc-border: rgba(148, 175, 255, 0.16);
 
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    inset: 0 !important;
-    z-index: 99999 !important;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
 
-    width: 100vw !important;
-    height: 100vh !important;
-    height: 100dvh !important;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
 
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
     padding: 20px;
-    margin: 0 !important;
+    margin: 0;
     box-sizing: border-box;
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow: hidden;
     overscroll-behavior: contain;
 
     background: rgba(2, 6, 23, 0.85);
-    backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+.appointment-modal-overlay *,
+.appointment-modal-overlay *::before,
+.appointment-modal-overlay *::after {
+    box-sizing: border-box;
 }
 
 .appointment-modal {
-    position: relative !important;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-
+    position: relative;
     width: 100%;
     max-width: 760px;
     max-height: calc(100dvh - 40px);
 
-    margin: auto !important;
+    margin: auto;
     padding: 28px;
-    box-sizing: border-box;
 
     overflow-x: hidden;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
 
     border: 1px solid rgba(56, 189, 248, 0.24);
@@ -117,18 +89,6 @@
 .appointment-modal::-webkit-scrollbar-thumb {
     border-radius: 10px;
     background: rgba(56, 189, 248, 0.35);
-}
-
-@media (max-width: 480px) {
-    .appointment-modal-overlay {
-        padding: 10px;
-    }
-
-    .appointment-modal {
-        max-height: calc(100dvh - 20px);
-        padding: 18px;
-        border-radius: 18px;
-    }
 }
 
 /* =========================================
@@ -168,19 +128,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 39px;
     height: 39px;
     flex-shrink: 0;
-
     border: 1px solid var(--ab-border);
     border-radius: 10px;
-
     color: var(--ab-muted);
     background: rgba(255, 255, 255, 0.03);
-
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .appointment-modal-close:hover {
@@ -196,12 +152,9 @@
     display: flex;
     align-items: center;
     gap: 15px;
-
     padding: 18px;
-
     border: 1px solid rgba(56, 189, 248, 0.18);
     border-radius: 14px;
-
     background: linear-gradient(110deg,
             rgba(56, 189, 248, 0.08),
             rgba(45, 212, 191, 0.035));
@@ -211,16 +164,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 65px;
     height: 65px;
     flex-shrink: 0;
-
     overflow: hidden;
-
     border: 2px solid rgba(56, 189, 248, 0.3);
     border-radius: 15px;
-
     color: var(--ab-cyan);
     background: rgba(56, 189, 248, 0.1);
 }
@@ -262,7 +211,6 @@
     display: flex;
     align-items: center;
     gap: 5px;
-
     color: #94a3b8;
     font-size: 9px;
     line-height: 1.5;
@@ -277,7 +225,6 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-
     padding-left: 12px;
     border-left: 1px solid var(--ab-border);
 }
@@ -332,21 +279,16 @@
     display: flex;
     align-items: center;
     gap: 11px;
-
     min-height: 54px;
     padding: 12px;
-
     border: 1px solid var(--ab-border);
     border-radius: 11px;
-
     color: #cbd5e1;
     background: rgba(15, 23, 42, 0.7);
-
     font-size: 12px;
     font-weight: 650;
-
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .consultation-choice>svg:first-child {
@@ -386,13 +328,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 42px;
     height: 42px;
     flex-shrink: 0;
-
     border-radius: 11px;
-
     color: var(--ab-cyan);
     background: rgba(56, 189, 248, 0.1);
 }
@@ -415,10 +354,8 @@
 
 .appointment-calendar {
     padding: 17px;
-
     border: 1px solid var(--ab-border);
     border-radius: 14px;
-
     background: rgba(15, 23, 42, 0.65);
 }
 
@@ -440,18 +377,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 34px;
     height: 34px;
-
     border: 1px solid var(--ab-border);
     border-radius: 8px;
-
     color: var(--ab-cyan);
     background: rgba(56, 189, 248, 0.05);
-
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .calendar-header button:hover:not(:disabled) {
@@ -479,7 +412,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     color: #64748b;
     font-size: 10px;
     font-weight: 700;
@@ -489,19 +421,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     aspect-ratio: 1;
     min-width: 0;
-
     border: 1px solid transparent;
     border-radius: 9px;
-
     color: #475569;
     background: rgba(255, 255, 255, 0.015);
-
     font-size: 11px;
     cursor: not-allowed;
-    transition: 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .calendar-day.available {
@@ -520,11 +448,7 @@
 .calendar-day.selected {
     border-color: transparent;
     color: #04111e;
-
-    background: linear-gradient(120deg,
-            var(--ab-cyan),
-            var(--ab-teal));
-
+    background: linear-gradient(120deg, var(--ab-cyan), var(--ab-teal));
     font-weight: 850;
     box-shadow: 0 5px 17px rgba(45, 212, 191, 0.2);
 }
@@ -533,10 +457,8 @@
     display: flex;
     align-items: center;
     gap: 18px;
-
     margin-top: 18px;
     padding-top: 14px;
-
     border-top: 1px solid var(--ab-border);
 }
 
@@ -544,7 +466,6 @@
     display: flex;
     align-items: center;
     gap: 7px;
-
     color: var(--ab-muted);
     font-size: 9px;
 }
@@ -571,13 +492,10 @@
     display: flex;
     align-items: center;
     gap: 11px;
-
     margin-top: 15px;
     padding: 13px;
-
     border: 1px solid rgba(45, 212, 191, 0.16);
     border-radius: 11px;
-
     background: rgba(45, 212, 191, 0.045);
 }
 
@@ -654,21 +572,16 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-
     min-height: 42px;
     padding: 8px;
-
     border: 1px solid var(--ab-border);
     border-radius: 9px;
-
     color: #cbd5e1;
     background: rgba(15, 23, 42, 0.7);
-
     font-size: 10px;
     font-weight: 650;
-
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .time-slot-button:hover {
@@ -687,13 +600,10 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
-
     min-height: 115px;
     padding: 20px;
-
     border: 1px dashed var(--ab-border);
     border-radius: 11px;
-
     color: var(--ab-muted);
     text-align: center;
 }
@@ -717,16 +627,12 @@
     display: flex;
     align-items: center;
     gap: 9px;
-
     margin-top: 15px;
     padding: 12px;
-
     border: 1px solid rgba(45, 212, 191, 0.2);
     border-radius: 10px;
-
     color: var(--ab-teal);
     background: rgba(45, 212, 191, 0.06);
-
     font-size: 10px;
     line-height: 1.6;
 }
@@ -745,24 +651,17 @@
 .appointment-reason-input {
     width: 100%;
     min-height: 105px;
-
     padding: 13px;
     resize: vertical;
-
-    box-sizing: border-box;
-
     border: 1px solid var(--ab-border);
     border-radius: 11px;
     outline: none;
-
     color: #e2e8f0;
     background: rgba(15, 23, 42, 0.75);
-
     font-family: inherit;
     font-size: 11px;
     line-height: 1.7;
-
-    transition: 0.25s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .appointment-reason-input::placeholder {
@@ -789,13 +688,10 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 15px;
-
     margin-top: 24px;
     padding: 18px;
-
     border: 1px solid var(--ab-border);
     border-radius: 13px;
-
     background: rgba(15, 23, 42, 0.72);
 }
 
@@ -814,10 +710,8 @@
     display: flex;
     align-items: center;
     gap: 3px;
-
     color: #e2e8f0;
     font-size: 12px;
-
     overflow-wrap: anywhere;
 }
 
@@ -833,13 +727,10 @@
 .appointment-error-message {
     margin-top: 16px;
     padding: 12px 14px;
-
     border: 1px solid rgba(248, 113, 113, 0.2);
     border-radius: 9px;
-
     color: #fca5a5;
     background: rgba(248, 113, 113, 0.07);
-
     font-size: 11px;
 }
 
@@ -851,10 +742,8 @@
     display: flex;
     justify-content: flex-end;
     gap: 11px;
-
     margin-top: 25px;
     padding-top: 19px;
-
     border-top: 1px solid var(--ab-border);
 }
 
@@ -864,17 +753,13 @@
     align-items: center;
     justify-content: center;
     gap: 9px;
-
     min-height: 44px;
     padding: 0 18px;
-
     border-radius: 10px;
-
     font-size: 11px;
     font-weight: 750;
-
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .appointment-cancel-button {
@@ -886,10 +771,7 @@
 .appointment-confirm-button {
     border: none;
     color: #04111e;
-
-    background: linear-gradient(100deg,
-            var(--ab-cyan),
-            var(--ab-teal));
+    background: linear-gradient(100deg, var(--ab-cyan), var(--ab-teal));
 }
 
 .appointment-cancel-button:hover,
@@ -906,12 +788,20 @@
 }
 
 /* =========================================
-   TABLET RESPONSIVE
+   TABLET & MOBILE PERFORMANCE
 ========================================= */
 
 @media (max-width: 768px) {
+    .appointment-modal-overlay {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(2, 6, 23, 0.92);
+    }
+
     .appointment-modal {
         padding: 21px;
+        background: #0b1425;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
     }
 
     .appointment-doctor-summary {
@@ -921,7 +811,6 @@
     .appointment-doctor-fee {
         width: 100%;
         padding: 12px 0 0;
-
         border-top: 1px solid var(--ab-border);
         border-left: none;
     }
@@ -929,24 +818,22 @@
     .time-slots-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-}
 
-/* =========================================
-   MOBILE RESPONSIVE
-========================================= */
+    .appointment-cancel-button:hover,
+    .appointment-confirm-button:hover {
+        transform: none;
+    }
+}
 
 @media (max-width: 480px) {
     .appointment-modal-overlay {
-        align-items: flex-start;
-        padding: 8px;
+        padding: 10px;
     }
 
     .appointment-modal {
-        max-height: calc(100vh - 16px);
-        max-height: calc(100dvh - 16px);
-
+        max-height: calc(100dvh - 20px);
         padding: 16px;
-        border-radius: 15px;
+        border-radius: 16px;
     }
 
     .appointment-modal-header h2 {
@@ -1002,65 +889,5 @@
 
     .appointment-calendar {
         padding: 12px;
-    }
-}
-/* =========================================
-   CLICK-ANCHORED APPOINTMENT POPUP
-========================================= */
-
-.appointment-modal-overlay {
-    --ab-cyan: #38bdf8;
-    --ab-teal: #2dd4bf;
-    --ab-muted: #94a3b8;
-    --ab-border: rgba(148, 163, 184, 0.14);
-
-    position: fixed !important;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 99999;
-
-    display: block !important;
-    padding: 0;
-    overflow: hidden;
-
-    background: rgba(2, 6, 23, 0.76);
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
-}
-
-.appointment-modal {
-    position: fixed;
-
-    width: min(760px, calc(100vw - 32px));
-    max-width: 760px;
-
-    max-height: calc(100vh - 32px);
-    max-height: calc(100dvh - 32px);
-
-    margin: 0 !important;
-    box-sizing: border-box;
-
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-
-    border: 1px solid var(--ab-border);
-    border-radius: 22px;
-
-    background: #0b1425;
-
-    box-shadow:
-        0 25px 80px rgba(0, 0, 0, 0.55),
-        0 0 35px rgba(56, 189, 248, 0.08);
-}
-
-/* Smaller screens */
-@media (max-width: 600px) {
-    .appointment-modal {
-        width: calc(100vw - 24px);
-        max-height: calc(100dvh - 24px);
-        border-radius: 16px;
-        padding: 20px;
     }
 }

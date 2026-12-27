@@ -23,17 +23,21 @@ function DoctorProfile({
     onClose,
     onBookAppointment,
 }) {
-    // Calculate initial offset from the clicked View button to viewport center
+    const isMobile =
+        typeof window !== "undefined" &&
+        window.matchMedia("(max-width: 768px)").matches;
+
+    // Keep the button-origin zoom on desktop; use a fast, lightweight slide on mobile
     const initialOffset = useMemo(() => {
-        if (!origin || typeof window === "undefined") {
-            return { x: 0, y: 28, scale: 0.94 };
+        if (isMobile || !origin || typeof window === "undefined") {
+            return { x: 0, y: 24, scale: 0.98 };
         }
         return {
             x: origin.x - window.innerWidth / 2,
             y: origin.y - window.innerHeight / 2,
             scale: 0.14,
         };
-    }, [origin]);
+    }, [origin, isMobile]);
 
     // Lock background scroll & close on Escape key while open
     useEffect(() => {
@@ -75,13 +79,14 @@ function DoctorProfile({
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.22 }}
+                    transition={{ duration: 0.2 }}
                     onClick={onClose}
                     role="dialog"
                     aria-modal="true"
                 >
                     <motion.div
                         className="doctor-profile-modal"
+                        style={{ willChange: "transform, opacity" }}
                         initial={{
                             opacity: 0,
                             x: initialOffset.x,
@@ -100,12 +105,16 @@ function DoctorProfile({
                             y: initialOffset.y,
                             scale: initialOffset.scale,
                         }}
-                        transition={{
-                            type: "spring",
-                            stiffness: 340,
-                            damping: 30,
-                            mass: 0.85,
-                        }}
+                        transition={
+                            isMobile
+                                ? { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
+                                : {
+                                    type: "spring",
+                                    stiffness: 340,
+                                    damping: 30,
+                                    mass: 0.85,
+                                }
+                        }
                         onClick={(e) => e.stopPropagation()}
                     >
                         {/* Header */}
